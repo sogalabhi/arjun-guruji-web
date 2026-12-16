@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Page from "../../layout/Page";
-import UsageChoice from "../../analytics/UsageChoice";
+import UsageChoice from "../../usage/UsageChoice";
 import { FONT_STEPS, stepIndex, useReaderSettings } from "../../reader/settings";
 import "../../reader/reader.css";
 

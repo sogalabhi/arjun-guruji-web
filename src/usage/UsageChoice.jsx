@@ -1,4 +1,4 @@
-import { setConsent } from "./analytics";
+import { setConsent } from "./usage";
 import { useConsent } from "./useConsent";
 
 // Lets the visitor change their analytics choice later (Settings and Privacy).

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { setConsent, trackPage } from "./analytics";
+import { setConsent, trackPage } from "./usage";
 import { useConsent } from "./useConsent";
 
 // Asks once whether visits may be counted. Sits above the mini player and

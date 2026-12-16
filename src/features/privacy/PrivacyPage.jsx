@@ -1,5 +1,5 @@
 import Page from "../../layout/Page";
-import UsageChoice from "../../analytics/UsageChoice";
+import UsageChoice from "../../usage/UsageChoice";
 
 // What the website stores and counts, in plain words.
 export default function PrivacyPage() {

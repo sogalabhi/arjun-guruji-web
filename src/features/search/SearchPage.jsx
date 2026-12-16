@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { trackEvent } from "../../analytics/analytics";
+import { trackEvent } from "../../usage/usage";
 import Page from "../../layout/Page";
 import { useAsync } from "../../hooks/useAsync";
 import { getBooks } from "../../data/books";

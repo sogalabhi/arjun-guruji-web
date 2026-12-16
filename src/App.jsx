@@ -5,7 +5,7 @@ import AudioProvider from "./audio/AudioProvider";
 import MiniPlayer from "./features/audio/MiniPlayer";
 import HomePage from "./features/home/HomePage";
 import { PanchangPreferencesProvider } from "./features/panchang/preferences";
-import ConsentBanner, { PageViewTracker } from "./analytics/ConsentBanner";
+import ConsentBanner, { PageViewTracker } from "./usage/ConsentBanner";
 
 // New screens load on demand so the first page stays small.
 const BooksPage = lazy(() => import("./features/books/BooksPage"));
