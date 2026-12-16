@@ -40,7 +40,7 @@ function Almanac({ info, now }) {
     kn(info.ritu),
     `${info.isAdhika ? "ಅಧಿಕ " : ""}${kn(info.lunarMonth, "masa")}`,
     kn(info.paksha),
-    <Fragment>
+    <Fragment key="tithi">
       <span className="font-semibold text-tile">{kn(info.tithiName, "tithi")}</span>
       {ends && <span className="text-white/85"> ({ends})</span>}
     </Fragment>,

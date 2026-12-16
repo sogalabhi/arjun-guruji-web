@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration } from "react-router-dom";
+import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration, useSearchParams } from "react-router-dom";
 import { ReaderSettingsProvider } from "./reader/settings";
 import AudioProvider from "./audio/AudioProvider";
 import MiniPlayer from "./features/audio/MiniPlayer";
@@ -28,10 +28,17 @@ const AudioCategoryPage = lazy(() => import("./features/audio/AudioCategoryPage"
 const AudioPlayerPage = lazy(() => import("./features/audio/AudioPlayerPage"));
 const EventsPage = lazy(() => import("./features/events/EventsPage"));
 const EventDetailsPage = lazy(() => import("./features/events/EventDetailsPage"));
-const CalendarPage = lazy(() => import("./features/events/CalendarPage"));
+const SeriesPage = lazy(() => import("./features/events/SeriesPage"));
 const PanchangPage = lazy(() => import("./features/panchang/PanchangPage"));
 const SearchPage = lazy(() => import("./features/search/SearchPage"));
 const PrivacyPage = lazy(() => import("./features/privacy/PrivacyPage"));
+
+// The calendar is now a view of the Events screen; old links keep their date.
+function CalendarRedirect() {
+  const [params] = useSearchParams();
+  const date = params.get("date");
+  return <Navigate to={`/events?${new URLSearchParams({ view: "calendar", ...(date ? { date } : {}) })}`} replace />;
+}
 
 function RouteLayout() {
   return <><Outlet /><MiniPlayer /><ProgressSaver /><ConsentBanner /><PageViewTracker /><ScrollRestoration /></>;
@@ -44,7 +51,8 @@ const routes = [
   { path: "/audio/:categoryId", element: <AudioCategoryPage /> },
   { path: "/audio/:categoryId/:trackId", element: <AudioPlayerPage /> },
   { path: "/events", element: <EventsPage /> },
-  { path: "/events/calendar", element: <CalendarPage /> },
+  { path: "/events/calendar", element: <CalendarRedirect /> },
+  { path: "/events/series/:slug", element: <SeriesPage /> },
   { path: "/events/:id", element: <EventDetailsPage /> },
   { path: "/panchang", element: <PanchangPage /> },
   { path: "/search", element: <SearchPage /> },

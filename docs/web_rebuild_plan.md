@@ -101,6 +101,10 @@ CSS only, no new packages. Motion tokens (`--ease-out`, `--ease-spring`, `--t-fa
 
 All of the above was tested by the owner in the browser and works. Build, lint and 67 JavaScript tests pass.
 
+## Events redesign (16 Dec 2026)
+
+The Events list, Calendar page and details page were replaced: one `/events` screen with a List | Calendar switch, sections Today / Coming up / Every week / Past programmes (5 shown, then "Show older"), compact rows with a venue *name* instead of the full address, weekly programmes as weekday rows, and an optional `series` field that groups festival programmes into one entry with its own page (`/events/series/:slug`, day by day plus photos). Details: large photo, Directions and Share, no internal schedule range. `/events/calendar` redirects to `/events?view=calendar`. The event search, Refresh button and Panchang panel on the calendar were removed (Panchang is linked per day). Logic: `agenda()` and helpers in `src/data/eventSchedule.js`, `test/eventAgenda.test.js`.
+
 ## Phase 5: Polish and release
 
 - Accessibility review, keyboard/focus behavior, contrast and comfortable tap targets.

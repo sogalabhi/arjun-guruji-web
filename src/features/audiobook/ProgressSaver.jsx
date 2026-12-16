@@ -28,7 +28,6 @@ export default function ProgressSaver() {
     S.track = book;
     S.position = 0;
     S.played = false;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [book]);
 
   useEffect(() => {
@@ -46,7 +45,6 @@ export default function ProgressSaver() {
     }
     S.position = position;
     if (status !== "playing" || Date.now() - S.savedAt > EVERY_MS) save(book, position);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [book, position, status]);
 
   // Leaving the site mid-chapter.
@@ -57,7 +55,6 @@ export default function ProgressSaver() {
     };
     window.addEventListener("pagehide", onHide);
     return () => window.removeEventListener("pagehide", onHide);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return null;
