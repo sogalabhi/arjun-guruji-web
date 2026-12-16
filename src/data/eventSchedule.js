@@ -73,6 +73,9 @@ export function mapEvent(id, data) {
     imageUrl: publicUrl(data.imageUrl), mapUrl: publicUrl(data.mapUrl) || publicUrl(data.venue),
     activities: Array.isArray(data.activities) ? data.activities.filter((a) => a && typeof a === "object").map((a) => ({ time: text(a.time), activity: text(a.activity), venue: text(a.venue) })).filter((a) => a.activity) : [],
     tags: Array.isArray(data.tags) ? data.tags.map(text).filter(Boolean) : [],
+    // Optional: programmes that belong together (e.g. "Navaratri 2026") share a series name
+    // and are listed as one entry.
+    series: text(data.series),
   };
 }
 
@@ -136,4 +139,88 @@ export function eventsOnDate(events, key) {
     if (event.type !== "recurring") return true;
     return event.frequency === "weekly" && WEEKDAYS[new Date(day * DAY).getUTCDay()] === event.day;
   }).sort((a, b) => a.start - b.start);
+}
+
+// ---- Agenda: the Events page, organised around "what's on, and when do I go?" ----
+
+export const seriesPath = (series) => `/events/series/${encodeURIComponent(series.slug)}`;
+const seriesSlug = (name) => toSlug(name) || "series";
+
+// A venue's name without its postal address: "Sri Gurunivasa, No. 36, …" → "Sri Gurunivasa".
+// Placeholders such as "TBD" count as no venue.
+const PLACEHOLDER = /^(tbd|tba|to be (decided|announced)|-+|na|n\/a)$/i;
+export const isPlaceholder = (value) => PLACEHOLDER.test(value.trim());
+export function venueName(event) {
+  const first = (value) => {
+    const name = (publicUrl(value) ? "" : value).split(",")[0].trim();
+    return PLACEHOLDER.test(name) ? "" : name;
+  };
+  return first(event.venue) || first(event.place) || first(event.city);
+}
+
+const active = (event) => !["completed", "past"].includes(event.status);
+const isWeekly = (event) => event.type === "recurring" && event.frequency === "weekly" && WEEKDAYS.includes(event.day);
+
+// Every series by slug: { slug, name, events (by start), start, end, imageUrl, photos }.
+export function seriesList(events) {
+  const byName = new Map();
+  for (const event of events) {
+    if (!event.series || event.type === "recurring") continue;
+    if (!byName.has(event.series)) byName.set(event.series, []);
+    byName.get(event.series).push(event);
+  }
+  return [...byName].map(([name, members]) => {
+    members.sort((a, b) => a.start - b.start || a.id.localeCompare(b.id));
+    const photos = [...new Set(members.flatMap((e) => [e.imageUrl, ...e.gallery]).filter((url) => url && !isVideoUrl(url)))];
+    return { kind: "series", slug: seriesSlug(name), name, events: members, start: members[0].start, end: Math.max(...members.map((e) => e.end)), imageUrl: members.find((e) => e.imageUrl)?.imageUrl || photos[0] || "", photos };
+  });
+}
+
+export const findSeries = (events, slug) => seriesList(events).find((series) => series.slug === slug) ?? null;
+
+// today:    programmes on today's IST date (one-off, multi-day running, and weekly ones due today), by time.
+// upcoming: later one-off programmes and series, soonest first. A series already under way stays here until it ends.
+// weekly:   active weekly programmes grouped by weekday, starting with the next one: [{ day, next, events }].
+// past:     ended programmes and series, most recent first, grouped by year: [{ year, items }].
+export function agenda(events, now = Date.now()) {
+  const today = dayOf(now);
+  const series = seriesList(events);
+  const result = { today: [], upcoming: [], weekly: [], past: [] };
+
+  for (const event of events) {
+    if (isWeekly(event)) {
+      if (dayOf(event.end) < today || !active(event)) continue;
+      const next = nextWeeklyOccurrence(event, now);
+      if (next == null) continue;
+      if (dayOf(next) === today) result.today.push({ ...event, kind: "event", weekly: true });
+      const group = result.weekly.find((g) => g.day === event.day);
+      if (group) group.events.push(event);
+      else result.weekly.push({ day: event.day, next, events: [event] });
+      continue;
+    }
+    if (event.type === "recurring") continue;
+    const onToday = dayOf(event.start) <= today && today <= dayOf(event.end);
+    if (onToday) result.today.push({ ...event, kind: "event", live: !cancelled(event) && (dateOnlyEvent(event) || (event.start <= now && now < event.end)) });
+    if (event.series) continue;
+    if (dayOf(event.start) > today) result.upcoming.push({ ...event, kind: "event" });
+    else if (dayOf(event.end) < today) result.past.push({ ...event, kind: "event" });
+  }
+  for (const group of series) {
+    if (dayOf(group.end) < today) result.past.push(group);
+    else if (group.events.some((e) => dayOf(e.start) > today)) result.upcoming.push(group);
+  }
+
+  const timeOfDay = (e) => (e.weekly || dateOnlyEvent(e) ? -1 : (e.start + IST) % DAY);
+  result.today.sort((a, b) => timeOfDay(a) - timeOfDay(b) || a.title.localeCompare(b.title));
+  result.upcoming.sort((a, b) => a.start - b.start || (a.id ?? a.slug).localeCompare(b.id ?? b.slug));
+  result.weekly.sort((a, b) => a.next - b.next);
+  result.past.sort((a, b) => b.end - a.end);
+  const years = new Map();
+  for (const item of result.past) {
+    const year = new Date(item.end + IST).getUTCFullYear();
+    if (!years.has(year)) years.set(year, []);
+    years.get(year).push(item);
+  }
+  result.past = [...years].map(([year, items]) => ({ year, items }));
+  return result;
 }
