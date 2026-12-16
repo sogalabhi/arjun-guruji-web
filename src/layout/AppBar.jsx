@@ -27,7 +27,7 @@ export default function AppBar({ title, back = true, backTo = "/", actions = nul
               </svg>
             </button>
         </div>}
-        <h1 className={`min-w-0 flex-1 truncate ${isHome ? "pl-2 text-left font-samarkan text-3xl leading-none sm:text-4xl" : "text-center text-xl"}`}>
+        <h1 className={`min-w-0 flex-1 truncate ${isHome ? "pl-2 text-left font-samarkan text-3xl leading-none max-[439px]:text-2xl max-[339px]:text-xl sm:text-4xl" : "text-center text-xl"}`}>
           {title}
         </h1>
         <div className="flex min-w-12 shrink-0 justify-end">{actions}</div>

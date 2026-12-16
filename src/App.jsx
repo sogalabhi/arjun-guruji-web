@@ -29,6 +29,7 @@ const AudioPlayerPage = lazy(() => import("./features/audio/AudioPlayerPage"));
 const EventsPage = lazy(() => import("./features/events/EventsPage"));
 const EventDetailsPage = lazy(() => import("./features/events/EventDetailsPage"));
 const SeriesPage = lazy(() => import("./features/events/SeriesPage"));
+const NoticesPage = lazy(() => import("./features/notices/NoticesPage"));
 const PanchangPage = lazy(() => import("./features/panchang/PanchangPage"));
 const SearchPage = lazy(() => import("./features/search/SearchPage"));
 const PrivacyPage = lazy(() => import("./features/privacy/PrivacyPage"));
@@ -54,6 +55,7 @@ const routes = [
   { path: "/events/calendar", element: <CalendarRedirect /> },
   { path: "/events/series/:slug", element: <SeriesPage /> },
   { path: "/events/:id", element: <EventDetailsPage /> },
+  { path: "/notices", element: <NoticesPage /> },
   { path: "/panchang", element: <PanchangPage /> },
   { path: "/search", element: <SearchPage /> },
   { path: "/privacy", element: <PrivacyPage /> },

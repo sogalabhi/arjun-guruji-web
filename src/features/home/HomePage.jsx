@@ -5,6 +5,8 @@ import TodayCard from "./TodayCard";
 import IosInstallHint from "./IosInstallHint";
 import Equalizer from "../audio/Equalizer";
 import { usePlayer } from "../../audio/context";
+import NoticePopup from "../notices/NoticePopup";
+import { useNotices } from "../notices/useNotices";
 
 const tiles = [
   { title: "Books", icon: "book", to: "/books" },
@@ -19,9 +21,21 @@ const tiles = [
 export default function HomePage() {
   const { status, track } = usePlayer();
   const playingTile = track?.kind === "audiobook" ? "/audiobooks" : "/audio";
-  const settings = <Link to="/settings" className="inline-flex min-h-tap items-center gap-1.5 rounded-lg px-2 text-[16px] active:bg-white/15"><Icon name="settings" size={20} /><span>Settings</span></Link>;
+  const { notices, seen, now, unread } = useNotices();
+  const link = "inline-flex min-h-tap items-center gap-1.5 rounded-lg px-2 text-[16px] active:bg-white/15 max-[439px]:px-1.5";
+  // Below 440 px the icons give way so the title and both labelled links fit.
+  const icon = "max-[439px]:hidden";
+  const actions = (
+    <>
+      <Link to="/notices" className={link}>
+        <Icon name="bell" size={20} className={icon} /><span>Notices</span>
+        {unread > 0 && <><span className="min-w-[22px] rounded-full bg-tile px-1.5 text-center text-[14px] font-semibold leading-[22px] text-navy" aria-hidden="true">{unread > 9 ? "9+" : unread}</span><span className="sr-only">, {unread} new</span></>}
+      </Link>
+      <Link to="/settings" className={link}><Icon name="settings" size={20} className={icon} /><span>Settings</span></Link>
+    </>
+  );
   return (
-    <Page title="Arjun Guruji" back={false} actions={settings} variant="gradient" maxWidth="max-w-2xl">
+    <Page title="Arjun Guruji" back={false} actions={actions} variant="gradient" maxWidth="max-w-2xl">
       <div className="mb-4 flex items-center gap-4 py-2 sm:gap-6">
         <img src="/images/guruji.webp" alt="Sri Arjuna Avadhoota Guruji" width="112" height="112" className="h-20 w-20 shrink-0 rounded-full border-2 border-white/30 object-cover sm:h-28 sm:w-28" />
         <div>
@@ -46,6 +60,7 @@ export default function HomePage() {
           </Link>
         ))}
       </nav>
+      <NoticePopup notices={notices} seen={seen} now={now} />
     </Page>
   );
 }
