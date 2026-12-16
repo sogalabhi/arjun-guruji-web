@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.snsds.arjunguruji",
+      "sha256_cert_fingerprints": [
+        "C1:45:7F:36:44:6B:51:90:69:0B:3D:A9:BC:84:D4:90:75:4B:9D:B5:CA:A3:2B:8D:DE:B1:7B:99:70:DF:D8:92",
+        "01:D2:2D:4A:D5:68:90:E9:4A:13:5B:32:AB:C5:A2:4E:54:26:11:58:48:7E:43:77:C0:F5:64:B6:0B:E0:49:C5"
+      ]
+    }
+  }
+]
