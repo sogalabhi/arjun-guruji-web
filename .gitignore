@@ -25,3 +25,6 @@ dist-ssr
 
 # Firebase
 .firebase/
+
+# Audiobook MP3s live in Firebase Storage (Audiobooks/gurudaari/); this is the local copy.
+gurudaari-audio/

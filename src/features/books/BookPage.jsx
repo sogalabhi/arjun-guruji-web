@@ -6,6 +6,8 @@ import { useAsync } from "../../hooks/useAsync";
 import { bookKind, getBook } from "../../data/books";
 import { EmptyState, ErrorState, SkeletonList } from "../../components/ui/States";
 import { chapterPath, lastChapterKey } from "./paths";
+import Icon from "../../components/ui/Icon";
+import { AUDIOBOOKS, audiobookPath, lengthLabel, totalDuration } from "../audiobook/data";
 
 // pdf.js is large, so it loads only when a PDF book is opened.
 const PdfReader = lazy(() => import("./PdfReader"));
@@ -37,8 +39,21 @@ function readLastChapter(id) {
 function ChapterList({ book }) {
   const last = readLastChapter(book.id);
   const lastChapter = last && book.chapters[last - 1];
+  const audiobook = AUDIOBOOKS.find((a) => a.bookId === book.id);
   return (
     <Page title={book.title} backTo="/books" variant="gradient">
+      {audiobook && (
+        <Link to={audiobookPath(audiobook)} className="mb-3 flex min-h-[64px] items-center gap-3 rounded-2xl border border-white/25 px-4 py-3 active:bg-white/10">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-tile text-navy">
+            <Icon name="headphones" size={22} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[17px] font-semibold leading-tight">Listen to this book</span>
+            <span className="block text-[14px] text-white/75">Audiobook · {lengthLabel(totalDuration(audiobook))} · text follows the voice</span>
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="shrink-0 opacity-60" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </Link>
+      )}
       {lastChapter && (
         <Link to={chapterPath(book.id, last)} className="mb-4 block rounded-2xl bg-tile px-4 py-4 text-ink shadow-md active:opacity-90">
           <span className="block text-[15px]">Continue reading</span>

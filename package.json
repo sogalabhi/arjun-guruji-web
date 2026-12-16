@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "check:audiobook": "node scripts/check-audiobook-audio.mjs"
   },
   "dependencies": {
     "@ishubhamx/panchangam-js": "3.0.0",

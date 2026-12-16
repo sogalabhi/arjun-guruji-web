@@ -6,6 +6,8 @@ import { useAsync } from "../../hooks/useAsync";
 import { getBook } from "../../data/books";
 import { EmptyState, ErrorState, SkeletonList } from "../../components/ui/States";
 import { bookPath, chapterPath, lastChapterKey } from "./paths";
+import Icon from "../../components/ui/Icon";
+import { AUDIOBOOKS, audioChapterFor, listenPath } from "../audiobook/data";
 
 // /books/:bookId/:chapter (1-based)
 export default function ChapterPage() {
@@ -40,7 +42,20 @@ export default function ChapterPage() {
     </nav>
   );
 
+  const audiobook = AUDIOBOOKS.find((a) => a.bookId === bookId);
+
   return (
+    <>
+    {audiobook && (
+      <Link
+        to={listenPath(audiobook, audioChapterFor(n))}
+        className="fixed right-[max(16px,env(safe-area-inset-right))] z-30 flex min-h-[52px] items-center gap-2 rounded-full bg-navy pl-4 pr-5 text-[16px] font-semibold text-white shadow-[0_10px_28px_-8px_rgba(1,0,54,0.6)] transition-transform active:scale-95"
+        style={{ bottom: "calc(20px + max(var(--mini-player-h, 0px), env(safe-area-inset-bottom)))" }}
+      >
+        <Icon name="headphones" size={22} />
+        Listen
+      </Link>
+    )}
     <Reader
       key={`${bookId}/${n}`}
       title={current.title}
@@ -50,6 +65,7 @@ export default function ChapterPage() {
       backTo={bookPath(bookId)}
       footer={footer}
     />
+    </>
   );
 }
 

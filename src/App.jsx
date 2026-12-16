@@ -3,6 +3,7 @@ import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoratio
 import { ReaderSettingsProvider } from "./reader/settings";
 import AudioProvider from "./audio/AudioProvider";
 import MiniPlayer from "./features/audio/MiniPlayer";
+import ProgressSaver from "./features/audiobook/ProgressSaver";
 import HomePage from "./features/home/HomePage";
 import { PanchangPreferencesProvider } from "./features/panchang/preferences";
 import ConsentBanner, { PageViewTracker } from "./usage/ConsentBanner";
@@ -16,6 +17,9 @@ const AstottaraReaderPage = lazy(() => import("./features/astottara/AstottaraPag
 const LyricsCategoriesPage = lazy(() => import("./features/lyrics/LyricsPages").then((m) => ({ default: m.LyricsCategoriesPage })));
 const LyricsCategoryPage = lazy(() => import("./features/lyrics/LyricsPages").then((m) => ({ default: m.LyricsCategoryPage })));
 const LyricReaderPage = lazy(() => import("./features/lyrics/LyricsPages").then((m) => ({ default: m.LyricReaderPage })));
+const AudiobooksPage = lazy(() => import("./features/audiobook/AudiobookPages").then((m) => ({ default: m.AudiobooksPage })));
+const AudiobookPage = lazy(() => import("./features/audiobook/AudiobookPages").then((m) => ({ default: m.AudiobookPage })));
+const ListenPage = lazy(() => import("./features/audiobook/ListenPage"));
 const SettingsPage = lazy(() => import("./features/settings/SettingsPage"));
 const StatusPage = lazy(() => import("./features/status/StatusPage"));
 const ContactPage = lazy(() => import("./features/contact/ContactPage"));
@@ -30,7 +34,7 @@ const SearchPage = lazy(() => import("./features/search/SearchPage"));
 const PrivacyPage = lazy(() => import("./features/privacy/PrivacyPage"));
 
 function RouteLayout() {
-  return <><Outlet /><MiniPlayer /><ConsentBanner /><PageViewTracker /><ScrollRestoration /></>;
+  return <><Outlet /><MiniPlayer /><ProgressSaver /><ConsentBanner /><PageViewTracker /><ScrollRestoration /></>;
 }
 
 const routes = [
@@ -51,6 +55,9 @@ const routes = [
   { path: "/books", element: <BooksPage /> },
   { path: "/books/:bookId", element: <BookPage /> },
   { path: "/books/:bookId/:chapter", element: <ChapterPage /> },
+  { path: "/audiobooks", element: <AudiobooksPage /> },
+  { path: "/audiobooks/:bookId", element: <AudiobookPage /> },
+  { path: "/audiobooks/:bookId/:chapter", element: <ListenPage /> },
   { path: "/astottara", element: <AstottaraListPage /> },
   { path: "/astottara/:id", element: <AstottaraReaderPage /> },
   { path: "/lyrics", element: <LyricsCategoriesPage /> },

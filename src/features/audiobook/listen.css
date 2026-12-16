@@ -1,0 +1,144 @@
+/* Read-along screen. Builds on the reader palette (reader.css: --bg, --ink, --accent …).
+   Plain text on the page background: the sentence being read is simply full-strength ink,
+   the rest is quieter. No boxes, no blur. */
+.reader {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* long, soft landing */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);  /* a touch of overshoot */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);     /* sheets: quick start, gentle stop */
+  --ra-next: color-mix(in srgb, var(--ink) 40%, var(--bg));
+  --ra-past: color-mix(in srgb, var(--ink) 58%, var(--bg));
+}
+
+.ra-bar { background: var(--bg); border-bottom: 1px solid var(--line); }
+
+/* ---- Text ---- */
+.ra-text { line-height: 1.85; }
+.ra-para { margin: 0 0 1.1em; }
+.ra-heading { margin: 0.4em 0 1.1em; text-align: center; font-weight: 700; font-size: 1.12em; line-height: 1.6; }
+.ra-verse { margin: 1.4em 0; text-align: center; font-family: "Noto Serif Kannada", serif; line-height: 2; }
+
+.ra-seg {
+  color: var(--ra-next);
+  cursor: pointer;
+  transition: color 560ms var(--ease-out);
+}
+.ra-text.is-idle .ra-seg { color: var(--ink); }
+.ra-seg[data-state="past"] { color: var(--ra-past); }
+.ra-seg[data-state="current"] { color: var(--ink); }
+.ra-heading .ra-seg[data-state="current"] { color: var(--accent-line); }
+@media (hover: hover) {
+  .ra-seg:hover { color: var(--ink); }
+}
+
+/* A new chapter rises into place. */
+@keyframes ra-enter { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.ra-enter { animation: ra-enter 760ms var(--ease-out) both; }
+
+/* ---- Dock ---- */
+.ra-dock { background: var(--bg); border-top: 1px solid var(--line); }
+.ra-track { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.ra-fill { background: var(--accent); will-change: transform; }
+.ra-tick {
+  position: absolute; top: 50%; width: 2px; height: 5px; margin-left: -1px;
+  transform: translateY(-50%); background: var(--bg); pointer-events: none;
+}
+.ra-range { -webkit-appearance: none; appearance: none; background: transparent; margin: 0; }
+.ra-range::-webkit-slider-runnable-track { background: transparent; height: 100%; }
+.ra-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%;
+  background: var(--accent); opacity: 0;
+  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-spring);
+}
+.ra-range::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--accent); opacity: 0; }
+.ra-range:hover::-webkit-slider-thumb, .ra-range:focus-visible::-webkit-slider-thumb, .ra-range:active::-webkit-slider-thumb { opacity: 1; }
+.ra-range:active::-webkit-slider-thumb { transform: scale(1.25); }
+
+.ra-chip, .ra-round {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  border-radius: 9999px; font-family: Poppins, sans-serif; font-size: 16px; font-weight: 600;
+  transition: transform 260ms var(--ease-spring), opacity 200ms;
+}
+.ra-chip { padding: 0 14px; border: 1px solid var(--button-edge); }
+.ra-round { width: 52px; }
+.ra-round:disabled { opacity: 0.3; }
+.ra-chip:active, .ra-round:active:not(:disabled) { transform: scale(0.9); }
+
+.ra-play {
+  position: relative; width: 64px; height: 64px; border-radius: 9999px;
+  background: var(--accent); color: var(--on-accent);
+  transition: transform 320ms var(--ease-spring);
+}
+.ra-play:active { transform: scale(0.9); }
+.ra-pp {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: scale(0.6) rotate(-30deg);
+  transition: opacity 240ms var(--ease-out), transform 420ms var(--ease-spring);
+}
+.ra-pp.is-on { opacity: 1; transform: none; }
+.ra-play.is-loading::after {
+  content: ""; position: absolute; inset: -5px; border-radius: inherit;
+  border: 3px solid transparent; border-top-color: var(--accent); animation: ra-spin 900ms linear infinite;
+}
+@keyframes ra-spin { to { transform: rotate(360deg); } }
+
+/* Speed · Sleep · Chapters: icon (or value) over a label. */
+.ra-tool {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 48px; border-radius: 14px; font-family: Poppins, sans-serif; font-size: 13px;
+  color: var(--muted); transition: color 200ms, transform 260ms var(--ease-spring);
+}
+.ra-tool:active { transform: scale(0.94); }
+.ra-tool.is-on { color: var(--accent-line); font-weight: 600; }
+.ra-tool-value { font-size: 16px; font-weight: 700; line-height: 20px; color: var(--ink); animation: ra-pop 360ms var(--ease-spring); }
+@keyframes ra-pop { from { transform: scale(0.7); opacity: 0.2; } to { transform: none; opacity: 1; } }
+
+/* ---- Back to now ---- */
+.ra-now {
+  position: fixed; left: 50%; z-index: 35;
+  bottom: calc(var(--ra-dock-h, 240px) + 14px);
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px;
+  border-radius: 9999px; background: var(--bubble-bg); color: var(--bubble-fg);
+  font-family: Poppins, sans-serif; font-size: 15px; font-weight: 600;
+  opacity: 0; pointer-events: none; transform: translate(-50%, 18px) scale(0.9);
+  transition: opacity 260ms var(--ease-out), transform 520ms var(--ease-spring);
+}
+.ra-now.is-shown { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
+.ra-now:active { transform: translate(-50%, 0) scale(0.95); }
+.ra-now-arrow { transition: transform 420ms var(--ease-spring); }
+
+/* ---- Bottom sheet ---- */
+.ra-sheet-root { position: fixed; inset: 0; z-index: 60; }
+.ra-scrim {
+  position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4);
+  opacity: 0; transition: opacity 420ms var(--ease-out);
+}
+.ra-sheet-root.is-open .ra-scrim { opacity: 1; }
+.ra-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 680px;
+  max-height: 82dvh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--ink); border-radius: 22px 22px 0 0;
+  padding-bottom: env(safe-area-inset-bottom); outline: none;
+  transform: translateY(105%);
+  transition: transform 560ms var(--ease-sheet);
+}
+.ra-sheet-root.is-open .ra-sheet { transform: translateY(0); }
+.ra-sheet-grab { touch-action: none; cursor: grab; flex-shrink: 0; border-bottom: 1px solid var(--line); }
+.ra-sheet-grab:active { cursor: grabbing; }
+.ra-sheet-handle { display: block; width: 40px; height: 5px; margin: 8px auto 6px; border-radius: 9999px; background: var(--line); }
+.ra-sheet-body { overflow-y: auto; overscroll-behavior: contain; }
+.ra-option {
+  display: flex; width: 100%; align-items: center; min-height: 56px; padding: 0 12px;
+  border-bottom: 1px solid var(--line); font-family: Poppins, sans-serif; font-size: 17px; text-align: left;
+}
+.ra-option[aria-pressed="true"] { color: var(--accent-line); font-weight: 600; }
+
+/* ---- Audiobook list ---- */
+.ab-ring { transform: rotate(-90deg); }
+.ab-ring circle { transition: stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes ab-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.ab-rise { animation: ab-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ra-seg, .ra-pp, .ra-now, .ra-play, .ra-now-arrow, .ra-sheet, .ra-scrim, .ra-tool { transition-duration: 1ms; }
+  .ra-enter, .ab-rise, .ra-tool-value { animation: none; }
+}

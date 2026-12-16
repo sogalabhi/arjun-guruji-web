@@ -23,7 +23,10 @@ function MiniProgress() {
 // inset) is published as --mini-player-h so pages can keep their content clear of it.
 export default function MiniPlayer() {
   const { track, status, actions } = usePlayer();
-  const onPlayer = useMatch("/audio/:categoryId/:trackId") !== null;
+  // The music player and the audiobook read-along screen have their own controls.
+  const onMusicPlayer = useMatch("/audio/:categoryId/:trackId") !== null;
+  const onListen = useMatch("/audiobooks/:bookId/:chapter") !== null;
+  const onPlayer = onMusicPlayer || onListen;
   const hasTrack = track !== null;
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
@@ -95,7 +98,7 @@ export default function MiniPlayer() {
         className="pointer-events-auto relative mx-auto flex max-w-5xl items-center gap-1 overflow-hidden rounded-t-2xl bg-navy py-2 pl-[max(8px,env(safe-area-inset-left))] pr-[max(8px,env(safe-area-inset-right))] text-white shadow-[0_-4px_16px_rgba(0,0,0,0.35)]"
       >
         <MiniProgress />
-        <Link to={audioTrackPath(t)} unstable_viewTransition className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-xl pt-1" aria-label={`Open player: ${t.title}`}>
+        <Link to={t.href ?? audioTrackPath(t)} unstable_viewTransition className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-xl pt-1" aria-label={`Open player: ${t.title}`}>
           {t.imageUrl ? (
             <img src={t.imageUrl} alt="" width="48" height="48" className="h-12 w-12 shrink-0 rounded-lg object-cover" style={{ viewTransitionName: "player-art" }} />
           ) : (
