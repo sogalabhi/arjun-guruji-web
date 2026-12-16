@@ -1,6 +1,6 @@
 # Website revamp plan
 
-The website is React + JavaScript, built with Vite and npm. Content comes from the existing public Firestore collections. Notifications and donations are deferred.
+The website is React + JavaScript, built with Vite and npm. Content comes from the existing public Firestore collections. Push notifications and donations are deferred; in-site announcements (Notices) are listed below.
 
 ## Completed and published to the repository
 
@@ -105,6 +105,16 @@ All of the above was tested by the owner in the browser and works. Build, lint a
 
 The Events list, Calendar page and details page were replaced: one `/events` screen with a List | Calendar switch, sections Today / Coming up / Every week / Past programmes (5 shown, then "Show older"), compact rows with a venue *name* instead of the full address, weekly programmes as weekday rows, and an optional `series` field that groups festival programmes into one entry with its own page (`/events/series/:slug`, day by day plus photos). Details: large photo, Directions and Share, no internal schedule range. `/events/calendar` redirects to `/events?view=calendar`. The event search, Refresh button and Panchang panel on the calendar were removed (Panchang is linked per day). Logic: `agenda()` and helpers in `src/data/eventSchedule.js`, `test/eventAgenda.test.js`.
 
+## Notices (16 Dec 2026)
+
+Announcements from the app's Firestore `Notifications` collection: `title`, `description` (plain text with line breaks, shown with its line breaks and never as HTML), `dateTime`, optional `image` and `onTapLink`, and `isVisible`. Read-only; the site never writes.
+
+- `src/data/noticeRules.js` is pure (no Firebase) and tested in `test/noticeRules.test.js`. It keeps only records with `isVisible === true`, a title and a valid date, sorted newest first. Image and link addresses must be http(s) (`publicUrl`). A link to `arjunguruji.vercel.app` or a path starting with `/` is internal; anything else is external. It also groups by Indian calendar day (Today / This week = the six days before / Earlier), words the time ("Just now", "2 hours ago", "Yesterday", "12 Dec"), counts unread and decides the Home banner.
+- `src/data/notices.js` fetches the whole collection and keeps it for five minutes, like events.
+- `/notices`: grouped list, each with a thumbnail (opens the shared full-screen photo viewer), title, description, relative time, an unread dot and an Open link. Internal links use the router; external links open in a new tab with `rel="noopener noreferrer"`. Empty: "No announcements yet". Failure (including Firestore rules denying the read): "Couldn't load announcements. Check your internet and try again." with Try again.
+- Read state is kept in localStorage: `notices-seen` is the time the page was last opened; opening the page (after it loads) marks everything read, and the dots stay for that visit. A notice is unread if it is newer than that time and at most 30 days old, so a first visit does not flag months of old announcements. `notices-popup` is the id of the notice last offered on Home.
+- Home: a "Notices" link with a bell and an unread count in the app bar, next to Settings. Below 440 px the two links drop their icons (labels stay) and the title gets smaller so everything fits. Home also shows a dismissible card at the bottom (not a dialog; the page stays usable; it sits above the mini player using `--mini-player-h`) with the image, title, a two-line description, View (opens `/notices`) and Close. It is offered once per notice, only for the newest notice, only if it is at most 7 days old and unread, and only after the cookie question is answered. On Home, a failed notice load is silent (no badge, no card).
+
 ## Phase 5: Polish and release
 
 - Accessibility review, keyboard/focus behavior, contrast and comfortable tap targets.
@@ -112,4 +122,4 @@ The Events list, Calendar page and details page were replaced: one `/events` scr
 - Metadata, installability and real-device QA for iPhone Safari and home-screen use.
 - Production hosting/deployment checks, including shared links and page refreshes.
 
-Notifications and donations remain deferred until separately requested.
+Push notifications and donations remain deferred until separately requested.
