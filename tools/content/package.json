@@ -1,0 +1,12 @@
+{
+  "name": "arjun-guruji-content",
+  "private": true,
+  "type": "module",
+  "description": "Publishes events and announcements to Firestore from JSON files. Not part of the website build.",
+  "scripts": {
+    "publish-content": "node publish.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
