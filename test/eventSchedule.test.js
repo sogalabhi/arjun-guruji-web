@@ -94,6 +94,16 @@ test("events get English-letter links with the date, unique and stable", () => {
   assert.equal(eventPath(events[1]), "/events/shri-mahaganapatihoma-2025-09-22");
 });
 
+test("an event's own slug field fixes its link, whatever the title", () => {
+  const start = Date.parse("2025-04-13T00:00:00+05:30");
+  const mapped = mapEvent("recurringEvent1", { title: "ಶ್ರೀ ಗುರುನಿವಾಸದಲ್ಲಿ ಗುರುವಾರದ ಭಜನೆ", startDate: new Date(start), frequency: "weekly", slug: " Sai Baba Arti " });
+  assert.equal(mapped.linkName, "sai-baba-arti");
+  const events = withSlugs([mapped, { id: "x", title: "ದತ್ತ ಜಯಂತಿ", start, frequency: "", linkName: "" }]);
+  assert.deepEqual(events.map((e) => e.slug), ["sai-baba-arti", "datta-jayanti-2025-04-13"]);
+  assert.equal(findEvent(events, "sai-baba-arti"), events[0]);
+  assert.equal(mapEvent("y", { title: "t", startDate: new Date(start) }).linkName, "");
+});
+
 test("events are found by slug or by their old Firestore id", () => {
   const events = withSlugs([{ id: "ಗುರು ಪೂರ್ಣಿಮೆ", title: "ಗುರು ಪೂರ್ಣಿಮೆ", start: Date.parse("2025-07-10T09:00:00+05:30"), frequency: "" }]);
   assert.equal(findEvent(events, "guru-purnime-2025-07-10"), events[0]);

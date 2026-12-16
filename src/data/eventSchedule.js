@@ -25,14 +25,15 @@ export const eventPath = (event) => `/events/${encodeURIComponent(event.slug || 
 // Gives each event a link in English letters, so shared links don't turn into
 // %E0%B2... strings: the title plus the start date ("shri-mahaganapati-homa-2025-09-22"),
 // or just the title for weekly programmes. Digits in the title are dropped since
-// the date is added. Repeated slugs get -2, -3 in id order so they stay stable.
+// the date is added. An event's own "slug" field, when set, is used instead.
+// Repeated slugs get -2, -3 in id order so they stay stable.
 export function withSlugs(events) {
   const taken = new Map();
   const slugs = new Map();
   for (const event of [...events].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) {
     const name = toSlug(event.title.replace(/[0-9೦-೯]+/g, " "));
     const date = new Date(dayOf(event.start) * DAY).toISOString().slice(0, 10);
-    const base = !name ? toSlug(event.id) || "event" : event.frequency === "weekly" ? name : `${name}-${date}`;
+    const base = event.linkName || (!name ? toSlug(event.id) || "event" : event.frequency === "weekly" ? name : `${name}-${date}`);
     const count = (taken.get(base) ?? 0) + 1;
     taken.set(base, count);
     slugs.set(event, count === 1 ? base : `${base}-${count}`);
@@ -76,6 +77,9 @@ export function mapEvent(id, data) {
     // Optional: programmes that belong together (e.g. "Navaratri 2026") share a series name
     // and are listed as one entry.
     series: text(data.series),
+    // Optional: a fixed link name ("sai-baba-arti"), so the link stays short and doesn't
+    // change when the title does.
+    linkName: toSlug(text(data.slug)),
   };
 }
 
