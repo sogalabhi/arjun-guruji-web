@@ -7,6 +7,21 @@ import { clearSession, setHandlers, setMetadata, setPositionState, SKIP_SECONDS,
 // changes. Behaviour follows the app's GlobalAudioPlayerBloc (see docs/web_rebuild_plan.md).
 
 const KEY = "audio-settings";
+const RATE_KEY = "audiobook-rate";
+const SLEEP_FADE_MS = 8000;
+
+// Audiobook chapters always play in order at the listener's chosen speed; music keeps
+// shuffle, repeat and normal speed.
+const isBook = (track) => track?.kind === "audiobook";
+
+function loadRate() {
+  try {
+    const r = Number(localStorage.getItem(RATE_KEY));
+    return r >= 0.5 && r <= 3 ? r : 1;
+  } catch {
+    return 1;
+  }
+}
 const DEFAULT_PREFS = { shuffle: false, repeat: "off" };
 const EMPTY_QUEUE = { categoryId: null, tracks: [] };
 const EMPTY_TIME = { position: 0, duration: 0, buffered: 0 };
@@ -29,11 +44,14 @@ export default function AudioProvider({ children }) {
   const [direction, setDirection] = useState(1); // 1 = moved forward, -1 = moved back (for slide animations)
   const [prefs, setPrefs] = useState(loadPrefs);
   const [time, setTime] = useState(EMPTY_TIME);
+  const [bookRate, setBookRate] = useState(loadRate);
+  // null | { mode: "end" } (pause when this chapter ends) | { mode: "time", until: epoch ms }
+  const [sleep, setSleepState] = useState(null);
 
   // Latest values for event handlers and actions, which must not read stale state.
   const live = useRef(null);
   if (live.current === null) {
-    live.current = { queue: EMPTY_QUEUE, index: -1, status: "idle", prefs, lastPosition: 0, resumeAt: null };
+    live.current = { queue: EMPTY_QUEUE, index: -1, status: "idle", prefs, lastPosition: 0, resumeAt: null, bookRate, sleep: null };
   }
 
   const getAudio = useCallback(() => {
@@ -43,6 +61,29 @@ export default function AudioProvider({ children }) {
       audioRef.current = audio;
     }
     return audioRef.current;
+  }, []);
+
+  // Shuffle and repeat for what is playing now: audiobooks ignore them.
+  const rules = useCallback(() => {
+    const L = live.current;
+    return isBook(L.queue.tracks[L.index]) ? { shuffle: false, repeat: "off" } : L.prefs;
+  }, []);
+
+  // A new source resets the speed to defaultPlaybackRate, so set both.
+  const applyTrackSettings = useCallback(
+    (track) => {
+      const audio = getAudio();
+      const rate = isBook(track) ? live.current.bookRate : 1;
+      audio.defaultPlaybackRate = rate;
+      audio.playbackRate = rate;
+      audio.loop = !isBook(track) && live.current.prefs.repeat === "one";
+    },
+    [getAudio],
+  );
+
+  const setSleepMode = useCallback((value) => {
+    live.current.sleep = value;
+    setSleepState(value);
   }, []);
 
   const setStatus = useCallback((next) => {
@@ -111,10 +152,11 @@ export default function AudioProvider({ children }) {
       setTime(EMPTY_TIME);
       setStatus(autoplay ? "loading" : "paused");
       audio.src = track.audioUrl;
+      applyTrackSettings(track);
       setMetadata(track);
       if (autoplay) requestPlay(audio);
     },
-    [getAudio, requestPlay, setStatus],
+    [applyTrackSettings, getAudio, requestPlay, setStatus],
   );
 
   // End of the list with Repeat off: stay on the last track, paused at 0:00, so it can be replayed.
@@ -139,8 +181,9 @@ export default function AudioProvider({ children }) {
     requestPlay(audio);
   }, [getAudio, requestPlay, setStatus]);
 
+  // at: start from this many seconds (audiobooks resume where the listener stopped).
   const play = useCallback(
-    (tracks, i, { fresh = false } = {}) => {
+    (tracks, i, { fresh = false, at = null } = {}) => {
       const track = tracks[i];
       if (!track) return;
       const L = live.current;
@@ -152,22 +195,26 @@ export default function AudioProvider({ children }) {
         L.index = i;
         setIndex(i);
         const audio = getAudio();
+        if (at != null) {
+          audio.currentTime = clampSeek(at, audio.duration);
+          L.lastPosition = audio.currentTime;
+        }
         if (L.status === "error") retry();
         else if (audio.paused) requestPlay(audio);
         return;
       }
-      startTrack(i, { autoplay: true, dir: 1 });
+      startTrack(i, { autoplay: true, dir: i >= L.index ? 1 : -1, resumeAt: at });
     },
     [commitQueue, getAudio, requestPlay, retry, startTrack],
   );
 
   // Loads a track without playing it (a shared player link).
   const load = useCallback(
-    (tracks, i) => {
+    (tracks, i, { at = null } = {}) => {
       const track = tracks[i];
       if (!track) return;
       commitQueue(tracks, track.categoryId);
-      startTrack(i, { autoplay: false });
+      startTrack(i, { autoplay: false, resumeAt: at });
     },
     [commitQueue, startTrack],
   );
@@ -187,16 +234,11 @@ export default function AudioProvider({ children }) {
   const next = useCallback(() => {
     const L = live.current;
     if (L.index < 0) return;
-    const target = nextIndex({
-      index: L.index,
-      length: L.queue.tracks.length,
-      shuffle: L.prefs.shuffle,
-      repeat: L.prefs.repeat,
-      random: Math.random(),
-    });
+    const { shuffle, repeat } = rules();
+    const target = nextIndex({ index: L.index, length: L.queue.tracks.length, shuffle, repeat, random: Math.random() });
     if (target === null) stopAtEnd();
     else startTrack(target, { autoplay: true, dir: 1 });
-  }, [startTrack, stopAtEnd]);
+  }, [rules, startTrack, stopAtEnd]);
 
   const seek = useCallback(
     (seconds) => {
@@ -220,12 +262,12 @@ export default function AudioProvider({ children }) {
       position: audio.currentTime,
       index: L.index,
       length: L.queue.tracks.length,
-      shuffle: L.prefs.shuffle,
+      shuffle: rules().shuffle,
       random: Math.random(),
     });
     if (action.restart) seek(0);
     else startTrack(action.index, { autoplay: true, dir: -1 });
-  }, [getAudio, seek, startTrack]);
+  }, [getAudio, rules, seek, startTrack]);
 
   const skip = useCallback(
     (seconds) => {
@@ -246,6 +288,38 @@ export default function AudioProvider({ children }) {
   const setShuffle = useCallback((on) => updatePrefs({ shuffle: Boolean(on) }), [updatePrefs]);
   const cycleRepeat = useCallback(() => updatePrefs({ repeat: nextRepeat(live.current.prefs.repeat) }), [updatePrefs]);
 
+  // Audiobook speed, remembered on this device. Music always plays at normal speed.
+  const setRate = useCallback(
+    (rate) => {
+      const L = live.current;
+      L.bookRate = rate;
+      setBookRate(rate);
+      if (isBook(L.queue.tracks[L.index])) {
+        const audio = getAudio();
+        audio.defaultPlaybackRate = rate;
+        audio.playbackRate = rate;
+        syncPosition();
+      }
+    },
+    [getAudio, syncPosition],
+  );
+
+  // The exact current time, for screens that follow the audio every frame
+  // (TimeContext only updates a few times a second).
+  const position = useCallback(() => getAudio().currentTime || 0, [getAudio]);
+
+  // Sleep timer: minutes (a number), "end" (pause when this chapter ends), or null to cancel.
+  const setSleep = useCallback(
+    (value) => {
+      const audio = getAudio();
+      audio.volume = 1;
+      if (value === "end") setSleepMode({ mode: "end" });
+      else if (typeof value === "number" && value > 0) setSleepMode({ mode: "time", until: Date.now() + value * 60000 });
+      else setSleepMode(null);
+    },
+    [getAudio, setSleepMode],
+  );
+
   // Pause, reset and clear the queue; the mini player slides away.
   const stop = useCallback(() => {
     const L = live.current;
@@ -262,8 +336,10 @@ export default function AudioProvider({ children }) {
     setIndex(-1);
     setStatusState("idle");
     setTime(EMPTY_TIME);
+    setSleepMode(null);
+    audio.volume = 1;
     clearSession();
-  }, [getAudio]);
+  }, [getAudio, setSleepMode]);
 
   const current = useCallback(() => {
     const L = live.current;
@@ -299,11 +375,20 @@ export default function AudioProvider({ children }) {
       },
       ended: () => {
         if (!active()) return;
+        if (L.sleep?.mode === "end") {
+          // Sleep at the end of this chapter: stop here, with the next one ready to resume.
+          setSleepMode(null);
+          const following = L.index + 1 < L.queue.tracks.length && isBook(L.queue.tracks[L.index]);
+          if (following) startTrack(L.index + 1, { autoplay: false, dir: 1 });
+          else stopAtEnd();
+          return;
+        }
+        const { shuffle, repeat } = rules();
         const action = endedAction({
-          repeat: L.prefs.repeat,
+          repeat,
           index: L.index,
           length: L.queue.tracks.length,
-          shuffle: L.prefs.shuffle,
+          shuffle,
           random: Math.random(),
         });
         if (action === "replay") {
@@ -326,6 +411,7 @@ export default function AudioProvider({ children }) {
         if (L.resumeAt != null && L.resumeAt > 0) {
           audio.currentTime = clampSeek(L.resumeAt, audio.duration);
         }
+        audio.playbackRate = audio.defaultPlaybackRate;
         L.resumeAt = null;
         publishTime();
         syncPosition();
@@ -373,12 +459,49 @@ export default function AudioProvider({ children }) {
       removeHandlers();
       audio.pause();
     };
-  }, [getAudio, next, previous, publishTime, requestPlay, retry, seek, setStatus, skip, startTrack, stopAtEnd, syncPosition]);
+  }, [getAudio, next, previous, publishTime, requestPlay, retry, rules, seek, setSleepMode, setStatus, skip, startTrack, stopAtEnd, syncPosition]);
 
-  // Repeat One loops natively, which also keeps going with the screen locked.
+  const track = index >= 0 ? (queue.tracks[index] ?? null) : null;
+
+  // Repeat One loops natively, which also keeps going with the screen locked. Never for audiobooks.
   useEffect(() => {
-    getAudio().loop = prefs.repeat === "one";
-  }, [getAudio, prefs.repeat]);
+    getAudio().loop = prefs.repeat === "one" && !isBook(track);
+  }, [getAudio, prefs.repeat, track]);
+
+  // Timed sleep: the volume fades out over the last few seconds, then playback pauses.
+  useEffect(() => {
+    if (sleep?.mode !== "time") return undefined;
+    const audio = getAudio();
+    let raf = 0;
+    const fade = () => {
+      const left = sleep.until - Date.now();
+      if (left <= 0) {
+        audio.pause();
+        audio.volume = 1;
+        setSleepMode(null);
+        return;
+      }
+      audio.volume = Math.min(1, left / SLEEP_FADE_MS) ** 2;
+      raf = requestAnimationFrame(fade);
+    };
+    // Animation frames stop in a background tab, so a timer also ends it on time.
+    const startFade = setTimeout(() => (raf = requestAnimationFrame(fade)), Math.max(0, sleep.until - Date.now() - SLEEP_FADE_MS));
+    const end = setTimeout(fade, Math.max(0, sleep.until - Date.now()) + 50);
+    return () => {
+      clearTimeout(startFade);
+      clearTimeout(end);
+      cancelAnimationFrame(raf);
+      audio.volume = 1;
+    };
+  }, [getAudio, sleep, setSleepMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(RATE_KEY, String(bookRate));
+    } catch {
+      // ignore
+    }
+  }, [bookRate]);
 
   useEffect(() => {
     try {
@@ -393,14 +516,13 @@ export default function AudioProvider({ children }) {
   }, [status]);
 
   const actions = useMemo(
-    () => ({ play, load, toggle, next, previous, seek, skip, toggleShuffle, setShuffle, cycleRepeat, stop, retry, current }),
-    [play, load, toggle, next, previous, seek, skip, toggleShuffle, setShuffle, cycleRepeat, stop, retry, current],
+    () => ({ play, load, toggle, next, previous, seek, skip, toggleShuffle, setShuffle, cycleRepeat, stop, retry, current, setRate, position, setSleep }),
+    [play, load, toggle, next, previous, seek, skip, toggleShuffle, setShuffle, cycleRepeat, stop, retry, current, setRate, position, setSleep],
   );
 
-  const track = index >= 0 ? (queue.tracks[index] ?? null) : null;
   const player = useMemo(
-    () => ({ queue, index, track, status, direction, shuffle: prefs.shuffle, repeat: prefs.repeat, actions }),
-    [queue, index, track, status, direction, prefs, actions],
+    () => ({ queue, index, track, status, direction, shuffle: prefs.shuffle, repeat: prefs.repeat, bookRate, sleep, actions }),
+    [queue, index, track, status, direction, prefs, bookRate, sleep, actions],
   );
 
   return (
