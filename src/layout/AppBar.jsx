@@ -13,7 +13,7 @@ export default function AppBar({ title, back = true, backTo = "/", actions = nul
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-app-bar text-white pt-safe-t pl-safe-l pr-safe-r shadow-md">
+    <header className="sticky top-0 z-30 bg-app-bar text-white pt-safe-t pl-safe-l pr-safe-r">
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-1 px-2">
         {back && <div className="flex w-12 shrink-0 justify-start">
             <button

@@ -14,7 +14,7 @@ const press = (fn) => () => {
 // player fits one screen. The visible text is short; screen readers hear the full name.
 export function SkipButtons() {
   const { actions } = usePlayer();
-  const skip = "audio-skip flex min-h-tap items-center gap-1 rounded-full border-2 border-white/40 bg-white/10 px-2.5 text-[16px] font-semibold transition-transform active:scale-95 active:bg-white/20";
+  const skip = "audio-skip flex min-h-tap items-center gap-1 rounded-full border-2 border-white/40 px-2.5 text-[16px] font-semibold transition-transform active:scale-95 active:bg-white/20";
   return (
     <div className="flex shrink-0 gap-2">
       <button type="button" onClick={press(() => actions.skip(-SKIP_SECONDS))} className={skip} style={{ "--rot": "-30deg" }}>
@@ -49,7 +49,7 @@ export default function PlayerControls() {
           <span>Previous</span>
         </button>
         <button type="button" onClick={press(actions.toggle)} className="flex flex-col items-center gap-1 rounded-2xl py-1 text-[16px]">
-          <span className="audio-play relative block rounded-full bg-tile text-navy shadow-lg">
+          <span className="audio-play relative block rounded-full bg-tile text-navy">
             <span className={`audio-pp-icon ${playing && !failed ? "" : "is-on"}`}><Icon name="play" size={36} /></span>
             <span className={`audio-pp-icon ${playing && !failed ? "is-on" : ""}`}><Icon name="pause" size={36} /></span>
             {loading && <span className="audio-ring" aria-hidden="true" />}
@@ -67,7 +67,7 @@ export default function PlayerControls() {
           type="button"
           aria-pressed={shuffle}
           onClick={press(actions.toggleShuffle)}
-          className={`audio-pill flex min-h-tap items-center justify-center gap-2 rounded-full border-2 px-3 py-2 text-[16px] font-semibold ${shuffle ? "border-tile bg-tile text-navy" : "border-white/50 bg-white/10 text-white"}`}
+          className={`audio-pill flex min-h-tap items-center justify-center gap-2 rounded-full border-2 px-3 py-2 text-[16px] font-semibold ${shuffle ? "border-tile bg-tile text-navy" : "border-white/50 text-white"}`}
         >
           <Icon name="shuffle" size={22} />
           <span>Shuffle: {shuffle ? "On" : "Off"}</span>
@@ -76,7 +76,7 @@ export default function PlayerControls() {
           type="button"
           aria-pressed={repeat !== "off"}
           onClick={press(actions.cycleRepeat)}
-          className={`audio-pill flex min-h-tap items-center justify-center gap-2 rounded-full border-2 px-3 py-2 text-[16px] font-semibold ${repeat !== "off" ? "border-tile bg-tile text-navy" : "border-white/50 bg-white/10 text-white"}`}
+          className={`audio-pill flex min-h-tap items-center justify-center gap-2 rounded-full border-2 px-3 py-2 text-[16px] font-semibold ${repeat !== "off" ? "border-tile bg-tile text-navy" : "border-white/50 text-white"}`}
         >
           <span key={repeat} className="audio-pop inline-flex"><Icon name={repeat === "one" ? "repeatOne" : "repeat"} size={22} /></span>
           <span>Repeat: {REPEAT_LABEL[repeat]}</span>

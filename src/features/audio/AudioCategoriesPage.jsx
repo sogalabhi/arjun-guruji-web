@@ -25,7 +25,7 @@ export default function AudioCategoriesPage() {
               key={c.id}
               to={audioCategoryPath(c.id)}
               unstable_viewTransition
-              className="audio-rise relative block aspect-[0.7] overflow-hidden rounded-xl bg-white/10 shadow-md transition-transform active:scale-[0.98]"
+              className="audio-rise relative block aspect-[0.7] overflow-hidden rounded-xl bg-white/10 transition-transform active:scale-[0.98]"
               style={{ "--d": `${Math.min(i, 8) * 40}ms` }}
             >
               {c.imageUrl ? (

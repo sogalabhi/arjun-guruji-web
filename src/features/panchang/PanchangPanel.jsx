@@ -11,7 +11,7 @@ export default function PanchangPanel({ date, city }) {
     ["Rahu Kaala", formatPeriod(info.rahuStart, info.rahuEnd)], ["Yamaganda", formatPeriod(info.yamagandaStart, info.yamagandaEnd)], ["Gulika Kaala", formatPeriod(info.gulikaStart, info.gulikaEnd)],
   ];
   return (
-    <div className="rounded-2xl border border-white/20 bg-white/10 p-4 sm:p-5">
+    <div className="rounded-2xl border border-white/20 p-4 sm:p-5">
       <h3 className="text-[16px] text-white/80">Tithi at sunrise</h3>
       <p className="mt-1 text-xl font-semibold text-tile">{info.paksha} {info.tithiName}</p>
       <p className="mt-2 text-[16px] text-white/80">{city} · All times in IST</p>

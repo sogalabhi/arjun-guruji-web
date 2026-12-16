@@ -83,7 +83,7 @@ function Section({ title, source, results }) {
         {results.length > 0 && <span className="ml-2 font-normal normal-case tracking-normal">{results.length}</span>}
       </h2>
       {source.error ? (
-        <p className="rounded-2xl bg-white/10 px-3 py-4 text-[15px]">
+        <p className="rounded-2xl border border-white/20 px-3 py-4 text-[15px]">
           Could not load {title.toLowerCase()}.{" "}
           <button type="button" onClick={source.reload} className="min-h-tap font-semibold underline">Try again</button>
         </p>
@@ -93,7 +93,7 @@ function Section({ title, source, results }) {
           <Skeleton className="h-16" />
         </div>
       ) : (
-        <ul className="overflow-hidden rounded-2xl bg-white/10">
+        <ul className="border-y border-white/15">
           {results.map((r) => (
             <li key={r.key} className="border-b border-white/15 last:border-0">
               <Link to={r.to} className="flex min-h-[64px] items-center gap-3 px-3 py-2 active:bg-white/10">

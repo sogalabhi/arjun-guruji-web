@@ -124,7 +124,7 @@ export default function PdfReader({ book }) {
       ) : (
         <>
           {/* One slim row under the app bar: page on the left, zoom on the right. */}
-          <div className="sticky top-[calc(56px+env(safe-area-inset-top))] z-20 -mt-4 mb-2 flex h-10 items-center justify-between gap-2 bg-navy/85 px-2 text-[15px] backdrop-blur">
+          <div className="sticky top-[calc(56px+env(safe-area-inset-top))] z-20 -mt-4 mb-2 flex h-10 items-center justify-between gap-2 bg-navy px-2 text-[15px]">
             <div className="flex items-center">
               <button type="button" className={button} onClick={() => goTo(current - 1)} disabled={current <= 1} aria-label="Previous page">‹</button>
               <form onSubmit={submitJump} className="flex items-center gap-1">
@@ -188,7 +188,7 @@ function PdfPage({ pdf, number, ratio, draw, zoom }) {
   }, [pdf, number, draw, zoom]);
 
   return (
-    <div id={`pdf-page-${number}`} data-page={number} ref={box} className="relative scroll-mt-32 overflow-hidden rounded-md bg-white shadow-md" style={{ aspectRatio: `1 / ${pageRatio}` }}>
+    <div id={`pdf-page-${number}`} data-page={number} ref={box} className="relative scroll-mt-32 overflow-hidden rounded-md bg-white" style={{ aspectRatio: `1 / ${pageRatio}` }}>
       <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-label={`Page ${number}`} role="img" />
       {!drawn && <span className="absolute inset-0 flex items-center justify-center text-[16px] text-muted">Page {number}</span>}
     </div>

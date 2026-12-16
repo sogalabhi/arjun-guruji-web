@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 // Cover tile like the app's ImageGridItem: image, dark fade at the bottom, title.
 export default function ImageTile({ to, imageUrl, title, badge }) {
   return (
-    <Link to={to} className="group relative block aspect-[0.7] overflow-hidden rounded-xl bg-white/10 shadow-md active:scale-[0.98] transition-transform">
+    <Link to={to} className="group relative block aspect-[0.7] overflow-hidden rounded-xl bg-white/10 active:scale-[0.98] transition-transform">
       {imageUrl ? (
         <img src={imageUrl} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       ) : (

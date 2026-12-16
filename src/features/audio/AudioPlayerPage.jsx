@@ -117,7 +117,7 @@ export default function AudioPlayerPage() {
           {status === "error" ? "" : `${playing ? "Now playing" : "Paused"}: ${track.title}`}
         </p>
         {status === "error" && (
-          <div role="alert" className="mt-3 flex shrink-0 items-center gap-3 rounded-2xl border-2 border-white/60 bg-black/40 p-3">
+          <div role="alert" className="mt-3 flex shrink-0 items-center gap-3 rounded-2xl border-2 border-white/60 p-3">
             <p className="min-w-0 flex-1 text-[16px]">
               <span className="font-semibold">Couldn&rsquo;t play this track.</span> Check your internet.
             </p>
@@ -151,41 +151,16 @@ export default function AudioPlayerPage() {
 
   return (
     <Page title="Audio player" docTitle={track?.title} backTo={audioCategoryPath(categoryId)} variant="overlay" maxWidth="max-w-xl" fit>
-      <Backdrop imageUrl={track?.imageUrl ?? ""} trackKey={trackKey} />
+      <div className="fixed inset-0 -z-10 bg-app-bar" aria-hidden="true" />
       {body}
     </Page>
-  );
-}
-
-// The artwork, blurred and darkened, behind the whole screen. The previous picture stays
-// underneath while the new one fades in.
-function Backdrop({ imageUrl, trackKey }) {
-  const [layers, setLayers] = useState(() => [{ key: trackKey, url: imageUrl, fade: false }]);
-  if (layers[layers.length - 1].key !== trackKey) {
-    setLayers([...layers.slice(-1), { key: trackKey, url: imageUrl, fade: true }]);
-  }
-  return (
-    <div className="fixed inset-0 -z-10 overflow-hidden bg-app-bar" aria-hidden="true">
-      {layers.map(
-        (layer) =>
-          layer.url && (
-            <img
-              key={layer.key}
-              src={layer.url}
-              alt=""
-              className={`absolute inset-0 h-full w-full scale-110 object-cover blur-2xl ${layer.fade ? "audio-fade-in" : ""}`}
-            />
-          ),
-      )}
-      <div className="absolute inset-0 bg-black/60" />
-    </div>
   );
 }
 
 function Segmented({ view, onChange }) {
   const active = VIEWS.findIndex(([value]) => value === view);
   return (
-    <div role="group" aria-label="Show" className="audio-seg shrink-0 rounded-full bg-black/35" style={{ "--i": active }}>
+    <div role="group" aria-label="Show" className="audio-seg shrink-0 rounded-full border border-white/30" style={{ "--i": active }}>
       <span className="audio-seg-pill rounded-full bg-tile" aria-hidden="true" />
       {VIEWS.map(([value, label]) => (
         <button
@@ -208,7 +183,6 @@ function ArtPanel({ track, playing, slide, trackKey }) {
       {/* The image is a square as large as the space left over allows (audio.css). */}
       <div className="audio-art-box w-full">
         <div className={`audio-art ${playing ? "is-playing" : ""}`} style={{ viewTransitionName: "player-art" }}>
-          <span className="audio-art-shadow" />
           {track.imageUrl ? (
             <img src={track.imageUrl} alt="" className="relative aspect-square w-full rounded-2xl object-cover" />
           ) : (
@@ -229,7 +203,7 @@ function ArtPanel({ track, playing, slide, trackKey }) {
 function LyricsPanel({ track }) {
   const fontSize = useReaderSettings()?.settings.fontSize ?? 20;
   return (
-    <div role="region" aria-label="Lyrics" tabIndex={0} className="audio-panel overflow-y-auto overscroll-contain rounded-2xl bg-black/30 p-4">
+    <div role="region" aria-label="Lyrics" tabIndex={0} className="audio-panel overflow-y-auto overscroll-contain py-2">
       {track.lyrics ? (
         <p className="whitespace-pre-line font-kannada" style={{ fontSize, lineHeight: 1.8 }}>
           {track.lyrics}
@@ -253,7 +227,7 @@ function QueuePanel({ list, currentIndex, status, onPick }) {
   }, []);
 
   return (
-    <ul ref={box} aria-label="Up next" className="audio-panel relative overflow-y-auto overscroll-contain rounded-2xl bg-black/30">
+    <ul ref={box} aria-label="Up next" className="audio-panel relative overflow-y-auto overscroll-contain border-y border-white/15">
       {list.map((t, i) => {
         const isCurrent = i === currentIndex;
         return (
@@ -262,7 +236,7 @@ function QueuePanel({ list, currentIndex, status, onPick }) {
               type="button"
               onClick={() => onPick(i)}
               aria-current={isCurrent ? "true" : undefined}
-              className={`flex min-h-[56px] w-full items-center gap-3 px-3 py-2 text-left ${isCurrent ? "bg-white/20" : "active:bg-white/10"}`}
+              className={`flex min-h-[56px] w-full items-center gap-3 px-3 py-2 text-left ${isCurrent ? "text-tile" : "active:bg-white/10"}`}
             >
               <span className="w-7 shrink-0 text-center text-[16px] tabular-nums opacity-80">{i + 1}</span>
               <span className="min-w-0 flex-1 font-kannada text-[17px] font-semibold leading-snug">{t.title}</span>

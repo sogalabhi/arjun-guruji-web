@@ -7,7 +7,7 @@ function ExternalLink({ href, className = "", children, ...rest }) {
 }
 
 // Large round icon buttons; each has an aria-label naming the action.
-const actionButton = "flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-lg transition-transform active:scale-95";
+const actionButton = "flex h-20 w-20 items-center justify-center rounded-full bg-white transition-transform active:scale-95";
 
 function PhoneLogo() {
   return <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#010036" /><path fill="#FFD146" d="M9.2 6.5 10.5 9c.2.4.1.8-.2 1.1l-.9.8a8 8 0 0 0 3.7 3.7l.8-.9c.3-.3.7-.4 1.1-.2l2.5 1.3c.4.2.6.6.5 1l-.3 1.5c-.1.5-.5.8-1 .8C10.6 18 6 13.4 6 7.3c0-.5.3-.9.8-1l1.5-.3c.4-.1.8.1.9.5Z" /></svg>;
@@ -41,7 +41,7 @@ export default function ContactPage() {
         <h2 id="locations-heading" className="mb-3 text-lg font-semibold">Visit us</h2>
         <div className="space-y-3">
           {info.locations.map((place) => (
-            <article key={place.title} className="rounded-2xl border border-white/20 bg-white/10 p-4 sm:p-5">
+            <article key={place.title} className="rounded-2xl border border-white/20 p-4 sm:p-5">
               <h3 className="flex items-start gap-2 text-[18px] font-semibold"><Icon name="pin" size={22} className="mt-0.5 shrink-0 text-tile" />{place.title}</h3>
               <address className="mt-3 font-kannada text-[17px] not-italic leading-relaxed text-white/90">{place.address}</address>
               {place.directions && <p lang="kn" className="mt-3 font-kannada text-[17px] leading-relaxed text-white/90">{place.directions}</p>}
@@ -49,14 +49,14 @@ export default function ContactPage() {
             </article>
           ))}
         </div>
-        <div className="mt-3 rounded-2xl border border-white/20 bg-white/10 p-4 sm:p-5">
+        <div className="mt-3 rounded-2xl border border-white/20 p-4 sm:p-5">
           <h3 className="flex items-center gap-2 text-[18px] font-semibold"><Icon name="bus" size={22} className="text-tile" />Bus to the Ashrama</h3>
           <p lang="kn" className="mt-3 font-kannada text-[17px] leading-relaxed text-white/90">ಸಾರಿಗೆ ಸೌಕರ್ಯ ಮಾಹಿತಿ: ಮೈಸೂರು ಬಸ್ ನಿಲ್ದಾಣದಿಂದ ಬನ್ನೂರು ಕಡೆಗೆ ತೆರಳುವ ಬಸ್ ನಂಬರ್: 308, 328, 405. ಇಳಿಯುವ ಸ್ಥಳ: ಬಿದರಹುಂಡಿ ಗೇಟ್.</p>
         </div>
       </section>
       <section aria-labelledby="social-heading" className="mt-7">
         <h2 id="social-heading" className="mb-3 text-lg font-semibold">Online</h2>
-        <div className="overflow-hidden rounded-2xl border border-white/20 bg-white/10">
+        <div className="overflow-hidden rounded-2xl border border-white/20">
           {info.social.map((link) => (
             <ExternalLink key={link.title} href={link.url} className="flex min-h-[60px] items-center gap-3 border-b border-white/15 px-4 py-3 last:border-0 active:bg-white/10"><Icon name={link.icon} size={22} className="shrink-0 text-tile" /><span className="flex-1 text-[17px]">{link.title}</span><Icon name="external" size={18} className="shrink-0 text-white/70" /></ExternalLink>
           ))}

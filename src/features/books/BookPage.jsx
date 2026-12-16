@@ -55,14 +55,14 @@ function ChapterList({ book }) {
         </Link>
       )}
       {lastChapter && (
-        <Link to={chapterPath(book.id, last)} className="mb-4 block rounded-2xl bg-tile px-4 py-4 text-ink shadow-md active:opacity-90">
+        <Link to={chapterPath(book.id, last)} className="mb-4 block rounded-2xl bg-tile px-4 py-4 text-ink active:opacity-90">
           <span className="block text-[15px]">Continue reading</span>
           <span className="block truncate font-kannada text-lg font-semibold">
             {last} · {lastChapter.title}
           </span>
         </Link>
       )}
-      <ol className="overflow-hidden rounded-2xl bg-white/10">
+      <ol className="border-y border-white/15">
         {book.chapters.map((c, i) => (
           <li key={i} className="border-b border-white/15 last:border-0">
             <Link to={chapterPath(book.id, i + 1)} className="flex min-h-[64px] items-center gap-3 px-4 py-3 active:bg-white/10">

@@ -32,7 +32,7 @@ export function LyricsCategoriesPage() {
       ) : (
         <TileGrid>
           {categories.data.map((c) => (
-            <Link key={c.name} to={categoryPath(c.name)} className="relative block aspect-[0.7] overflow-hidden rounded-xl shadow-md transition-transform active:scale-[0.98]">
+            <Link key={c.name} to={categoryPath(c.name)} className="relative block aspect-[0.7] overflow-hidden rounded-xl transition-transform active:scale-[0.98]">
               <img src={c.imageUrl} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               <span className="absolute inset-x-3 bottom-3">
@@ -72,7 +72,7 @@ export function LyricsCategoryPage() {
 
 function LyricList({ items, showCategory = false }) {
   return (
-    <ul className="overflow-hidden rounded-2xl bg-white/10">
+    <ul className="border-y border-white/15">
       {items.map((l) => (
         <li key={l.id} className="border-b border-white/15 last:border-0">
           <Link to={lyricPath(l)} className="flex min-h-[64px] items-center gap-3 px-3 py-2 active:bg-white/10">

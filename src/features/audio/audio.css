@@ -23,12 +23,6 @@
 .audio-slide-next { animation: audio-slide-next var(--t-med) var(--ease-out) backwards; }
 .audio-slide-prev { animation: audio-slide-prev var(--t-med) var(--ease-out) backwards; }
 
-/* Blurred background layer fading in over the previous one. */
-@keyframes audio-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.audio-fade-in { animation: audio-fade-in var(--t-slow) var(--ease-out) backwards; }
 
 /* Segmented control panels crossfade with a small rise. */
 @keyframes audio-panel-in {
@@ -78,15 +72,6 @@
   transition: transform var(--t-slow) var(--ease-spring);
 }
 .audio-art.is-playing { transform: scale(1); }
-.audio-art-shadow {
-  position: absolute;
-  inset: 0;
-  border-radius: 1rem;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
-  opacity: 0.3;
-  transition: opacity var(--t-slow) var(--ease-out);
-}
-.audio-art.is-playing .audio-art-shadow { opacity: 1; }
 
 /* Segmented control with a sliding pill. */
 .audio-seg {

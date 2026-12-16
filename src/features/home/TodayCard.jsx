@@ -69,7 +69,7 @@ export default function TodayCard() {
   const event = live[0] ?? nextProgramme(data ?? [], now);
 
   return (
-    <section className="rounded-2xl border border-white/20 bg-white/10 p-3 sm:p-5" aria-labelledby="today-heading">
+    <section className="rounded-2xl border border-white/20 p-3 sm:p-5" aria-labelledby="today-heading">
       <div className="flex items-start gap-3">
         <Icon name="calendar" className="mt-1 shrink-0 text-tile" />
         <div className="min-w-0 flex-1">

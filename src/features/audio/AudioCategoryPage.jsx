@@ -41,7 +41,7 @@ export default function AudioCategoryPage() {
       ) : (
         <>
           {category.imageUrl && (
-            <div className="mb-4 aspect-video overflow-hidden rounded-2xl bg-white/10 shadow-md">
+            <div className="mb-4 aspect-video overflow-hidden rounded-2xl bg-white/10">
               <img
                 src={category.imageUrl}
                 alt=""
@@ -67,13 +67,13 @@ export default function AudioCategoryPage() {
                 <button
                   type="button"
                   onClick={shuffle}
-                  className="flex min-h-[56px] items-center justify-center gap-2 rounded-xl border-2 border-white/60 bg-white/10 px-3 text-[18px] font-semibold transition-transform active:scale-[0.98]"
+                  className="flex min-h-[56px] items-center justify-center gap-2 rounded-xl border-2 border-white/60 px-3 text-[18px] font-semibold transition-transform active:scale-[0.98]"
                 >
                   <Icon name="shuffle" size={22} />
                   <span>Shuffle</span>
                 </button>
               </div>
-              <ul className="overflow-hidden rounded-2xl bg-white/10">
+              <ul className="border-y border-white/15">
                 {tracks.map((t, i) => {
                   const isCurrent = playing?.id === t.id && playing.categoryId === t.categoryId;
                   return (
@@ -84,7 +84,7 @@ export default function AudioCategoryPage() {
                         onClick={(e) => {
                           if (isPlainClick(e)) actions.play(tracks, i);
                         }}
-                        className={`flex min-h-[64px] items-center gap-3 px-3 py-2 active:bg-white/10 ${isCurrent ? "bg-white/20" : ""}`}
+                        className={`flex min-h-[64px] items-center gap-3 px-3 py-2 active:bg-white/10 ${isCurrent ? "text-tile" : ""}`}
                       >
                         <span className="w-7 shrink-0 text-center text-[16px] tabular-nums opacity-80">{i + 1}</span>
                         <span className="min-w-0 flex-1">

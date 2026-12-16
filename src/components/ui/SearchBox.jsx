@@ -18,7 +18,7 @@ export default function SearchBox({ value, onChange, placeholder = "Search", aut
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="min-h-[48px] w-full rounded-xl border border-white/25 bg-white/10 pl-10 pr-3 font-kannada text-[17px] text-white placeholder:text-white/60 focus:border-white/60 focus:outline-none"
+        className="min-h-[48px] w-full rounded-xl border border-white/25 bg-transparent pl-10 pr-3 font-kannada text-[17px] text-white placeholder:text-white/60 focus:border-white/60 focus:outline-none"
       />
     </div>
   );

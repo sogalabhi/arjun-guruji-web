@@ -31,7 +31,7 @@ export default function IosInstallHint() {
   };
 
   return (
-    <aside aria-label="Add to Home Screen" className="mt-5 flex items-start gap-3 rounded-2xl border border-white/25 bg-white/10 p-4">
+    <aside aria-label="Add to Home Screen" className="mt-5 flex items-start gap-3 rounded-2xl border border-white/25 p-4">
       <span className="mt-0.5 shrink-0 text-tile"><Icon name="share" size={26} /></span>
       <div className="min-w-0 flex-1">
         <p className="text-[17px] font-semibold">Add Arjun Guruji to your Home Screen</p>
