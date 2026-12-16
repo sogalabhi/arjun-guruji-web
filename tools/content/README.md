@@ -45,7 +45,8 @@ One entry, or a list of them:
 }
 ```
 
-- **`id`** becomes the link `https://arjunguruji.vercel.app/events/<id>`. Use lowercase words and the year.
+- **`id`**: use lowercase words and the year.
+- **`slug`** (optional field): a fixed link name, so the link is `https://arjunguruji.vercel.app/events/<slug>` whatever the title. Without it, the link is made from the title and date.
 - **Dates:** a date like `"2026-12-23"` means midnight in India. Use a full time with a zone for anything else, e.g. `"2026-10-11T18:00:00+05:30"`.
 - **Defaults:** a new event (`"mode": "create"`, the default) gets the fields every app version needs: eventType Simple, status Upcoming, isFeatured false, interestedCount 0 and empty texts and list.
 - **Never overwrites:** creating an event whose id already exists fails.
