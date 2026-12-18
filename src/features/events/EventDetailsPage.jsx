@@ -114,7 +114,7 @@ export default function EventDetailsPage() {
       {photos.length > 1 && (
         <section className="mt-6">
           <h3 className="text-[16px] font-semibold uppercase tracking-wide text-tile">Photos</h3>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="mt-3 grid grid-cols-3 gap-1.5 sm:grid-cols-4">
             {photos.map((url, index) => (
               <button type="button" key={url} onClick={(click) => setPhoto({ index, trigger: click.currentTarget })} aria-label={`Open photo ${index + 1}`} className="overflow-hidden rounded-xl">
                 <img src={url} alt={`${event.title}, photo ${index + 1}`} loading="lazy" className="aspect-square w-full object-cover" />
