@@ -15,6 +15,7 @@ const tiles = [
   { title: "Audio", icon: "music", to: "/audio" },
   { title: "Lyrics", icon: "lyrics", to: "/lyrics" },
   { title: "Events", icon: "calendar", to: "/events" },
+  { title: "Gallery", icon: "camera", to: "/gallery" },
   { title: "Contact", icon: "phone", to: "/contact" },
 ];
 

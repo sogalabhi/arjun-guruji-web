@@ -31,6 +31,7 @@ const EventDetailsPage = lazy(() => import("./features/events/EventDetailsPage")
 const SeriesPage = lazy(() => import("./features/events/SeriesPage"));
 const NoticesPage = lazy(() => import("./features/notices/NoticesPage"));
 const PanchangPage = lazy(() => import("./features/panchang/PanchangPage"));
+const GalleryPage = lazy(() => import("./features/gallery/GalleryPage"));
 const SearchPage = lazy(() => import("./features/search/SearchPage"));
 const PrivacyPage = lazy(() => import("./features/privacy/PrivacyPage"));
 
@@ -60,7 +61,7 @@ const routes = [
   { path: "/search", element: <SearchPage /> },
   { path: "/privacy", element: <PrivacyPage /> },
   { path: "/songs", element: <Navigate to="/audio" replace /> },
-  { path: "/gallery", element: <Navigate to="/events" replace /> },
+  { path: "/gallery", element: <GalleryPage /> },
 
   { path: "/books", element: <BooksPage /> },
   { path: "/books/:bookId", element: <BookPage /> },
