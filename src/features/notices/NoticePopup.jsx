@@ -29,8 +29,8 @@ export default function NoticePopup({ notices, seen, now }) {
     >
       <div className="mx-auto max-w-2xl rounded-2xl bg-white p-3 text-ink shadow-2xl ring-1 ring-black/10">
         <p className="mb-1.5 text-[16px] font-semibold uppercase tracking-wide text-navy">New announcement</p>
+        {active.imageUrl && <img src={active.imageUrl} alt="" className="mb-2 max-h-[45vh] w-full rounded-xl bg-black/5 object-contain" />}
         <div className="flex gap-3">
-          {active.imageUrl && <img src={active.imageUrl} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />}
           <div className="min-w-0 flex-1">
             <p className="line-clamp-2 break-words font-kannada text-[17px] font-semibold leading-snug">{active.title}</p>
             {short && <p className="mt-0.5 line-clamp-2 break-words font-kannada text-[16px] leading-snug text-muted">{short}</p>}

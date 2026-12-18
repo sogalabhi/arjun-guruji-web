@@ -42,13 +42,13 @@ export default function NoticesPage() {
 
 function NoticeItem({ notice, now, unread, onPhoto }) {
   return (
-    <li className="flex gap-3 py-4">
+    <li className="py-4">
       {notice.imageUrl && (
-        <button type="button" onClick={(click) => onPhoto(click.currentTarget)} aria-label={`View picture: ${notice.title}`} className="h-16 w-16 shrink-0 self-start overflow-hidden rounded-xl bg-white/10 active:opacity-80">
-          <img src={notice.imageUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
+        <button type="button" onClick={(click) => onPhoto(click.currentTarget)} aria-label={`View picture: ${notice.title}`} className="mb-3 block w-full overflow-hidden rounded-xl bg-white/10 active:opacity-80">
+          <img src={notice.imageUrl} alt="" loading="lazy" className="h-auto w-full" />
         </button>
       )}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0">
         <h3 className="break-words font-kannada text-[18px] font-semibold leading-snug">
           {unread && <><span className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-tile align-middle" aria-hidden="true" /><span className="sr-only">New: </span></>}
           {notice.title}

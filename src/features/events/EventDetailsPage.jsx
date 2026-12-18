@@ -68,7 +68,7 @@ export default function EventDetailsPage() {
     <Shell title={event.title}>
       {photos[0] && (
         <button type="button" onClick={(click) => setPhoto({ index: 0, trigger: click.currentTarget })} aria-label="Open photo" className="mb-4 block w-full overflow-hidden rounded-2xl">
-          <img src={photos[0]} alt="" className="max-h-72 w-full object-cover" />
+          <img src={photos[0]} alt="" className="h-auto w-full" />
         </button>
       )}
       {cancelled(event) && <p role="status" className="mb-3 rounded-xl border border-tile p-3 text-lg font-semibold text-tile">This programme has been cancelled.</p>}
