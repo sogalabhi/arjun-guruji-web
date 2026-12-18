@@ -3,6 +3,7 @@
 // Audiobooks/gurudaari/. Set VITE_AUDIOBOOK_BASE (e.g. /gurudaari-audio/ in
 // .env.development.local) to play local copies instead.
 import index from "./gurudaari/index.json";
+import books from "./books.json";
 import { isHeard, readProgress, saveProgress } from "./progress";
 
 export { isHeard, readProgress, saveProgress };
@@ -14,9 +15,10 @@ const LOCAL_BASE = import.meta.env.VITE_AUDIOBOOK_BASE;
 const audioUrlFor = (bookId, file) =>
   LOCAL_BASE ? `${LOCAL_BASE}${file}` : `${STORAGE}${encodeURIComponent(`Audiobooks/${bookId}/${file}`)}?alt=media`;
 
-const ID = "gurudaari";
-const COVER =
-  "https://firebasestorage.googleapis.com/v0/b/arjun-guruji-app.appspot.com/o/Books%2Fimages%2Fbookgurudaari.jpg?alt=media&token=efa44a7c-6cea-42b2-9b1e-4d398c156955";
+// Book details shared with the app's list (/audiobooks/index.json, made at build time).
+const META = books.find((b) => b.id === "gurudaari");
+const ID = META.id;
+const COVER = META.cover;
 
 export const audiobookPath = (book) => `/audiobooks/${book.id}`;
 export const listenPath = (book, n, t) => `${audiobookPath(book)}/${n}${t ? `?t=${Math.floor(t)}` : ""}`;
@@ -32,9 +34,9 @@ const chapters = index.chapters.map((c) => ({
 export const GURUDAARI = {
   id: ID,
   // The same book in Books: its chapter n is audio chapter n - 1 (the audio starts at 0, ಪೀಠಿಕೆ).
-  bookId: "1. gurudaari",
+  bookId: META.bookId,
   title: index.book,
-  subtitle: "ಶ್ರೀ ಅರ್ಜುನ ಗುರೂಜಿಯವರ ಚರಿತ್ರೆ",
+  subtitle: META.subtitle,
   imageUrl: COVER,
   chapters,
   // The whole book as one queue for the site-wide player. One stable array, so the player
