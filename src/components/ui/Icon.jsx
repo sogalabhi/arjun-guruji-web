@@ -1,4 +1,5 @@
 const paths = {
+  sunrise: <><path d="M2 18h20M6 21.5h12M7 18a5 5 0 0 1 10 0M12 4v3.5M5.3 8.8l2.2 2.2M18.7 8.8l-2.2 2.2M2 14h2.5M19.5 14H22" /></>,
   book: <><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4z" /><path d="M13 7a3 3 0 0 1 3-3h5v14h-4a4 4 0 0 0-4 3" /></>,
   prayer: <><path d="m8 13 3-9c.4-1.2 2-1.2 2 0l3 9M12 4v12M8 13l-4 5 4 3 4-5 4 5 4-3-4-5" /></>,
   music: <><path d="M9 18V5l11-2v13M9 9l11-2" /><ellipse cx="6" cy="18" rx="3" ry="3" /><ellipse cx="17" cy="16" rx="3" ry="3" /></>,

@@ -15,6 +15,7 @@ const tiles = [
   { title: "Audio", icon: "music", to: "/audio" },
   { title: "Lyrics", icon: "lyrics", to: "/lyrics" },
   { title: "Events", icon: "calendar", to: "/events" },
+  { title: "Panchang", icon: "sunrise", to: "/panchang" },
   { title: "Gallery", icon: "camera", to: "/gallery" },
   { title: "Contact", icon: "phone", to: "/contact" },
 ];
@@ -50,13 +51,13 @@ export default function HomePage() {
         <Icon name="search" size={20} />
         <span>Search books, audio, lyrics…</span>
       </Link>
-      <nav aria-label="Explore" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+      <nav aria-label="Explore" className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-4">
         {tiles.map((tile) => (
-          <Link key={tile.to} to={tile.to} className="flex min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-2xl bg-tile px-3 py-3 text-center text-navy transition-transform active:scale-[0.98] motion-reduce:transform-none">
-            <Icon name={tile.icon} size={30} />
-            <span className="text-[18px] font-semibold">{tile.title}</span>
+          <Link key={tile.to} to={tile.to} className="flex min-h-[96px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-tile px-1.5 py-3 text-center text-navy transition-transform active:scale-[0.98] motion-reduce:transform-none">
+            <Icon name={tile.icon} size={28} />
+            <span className="max-w-full break-words text-[16px] font-semibold leading-tight sm:text-[18px]">{tile.title}</span>
             {tile.to === playingTile && status === "playing" && (
-              <span className="flex items-center gap-1.5 text-[16px] font-semibold"><Equalizer />Now playing</span>
+              <span className="flex items-center gap-1 text-[14px] font-semibold sm:text-[16px]"><Equalizer />Now playing</span>
             )}
           </Link>
         ))}
