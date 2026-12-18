@@ -42,6 +42,10 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `common.photos` | Photos | ಫೋಟೋಗಳು |  |
 | `common.open` | Open | ತೆರೆಯಿರಿ |  |
 | `common.allow` | Allow | ಅನುಮತಿಸಿ |  |
+| `common.cancel` | Cancel | ರದ್ದುಮಾಡಿ |  |
+| `common.noData` | No data available | ಮಾಹಿತಿ ಇಲ್ಲ |  |
+| `common.clear` | Clear | ಅಳಿಸಿ |  |
+| `common.retry` | Retry | ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ |  |
 
 ## Main sections
 
@@ -74,6 +78,8 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `home.nameLine1` | Sri Arjuna | ಶ್ರೀ ಅರ್ಜುನ | Two lines under the photo on small phones. |
 | `home.nameLine2` | Avadhoota Guruji | ಅವಧೂತ ಗುರೂಜಿ |  |
 | `home.trust` | SNSDS Trust · Mysuru | SNSDS ಟ್ರಸ್ಟ್ · ಮೈಸೂರು |  |
+| `home.announcements` | Announcements | ಪ್ರಕಟಣೆಗಳು |  |
+| `home.announcementsNew` | Announcements, {n} new | ಪ್ರಕಟಣೆಗಳು, {n} ಹೊಸದು |  |
 
 ## iPhone install hint
 
@@ -191,6 +197,12 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `notices.newSr` | New: | ಹೊಸದು: |  |
 | `notices.popupLabel` | New announcement | ಹೊಸ ಪ್ರಕಟಣೆ |  |
 | `notices.view` | View | ನೋಡಿ |  |
+| `notices.emptyHint` | New programmes and notices will appear here. | ಹೊಸ ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಪ್ರಕಟಣೆಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ. |  |
+| `notices.refreshFailed` | Couldn't refresh. Showing the last list. | ಹೊಸದಾಗಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಹಿಂದಿನ ಪಟ್ಟಿಯನ್ನು ತೋರಿಸಲಾಗಿದೆ. |  |
+| `notices.new` | New | ಹೊಸದು |  |
+| `notices.photoSr` | Photo. Double tap to see it full screen | ಫೋಟೋ. ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ನೋಡಲು ಎರಡು ಸಲ ಒತ್ತಿ |  |
+| `notices.enlarge` | Enlarge | ದೊಡ್ಡದು ಮಾಡಿ |  |
+| `notices.loadingSr` | Loading announcements | ಪ್ರಕಟಣೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ |  |
 
 ## Events
 
@@ -253,6 +265,13 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `events.seriesNotFound` | This programme may have been removed. | ಈ ಕಾರ್ಯಕ್ರಮವನ್ನು ತೆಗೆದಿರಬಹುದು. |  |
 | `events.dayN` | Day {n} | ದಿನ {n} |  |
 | `events.weeklyContinue` | Weekly programmes continue as usual. | ವಾರದ ಕಾರ್ಯಕ್ರಮಗಳು ಎಂದಿನಂತೆ ನಡೆಯುತ್ತವೆ. |  |
+| `events.dayToday` | , today | , ಇಂದು |  |
+| `events.loadError` | Could not load programmes. Please check your internet connection. | ಕಾರ್ಯಕ್ರಮಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ. |  |
+| `events.refreshFailed` | Could not refresh. Showing the last list. | ಹೊಸದಾಗಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಹಿಂದಿನ ಪಟ್ಟಿಯನ್ನು ತೋರಿಸಲಾಗಿದೆ. |  |
+| `events.loadingSr` | Loading programmes | ಕಾರ್ಯಕ್ರಮಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ |  |
+| `events.photoGridSr` | {label}, photo {i} of {n}. Open photo | {label}, ಫೋಟೋ {i} / {n}. ಫೋಟೋ ತೆರೆಯಿರಿ |  |
+| `events.openPhotoFull` | Open photo full screen | ಫೋಟೋ ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ತೆರೆಯಿರಿ |  |
+| `events.openLinkError` | Could not open the link. | ಲಿಂಕ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ. |  |
 
 ## Photo viewer
 
@@ -280,6 +299,30 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `settings.preview` | Live preview of reading text. | ಓದುವ ಪಠ್ಯದ ಮಾದರಿ. |  |
 | `settings.usage` | Usage statistics | ಬಳಕೆಯ ಅಂಕಿಅಂಶ | UNSURE: "ಬಳಕೆಯ ಅಂಕಿಅಂಶ" for "Usage statistics". |
 | `settings.usageText` | Count visits with Google Analytics to help improve the site. Nothing is used for ads. | ಸೈಟ್ ಸುಧಾರಿಸಲು Google Analytics ಮೂಲಕ ಭೇಟಿಗಳನ್ನು ಎಣಿಸಲಾಗುತ್ತದೆ. ಜಾಹೀರಾತಿಗೆ ಏನನ್ನೂ ಬಳಸುವುದಿಲ್ಲ. |  |
+| `settings.appearance` | Appearance | ಕಾಣುವ ರೀತಿ |  |
+| `settings.readingTheme` | Reading Theme | ಓದುವ ಹಿನ್ನೆಲೆ |  |
+| `settings.fontStyle` | Font Style | ಅಕ್ಷರ ಶೈಲಿ |  |
+| `settings.notifications` | Notifications | ನೋಟಿಫಿಕೇಶನ್‌ಗಳು | Familiar loanword. |
+| `settings.push` | Push Notifications | ಪುಶ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು |  |
+| `settings.pushOn` | Receive alerts for events and updates | ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಹೊಸ ಮಾಹಿತಿಯ ಸೂಚನೆ ಪಡೆಯಿರಿ |  |
+| `settings.pushBlocked` | Blocked in your phone settings | ನಿಮ್ಮ ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ತಡೆಯಲಾಗಿದೆ |  |
+| `settings.openPhone` | Open phone settings | ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ |  |
+| `settings.openPhoneNote` | Allow notifications for this app, then come back. | ಈ ಆ್ಯಪ್‌ಗೆ ನೋಟಿಫಿಕೇಶನ್ ಅನುಮತಿಸಿ, ನಂತರ ಇಲ್ಲಿಗೆ ಹಿಂದಿರುಗಿ. |  |
+| `settings.blockedNote` | Notifications are blocked for this app on your phone. | ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಈ ಆ್ಯಪ್‌ಗೆ ನೋಟಿಫಿಕೇಶನ್ ತಡೆಯಲಾಗಿದೆ. |  |
+| `settings.openSettings` | Open settings | ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ |  |
+| `settings.panchangCity` | City for Panchang | ಪಂಚಾಂಗಕ್ಕೆ ನಗರ |  |
+| `settings.about` | About | ಬಗ್ಗೆ |  |
+| `settings.shareApp` | Share App | ಆ್ಯಪ್ ಹಂಚಿಕೊಳ್ಳಿ |  |
+| `settings.shareText` | Check out Arjun Guruji app: {url} | Arjun Guruji ಆ್ಯಪ್ ನೋಡಿ: {url} |  |
+| `settings.privacy` | Privacy Policy | ಗೌಪ್ಯತಾ ನೀತಿ |  |
+| `settings.privacyError` | Could not open the privacy policy. | ಗೌಪ್ಯತಾ ನೀತಿ ತೆರೆಯಲಾಗಲಿಲ್ಲ. |  |
+| `settings.version` | App Version | ಆ್ಯಪ್ ಆವೃತ್ತಿ |  |
+| `settings.reset` | Reset to Defaults | ಮೊದಲಿನಂತೆ ಮಾಡಿ |  |
+| `settings.resetTitle` | Reset Settings? | ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮೊದಲಿನಂತೆ ಮಾಡಬೇಕೇ? |  |
+| `settings.resetText` | This will restore all preferences to their default values. | ಎಲ್ಲಾ ಆಯ್ಕೆಗಳು ಮೊದಲಿನ ಸ್ಥಿತಿಗೆ ಬರುತ್ತವೆ. |  |
+| `settings.resetButton` | Reset | ಮೊದಲಿನಂತೆ ಮಾಡಿ |  |
+| `settings.selectCity` | Select City | ನಗರ ಆರಿಸಿ |  |
+| `settings.searchCityHint` | Search city... | ನಗರ ಹುಡುಕಿ... |  |
 
 ## Usage statistics
 
@@ -314,6 +357,19 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `panchang.noCities` | No cities found. Try another name. | ಯಾವುದೇ ನಗರ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಹೆಸರು ಪ್ರಯತ್ನಿಸಿ. |  |
 | `panchang.language` | Language | ಭಾಷೆ |  |
 | `panchang.timeFormat` | Time format | ಸಮಯದ ರೂಪ | Already existed on the Panchang page as "ಸಮಯದ ರೂಪ". |
+| `panchang.prevDaySr` | Previous day | ಹಿಂದಿನ ದಿನ |  |
+| `panchang.todaySr` | Go to today | ಇಂದಿಗೆ ಹೋಗಿ |  |
+| `panchang.nextDaySr` | Next day | ಮುಂದಿನ ದಿನ |  |
+| `panchang.pickDate` | Pick a date | ದಿನಾಂಕ ಆರಿಸಿ |  |
+| `panchang.cityChange` | City: {city}  ·  Change | ನಗರ: {city}  ·  ಬದಲಿಸಿ |  |
+| `panchang.citySr` | City {city}. Change city | ನಗರ {city}. ನಗರ ಬದಲಿಸಿ |  |
+| `panchang.timePanchanga` | Panchanga (24+) | ಪಂಚಾಂಗ (24+) |  |
+| `panchang.timeClock` | Clock (24 hours) | ಗಡಿಯಾರ (24 ಗಂಟೆ) |  |
+| `panchang.chooseDate` | Choose a date | ದಿನಾಂಕ ಆರಿಸಿ |  |
+| `panchang.calculatingSr` | Calculating the Panchang | ಪಂಚಾಂಗ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತಿದೆ |  |
+| `panchang.calculating` | Calculating… | ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತಿದೆ… |  |
+| `panchang.failed` | The Panchang could not be calculated for this day and city. Please try again. | ಈ ದಿನ ಮತ್ತು ನಗರಕ್ಕೆ ಪಂಚಾಂಗ ಲೆಕ್ಕ ಹಾಕಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |  |
+| `panchang.chooseCity` | Choose your city | ನಿಮ್ಮ ನಗರ ಆರಿಸಿ |  |
 
 ## Search
 
@@ -325,6 +381,21 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `search.tryDifferent` | Try a different word or spelling. | ಬೇರೆ ಪದ ಅಥವಾ ಕಾಗುಣಿತ ಪ್ರಯತ್ನಿಸಿ. |  |
 | `search.sectionError` | Could not load {section}. | {section} ಲೋಡ್ ಆಗಲಿಲ್ಲ. |  |
 | `search.sectionLoading` | Loading {section} | {section} ಲೋಡ್ ಆಗುತ್ತಿದೆ |  |
+| `search.nothingFound` | Nothing found. Try a different word or spelling. | ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಅಥವಾ ಕಾಗುಣಿತ ಪ್ರಯತ್ನಿಸಿ. |  |
+| `search.src.books` | books | ಪುಸ್ತಕಗಳು |  |
+| `search.src.astottara` | astottaras | ಅಷ್ಟೋತ್ತರಗಳು |  |
+| `search.src.audio` | audio | ಆಡಿಯೋ |  |
+| `search.src.lyrics` | lyrics | ಸಾಹಿತ್ಯ |  |
+| `search.sec.book` | Book | ಪುಸ್ತಕ |  |
+| `search.sec.astottara` | Astottara | ಅಷ್ಟೋತ್ತರ |  |
+| `search.sec.audio` | Audio | ಆಡಿಯೋ |  |
+| `search.sec.lyrics` | Lyrics | ಸಾಹಿತ್ಯ |  |
+| `search.count.one` | {n} result | {n} ಫಲಿತಾಂಶ |  |
+| `search.count.other` | {n} results | {n} ಫಲಿತಾಂಶಗಳು |  |
+| `search.searching` | Searching… | ಹುಡುಕುತ್ತಿದ್ದೇವೆ… |  |
+| `search.loadingLists` | Loading the lists. | ಪಟ್ಟಿಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ. |  |
+| `search.loadFailTitle` | Could not load the search. | ಹುಡುಕಾಟ ಲೋಡ್ ಆಗಲಿಲ್ಲ. |  |
+| `search.loadFailMessage` | Check your internet and try again. | ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |  |
 
 ## Books
 
@@ -346,12 +417,18 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `books.chapters` | Chapters | ಅಧ್ಯಾಯಗಳು |  |
 | `books.listenButton` | Listen | ಕೇಳಿ |  |
 | `books.chapterNotFound` | Chapter not found | ಅಧ್ಯಾಯ ಸಿಗಲಿಲ್ಲ |  |
+| `books.searchHint` | Search books... | ಪುಸ್ತಕ ಹುಡುಕಿ... |  |
+| `books.allTitle` | All Books | ಎಲ್ಲಾ ಪುಸ್ತಕಗಳು |  |
+| `books.listenSubNoLength` | Audiobook · text follows the voice | ಆಡಿಯೋ ಪುಸ್ತಕ · ಧ್ವನಿಯ ಜೊತೆ ಪಠ್ಯ ಸಾಗುತ್ತದೆ |  |
+| `books.openError` | Couldn't open the book. Check your internet and try again. | ಪುಸ್ತಕ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |  |
 
 ## Astottara
 
 | Key | English | Kannada | Note |
 |---|---|---|---|
 | `astottara.search` | Search astottaras | ಅಷ್ಟೋತ್ತರಗಳನ್ನು ಹುಡುಕಿ |  |
+| `astottara.searchHint` | Search astottaras... | ಅಷ್ಟೋತ್ತರ ಹುಡುಕಿ... |  |
+| `astottara.title` | Astottaras | ಅಷ್ಟೋತ್ತರಗಳು |  |
 
 ## Lyrics
 
@@ -362,6 +439,9 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `lyrics.songs.one` | {n} song | {n} ಹಾಡು | Count of lyrics in a category. |
 | `lyrics.songs.other` | {n} songs | {n} ಹಾಡುಗಳು |  |
 | `lyrics.searchInList` | Search in this list | ಈ ಪಟ್ಟಿಯಲ್ಲಿ ಹುಡುಕಿ |  |
+| `lyrics.categories` | Lyrics Categories | ಸಾಹಿತ್ಯ ವಿಭಾಗಗಳು |  |
+| `lyrics.noCategories` | No Category available | ಯಾವುದೇ ವಿಭಾಗ ಇಲ್ಲ |  |
+| `lyrics.searchHint` | Search lyrics... | ಸಾಹಿತ್ಯ ಹುಡುಕಿ... |  |
 
 ## PDF reader
 
@@ -376,6 +456,12 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `pdf.zoomIn` | Zoom in | ದೊಡ್ಡದು ಮಾಡಿ | UNSURE: "ದೊಡ್ಡದು ಮಾಡಿ" for zoom in. |
 | `pdf.printNote` | This book can be read on the website. | ಈ ಪುಸ್ತಕವನ್ನು ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಓದಬಹುದು. |  |
 | `pdf.page` | Page {n} | ಪುಟ {n} |  |
+| `pdf.noUrl` | No PDF URL available for this book. | ಈ ಪುಸ್ತಕಕ್ಕೆ PDF ಲಭ್ಯವಿಲ್ಲ. |  |
+| `pdf.noInternet` | No internet connection. Please connect to download the PDF. | ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಇಲ್ಲ. PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕಿಸಿ. |  |
+| `pdf.downloadFailed` | Failed to download PDF. Please try again. | PDF ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |  |
+| `pdf.downloading` | Downloading PDF: {p}% | PDF ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ: {p}% |  |
+| `pdf.loadingPdf` | Loading PDF... | PDF ಲೋಡ್ ಆಗುತ್ತಿದೆ... |  |
+| `pdf.pageHint` | Pg | ಪು |  |
 
 ## Audio
 
@@ -430,6 +516,16 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `audio.mini.open` | Open player: {title} | ಪ್ಲೇಯರ್ ತೆರೆಯಿರಿ: {title} |  |
 | `audio.mini.failed` | Couldn't play. Tap Try again. | ಪ್ಲೇ ಆಗಲಿಲ್ಲ. "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ" ಒತ್ತಿ. |  |
 | `audio.mini.loading` | Loading… | ಲೋಡ್ ಆಗುತ್ತಿದೆ… |  |
+| `audio.categoriesTitle` | Audio Categories | ಆಡಿಯೋ ವಿಭಾಗಗಳು |  |
+| `audio.needsInternetRetry` | Audio needs an internet connection. Check your internet and try again. | ಆಡಿಯೋಗೆ ಇಂಟರ್ನೆಟ್ ಬೇಕು. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |  |
+| `audio.onlineOnly` | Audio is online-only. Connect to the internet to load tracks. | ಆಡಿಯೋ ಇಂಟರ್ನೆಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯ. ಹಾಡುಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕಿಸಿ. |  |
+| `audio.noTracksSoon` | No tracks yet. Please check again soon. | ಇನ್ನೂ ಹಾಡುಗಳಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ನೋಡಿ. |  |
+| `audio.trackError` | Couldn't play this track. Check your internet and try again. | ಈ ಹಾಡು ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |  |
+| `audio.untitled` | Untitled track | ಹೆಸರಿಲ್ಲದ ಹಾಡು |  |
+| `audio.couldntPlay` | Couldn't play | ಪ್ಲೇ ಆಗಲಿಲ್ಲ |  |
+| `audio.tapTryAgain` | Couldn't play. Tap Try again. | ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಒತ್ತಿ. |  |
+| `audio.backSkip` | Back 10 s | ಹಿಂದೆ 10 ಸೆ |  |
+| `audio.forwardSkip` | Forward 10 s | ಮುಂದೆ 10 ಸೆ |  |
 
 ## Audiobooks
 
@@ -472,6 +568,16 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `ab.thisChapter` | This chapter | ಈ ಅಧ್ಯಾಯ |  |
 | `ab.subtitle` | {book} · {n} chapters | {book} · {n} ಅಧ್ಯಾಯಗಳು |  |
 | `ab.docTitle` | Audiobook | ಆಡಿಯೋ ಪುಸ್ತಕ |  |
+| `ab.continueAt` | Continue · Chapter {n} at {at} | ಮುಂದುವರಿಸಿ · ಅಧ್ಯಾಯ {n}, {at} ರಿಂದ |  |
+| `ab.openBooksError` | Couldn't open the audiobooks. | ಆಡಿಯೋ ಪುಸ್ತಕಗಳು ತೆರೆಯಲಾಗಲಿಲ್ಲ. |  |
+| `ab.openBookError` | Couldn't open this audiobook. | ಈ ಆಡಿಯೋ ಪುಸ್ತಕ ತೆರೆಯಲಾಗಲಿಲ್ಲ. |  |
+| `ab.rowSr` | Chapter {n}, {title}, {status} | ಅಧ್ಯಾಯ {n}, {title}, {status} |  |
+| `ab.cardSr` | {title}. {count} chapters, {length}. {label} | {title}. {count} ಅಧ್ಯಾಯಗಳು, {length}. {label} |  |
+| `ab.chapterCountOnly` | {n} chapters | {n} ಅಧ್ಯಾಯಗಳು |  |
+| `ab.listenChapter` | Listen to this chapter | ಈ ಅಧ್ಯಾಯವನ್ನು ಕೇಳಿ |  |
+| `ab.prevShort` | Prev | ಹಿಂದೆ |  |
+| `ab.nextShort` | Next | ಮುಂದೆ |  |
+| `ab.checkInternet` | Couldn't play. Check your internet. | ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ. |  |
 
 ## Reader
 
@@ -506,6 +612,11 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `reader.noMatches` | No matches found. | ಯಾವುದೂ ಸಿಗಲಿಲ್ಲ. |  |
 | `reader.matches.one` | {n} match | {n} ಕಡೆ ಸಿಕ್ಕಿದೆ | UNSURE: "{n} ಕಡೆ ಸಿಕ್ಕಿದೆ" = found in {n} places. |
 | `reader.matches.other` | {n} matches | {n} ಕಡೆ ಸಿಕ್ಕಿದೆ |  |
+| `reader.ofN` | of {n} | / {n} |  |
+| `reader.pillSr` | {place}, {title}. Open contents | {place}, {title}. ವಿಷಯಸೂಚಿ ತೆರೆಯಿರಿ |  |
+| `reader.pillSrNum` | {place} of {last}, {title}. Open contents | {last} ರಲ್ಲಿ {place}, {title}. ವಿಷಯಸೂಚಿ ತೆರೆಯಿರಿ |  |
+| `reader.scrollBook` | Scroll through the book | ಪುಸ್ತಕದಲ್ಲಿ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ |  |
+| `reader.sectionN` | Section {n} | ವಿಭಾಗ {n} |  |
 
 ## Contact
 
@@ -526,6 +637,12 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `contact.loc.ashrama` | Shree Venkatarjuna Dhyana Mandira (Ashrama) | ಶ್ರೀ ವೇಂಕಟಾರ್ಜುನ ಧ್ಯಾನ ಮಂದಿರ (ಆಶ್ರಮ) | UNSURE: spelling of the temple name in Kannada. |
 | `contact.loc.ashramaAddress` | Shree Venkatarjuna Dhyana Mandira, Ranganathapur, Harohalli (J), Karnataka 570028 | ಶ್ರೀ ವೇಂಕಟಾರ್ಜುನ ಧ್ಯಾನ ಮಂದಿರ, ರಂಗನಾಥಪುರ, ಹಾರೋಹಳ್ಳಿ (ಜೆ), ಕರ್ನಾಟಕ 570028 | Place names transliterated; please check the spelling of the village names. |
 | `contact.social.website` | Website | ವೆಬ್‌ಸೈಟ್ |  |
+| `contact.callShort` | Call | ಕರೆ |  |
+| `contact.whatsappShort` | WhatsApp | WhatsApp |  |
+| `contact.channel` | Channel | ಚಾನೆಲ್ |  |
+| `contact.directionsShort` | Directions | ದಾರಿ |  |
+| `contact.donate` | Donate | ದೇಣಿಗೆ |  |
+| `contact.linkError` | Could not open that link. | ಆ ಲಿಂಕ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ. |  |
 
 ## Gallery
 
@@ -539,3 +656,48 @@ Dates use Kannada weekday and month names with Western digits (15 ಅಕ್ಟ�
 | `gallery.openCaption` | Open photo {i} of {n}: {caption} | ಫೋಟೋ {i} / {n} ತೆರೆಯಿರಿ: {caption} |  |
 | `gallery.alt` | Guruji, photo {n} | ಗುರೂಜಿ, ಫೋಟೋ {n} |  |
 | `gallery.viewerTitle` | Guruji | ಗುರೂಜಿ | Screen-reader name of the photo viewer. |
+| `gallery.errorTitle` | Could not load the photos | ಫೋಟೋಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ |  |
+| `gallery.errorText` | Please check your internet connection and try again. | ದಯವಿಟ್ಟು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |  |
+| `gallery.offlineSaved` | You are offline. Showing the photos saved earlier. | ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಮೊದಲು ಉಳಿಸಿದ ಫೋಟೋಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ. |  |
+| `gallery.offlineApp` | You are offline. Showing the photos in the app. | ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಆ್ಯಪ್‌ನಲ್ಲಿರುವ ಫೋಟೋಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ. |  |
+| `gallery.closePhoto` | Close photo | ಫೋಟೋ ಮುಚ್ಚಿ |  |
+
+## donate
+
+| Key | English | Kannada | Note |
+|---|---|---|---|
+| `donate.support` | Support our programs and services | ನಮ್ಮ ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಸೇವೆಗಳಿಗೆ ಬೆಂಬಲ ನೀಡಿ |  |
+| `donate.scan` | Scan to Pay / Scan QR Code | ಪಾವತಿಸಲು QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ |  |
+| `donate.viaUpi` | Donate via UPI | UPI ಮೂಲಕ ದೇಣಿಗೆ ನೀಡಿ |  |
+| `donate.enterAmount` | Enter amount | ಮೊತ್ತ ನಮೂದಿಸಿ |  |
+| `donate.amountRequired` | Please enter an amount | ದಯವಿಟ್ಟು ಮೊತ್ತ ನಮೂದಿಸಿ |  |
+| `donate.amountInvalid` | Please enter a valid amount greater than ₹0 | ₹0 ಗಿಂತ ಹೆಚ್ಚಿನ ಸರಿಯಾದ ಮೊತ್ತ ನಮೂದಿಸಿ |  |
+| `donate.viaUpiApp` | Donate via UPI App | UPI ಆ್ಯಪ್ ಮೂಲಕ ದೇಣಿಗೆ ನೀಡಿ |  |
+| `donate.noUpi` | No UPI apps found. Please scan the QR code or use Bank Transfer details. | UPI ಆ್ಯಪ್ ಸಿಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಬ್ಯಾಂಕ್ ವರ್ಗಾವಣೆ ವಿವರ ಬಳಸಿ. |  |
+| `donate.bank` | Direct Bank Transfer | ನೇರ ಬ್ಯಾಂಕ್ ವರ್ಗಾವಣೆ |  |
+| `donate.account` | Account Number | ಖಾತೆ ಸಂಖ್ಯೆ |  |
+| `donate.ifsc` | IFSC Code | IFSC ಕೋಡ್ |  |
+| `donate.branch` | Branch | ಶಾಖೆ |  |
+| `donate.upiId` | UPI ID | UPI ID |  |
+
+## net
+
+| Key | English | Kannada | Note |
+|---|---|---|---|
+| `net.offline` | No internet connection | ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಇಲ್ಲ |  |
+| `net.online` | Back online | ಮತ್ತೆ ಆನ್‌ಲೈನ್ |  |
+
+## links
+
+| Key | English | Kannada | Note |
+|---|---|---|---|
+| `links.opening` | Opening... | ತೆರೆಯಲಾಗುತ್ತಿದೆ... |  |
+
+## push
+
+| Key | English | Kannada | Note |
+|---|---|---|---|
+| `push.title` | Get notified about programmes and announcements | ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಪ್ರಕಟಣೆಗಳ ಬಗ್ಗೆ ನೋಟಿಫಿಕೇಶನ್ ಪಡೆಯಿರಿ |  |
+| `push.text` | We will send a short notice when there is a new programme or announcement. You can turn this off any time in Settings. | ಹೊಸ ಕಾರ್ಯಕ್ರಮ ಅಥವಾ ಪ್ರಕಟಣೆ ಇದ್ದಾಗ ಚಿಕ್ಕ ಸೂಚನೆ ಕಳುಹಿಸುತ್ತೇವೆ. ಇದನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಆಫ್ ಮಾಡಬಹುದು. |  |
+| `push.notNow` | Not now | ಈಗ ಬೇಡ |  |
+| `push.off` | Notifications are off. You can turn them on in your phone settings. | ನೋಟಿಫಿಕೇಶನ್ ಆಫ್ ಆಗಿದೆ. ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಆನ್ ಮಾಡಬಹುದು. |  |

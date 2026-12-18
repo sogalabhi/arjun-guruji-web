@@ -12,7 +12,7 @@ const KANNADA = /[\u0C80-\u0CFF]/;
 const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
 
 // Words that stay the same in Kannada on purpose: names of services and abbreviations.
-const SAME_IN_KANNADA = new Set(["lang.name.en", "books.pdf", "today.dateIst", "time.clock", "settings.sizeOf", "reader.placeOf", "ab.subtitle", "events.timesIst"]);
+const SAME_IN_KANNADA = new Set(["lang.name.en", "books.pdf", "today.dateIst", "time.clock", "settings.sizeOf", "reader.placeOf", "ab.subtitle", "events.timesIst", "donate.upiId", "reader.ofN", "settings.shareText"]);
 
 test("every key has a non-empty English and Kannada text", () => {
   const keys = Object.keys(table);
@@ -101,7 +101,12 @@ test("every translation key used in the source exists, and none is left unused",
     for (const m of text.matchAll(/["'`]((?:nav|settings|lang|audio|reader|contact)\.[\w.]+)["'`]/g)) used.add(m[1]);
   }
   assert.deepEqual(missing, []);
-  const unused = Object.keys(table).filter((k) => !used.has(k) && !used.has(k.replace(/\.(one|other)$/, "")));
+  // The table is shared with the app: keys only the app uses are listed in
+  // i18n/app-only-keys.json. Anything else that no screen uses is a leftover.
+  const appOnly = new Set(JSON.parse(readFileSync(new URL("../i18n/app-only-keys.json", import.meta.url), "utf8")));
+  const unused = Object.keys(table).filter(
+    (k) => !used.has(k) && !used.has(k.replace(/\.(one|other)$/, "")) && !appOnly.has(k) && !appOnly.has(k.replace(/\.(one|other)$/, "")),
+  );
   assert.deepEqual(unused, [], "keys that no screen uses");
 });
 

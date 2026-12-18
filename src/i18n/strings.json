@@ -1602,5 +1602,573 @@
   "gallery.viewerTitle": {
     "en": "Guruji",
     "kn": "ಗುರೂಜಿ"
+  },
+  "home.announcements": {
+    "en": "Announcements",
+    "kn": "ಪ್ರಕಟಣೆಗಳು"
+  },
+  "home.announcementsNew": {
+    "en": "Announcements, {n} new",
+    "kn": "ಪ್ರಕಟಣೆಗಳು, {n} ಹೊಸದು"
+  },
+  "common.cancel": {
+    "en": "Cancel",
+    "kn": "ರದ್ದುಮಾಡಿ"
+  },
+  "settings.appearance": {
+    "en": "Appearance",
+    "kn": "ಕಾಣುವ ರೀತಿ"
+  },
+  "settings.readingTheme": {
+    "en": "Reading Theme",
+    "kn": "ಓದುವ ಹಿನ್ನೆಲೆ"
+  },
+  "settings.fontStyle": {
+    "en": "Font Style",
+    "kn": "ಅಕ್ಷರ ಶೈಲಿ"
+  },
+  "settings.notifications": {
+    "en": "Notifications",
+    "kn": "ನೋಟಿಫಿಕೇಶನ್‌ಗಳು"
+  },
+  "settings.push": {
+    "en": "Push Notifications",
+    "kn": "ಪುಶ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು"
+  },
+  "settings.pushOn": {
+    "en": "Receive alerts for events and updates",
+    "kn": "ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಹೊಸ ಮಾಹಿತಿಯ ಸೂಚನೆ ಪಡೆಯಿರಿ"
+  },
+  "settings.pushBlocked": {
+    "en": "Blocked in your phone settings",
+    "kn": "ನಿಮ್ಮ ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ತಡೆಯಲಾಗಿದೆ"
+  },
+  "settings.openPhone": {
+    "en": "Open phone settings",
+    "kn": "ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ"
+  },
+  "settings.openPhoneNote": {
+    "en": "Allow notifications for this app, then come back.",
+    "kn": "ಈ ಆ್ಯಪ್‌ಗೆ ನೋಟಿಫಿಕೇಶನ್ ಅನುಮತಿಸಿ, ನಂತರ ಇಲ್ಲಿಗೆ ಹಿಂದಿರುಗಿ."
+  },
+  "settings.blockedNote": {
+    "en": "Notifications are blocked for this app on your phone.",
+    "kn": "ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಈ ಆ್ಯಪ್‌ಗೆ ನೋಟಿಫಿಕೇಶನ್ ತಡೆಯಲಾಗಿದೆ."
+  },
+  "settings.openSettings": {
+    "en": "Open settings",
+    "kn": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ"
+  },
+  "settings.panchangCity": {
+    "en": "City for Panchang",
+    "kn": "ಪಂಚಾಂಗಕ್ಕೆ ನಗರ"
+  },
+  "settings.about": {
+    "en": "About",
+    "kn": "ಬಗ್ಗೆ"
+  },
+  "settings.shareApp": {
+    "en": "Share App",
+    "kn": "ಆ್ಯಪ್ ಹಂಚಿಕೊಳ್ಳಿ"
+  },
+  "settings.shareText": {
+    "en": "Check out Arjun Guruji app: {url}",
+    "kn": "Arjun Guruji ಆ್ಯಪ್ ನೋಡಿ: {url}"
+  },
+  "settings.privacy": {
+    "en": "Privacy Policy",
+    "kn": "ಗೌಪ್ಯತಾ ನೀತಿ"
+  },
+  "settings.privacyError": {
+    "en": "Could not open the privacy policy.",
+    "kn": "ಗೌಪ್ಯತಾ ನೀತಿ ತೆರೆಯಲಾಗಲಿಲ್ಲ."
+  },
+  "settings.version": {
+    "en": "App Version",
+    "kn": "ಆ್ಯಪ್ ಆವೃತ್ತಿ"
+  },
+  "settings.reset": {
+    "en": "Reset to Defaults",
+    "kn": "ಮೊದಲಿನಂತೆ ಮಾಡಿ"
+  },
+  "settings.resetTitle": {
+    "en": "Reset Settings?",
+    "kn": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮೊದಲಿನಂತೆ ಮಾಡಬೇಕೇ?"
+  },
+  "settings.resetText": {
+    "en": "This will restore all preferences to their default values.",
+    "kn": "ಎಲ್ಲಾ ಆಯ್ಕೆಗಳು ಮೊದಲಿನ ಸ್ಥಿತಿಗೆ ಬರುತ್ತವೆ."
+  },
+  "settings.resetButton": {
+    "en": "Reset",
+    "kn": "ಮೊದಲಿನಂತೆ ಮಾಡಿ"
+  },
+  "settings.selectCity": {
+    "en": "Select City",
+    "kn": "ನಗರ ಆರಿಸಿ"
+  },
+  "settings.searchCityHint": {
+    "en": "Search city...",
+    "kn": "ನಗರ ಹುಡುಕಿ..."
+  },
+  "notices.emptyHint": {
+    "en": "New programmes and notices will appear here.",
+    "kn": "ಹೊಸ ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಪ್ರಕಟಣೆಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ."
+  },
+  "notices.refreshFailed": {
+    "en": "Couldn't refresh. Showing the last list.",
+    "kn": "ಹೊಸದಾಗಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಹಿಂದಿನ ಪಟ್ಟಿಯನ್ನು ತೋರಿಸಲಾಗಿದೆ."
+  },
+  "notices.new": {
+    "en": "New",
+    "kn": "ಹೊಸದು"
+  },
+  "notices.photoSr": {
+    "en": "Photo. Double tap to see it full screen",
+    "kn": "ಫೋಟೋ. ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ನೋಡಲು ಎರಡು ಸಲ ಒತ್ತಿ"
+  },
+  "notices.enlarge": {
+    "en": "Enlarge",
+    "kn": "ದೊಡ್ಡದು ಮಾಡಿ"
+  },
+  "notices.loadingSr": {
+    "en": "Loading announcements",
+    "kn": "ಪ್ರಕಟಣೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ"
+  },
+  "common.noData": {
+    "en": "No data available",
+    "kn": "ಮಾಹಿತಿ ಇಲ್ಲ"
+  },
+  "search.nothingFound": {
+    "en": "Nothing found. Try a different word or spelling.",
+    "kn": "ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಅಥವಾ ಕಾಗುಣಿತ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "lyrics.categories": {
+    "en": "Lyrics Categories",
+    "kn": "ಸಾಹಿತ್ಯ ವಿಭಾಗಗಳು"
+  },
+  "lyrics.noCategories": {
+    "en": "No Category available",
+    "kn": "ಯಾವುದೇ ವಿಭಾಗ ಇಲ್ಲ"
+  },
+  "lyrics.searchHint": {
+    "en": "Search lyrics...",
+    "kn": "ಸಾಹಿತ್ಯ ಹುಡುಕಿ..."
+  },
+  "books.searchHint": {
+    "en": "Search books...",
+    "kn": "ಪುಸ್ತಕ ಹುಡುಕಿ..."
+  },
+  "astottara.searchHint": {
+    "en": "Search astottaras...",
+    "kn": "ಅಷ್ಟೋತ್ತರ ಹುಡುಕಿ..."
+  },
+  "books.allTitle": {
+    "en": "All Books",
+    "kn": "ಎಲ್ಲಾ ಪುಸ್ತಕಗಳು"
+  },
+  "astottara.title": {
+    "en": "Astottaras",
+    "kn": "ಅಷ್ಟೋತ್ತರಗಳು"
+  },
+  "audio.categoriesTitle": {
+    "en": "Audio Categories",
+    "kn": "ಆಡಿಯೋ ವಿಭಾಗಗಳು"
+  },
+  "audio.needsInternetRetry": {
+    "en": "Audio needs an internet connection. Check your internet and try again.",
+    "kn": "ಆಡಿಯೋಗೆ ಇಂಟರ್ನೆಟ್ ಬೇಕು. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "audio.onlineOnly": {
+    "en": "Audio is online-only. Connect to the internet to load tracks.",
+    "kn": "ಆಡಿಯೋ ಇಂಟರ್ನೆಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯ. ಹಾಡುಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕಿಸಿ."
+  },
+  "audio.noTracksSoon": {
+    "en": "No tracks yet. Please check again soon.",
+    "kn": "ಇನ್ನೂ ಹಾಡುಗಳಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ನೋಡಿ."
+  },
+  "audio.trackError": {
+    "en": "Couldn't play this track. Check your internet and try again.",
+    "kn": "ಈ ಹಾಡು ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "audio.untitled": {
+    "en": "Untitled track",
+    "kn": "ಹೆಸರಿಲ್ಲದ ಹಾಡು"
+  },
+  "audio.couldntPlay": {
+    "en": "Couldn't play",
+    "kn": "ಪ್ಲೇ ಆಗಲಿಲ್ಲ"
+  },
+  "audio.tapTryAgain": {
+    "en": "Couldn't play. Tap Try again.",
+    "kn": "ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಒತ್ತಿ."
+  },
+  "audio.backSkip": {
+    "en": "Back 10 s",
+    "kn": "ಹಿಂದೆ 10 ಸೆ"
+  },
+  "audio.forwardSkip": {
+    "en": "Forward 10 s",
+    "kn": "ಮುಂದೆ 10 ಸೆ"
+  },
+  "ab.continueAt": {
+    "en": "Continue · Chapter {n} at {at}",
+    "kn": "ಮುಂದುವರಿಸಿ · ಅಧ್ಯಾಯ {n}, {at} ರಿಂದ"
+  },
+  "ab.openBooksError": {
+    "en": "Couldn't open the audiobooks.",
+    "kn": "ಆಡಿಯೋ ಪುಸ್ತಕಗಳು ತೆರೆಯಲಾಗಲಿಲ್ಲ."
+  },
+  "ab.openBookError": {
+    "en": "Couldn't open this audiobook.",
+    "kn": "ಈ ಆಡಿಯೋ ಪುಸ್ತಕ ತೆರೆಯಲಾಗಲಿಲ್ಲ."
+  },
+  "ab.rowSr": {
+    "en": "Chapter {n}, {title}, {status}",
+    "kn": "ಅಧ್ಯಾಯ {n}, {title}, {status}"
+  },
+  "ab.cardSr": {
+    "en": "{title}. {count} chapters, {length}. {label}",
+    "kn": "{title}. {count} ಅಧ್ಯಾಯಗಳು, {length}. {label}"
+  },
+  "ab.chapterCountOnly": {
+    "en": "{n} chapters",
+    "kn": "{n} ಅಧ್ಯಾಯಗಳು"
+  },
+  "ab.listenChapter": {
+    "en": "Listen to this chapter",
+    "kn": "ಈ ಅಧ್ಯಾಯವನ್ನು ಕೇಳಿ"
+  },
+  "books.listenSubNoLength": {
+    "en": "Audiobook · text follows the voice",
+    "kn": "ಆಡಿಯೋ ಪುಸ್ತಕ · ಧ್ವನಿಯ ಜೊತೆ ಪಠ್ಯ ಸಾಗುತ್ತದೆ"
+  },
+  "books.openError": {
+    "en": "Couldn't open the book. Check your internet and try again.",
+    "kn": "ಪುಸ್ತಕ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "ab.prevShort": {
+    "en": "Prev",
+    "kn": "ಹಿಂದೆ"
+  },
+  "ab.nextShort": {
+    "en": "Next",
+    "kn": "ಮುಂದೆ"
+  },
+  "ab.checkInternet": {
+    "en": "Couldn't play. Check your internet.",
+    "kn": "ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ."
+  },
+  "search.src.books": {
+    "en": "books",
+    "kn": "ಪುಸ್ತಕಗಳು"
+  },
+  "search.src.astottara": {
+    "en": "astottaras",
+    "kn": "ಅಷ್ಟೋತ್ತರಗಳು"
+  },
+  "search.src.audio": {
+    "en": "audio",
+    "kn": "ಆಡಿಯೋ"
+  },
+  "search.src.lyrics": {
+    "en": "lyrics",
+    "kn": "ಸಾಹಿತ್ಯ"
+  },
+  "search.sec.book": {
+    "en": "Book",
+    "kn": "ಪುಸ್ತಕ"
+  },
+  "search.sec.astottara": {
+    "en": "Astottara",
+    "kn": "ಅಷ್ಟೋತ್ತರ"
+  },
+  "search.sec.audio": {
+    "en": "Audio",
+    "kn": "ಆಡಿಯೋ"
+  },
+  "search.sec.lyrics": {
+    "en": "Lyrics",
+    "kn": "ಸಾಹಿತ್ಯ"
+  },
+  "search.count.one": {
+    "en": "{n} result",
+    "kn": "{n} ಫಲಿತಾಂಶ"
+  },
+  "search.count.other": {
+    "en": "{n} results",
+    "kn": "{n} ಫಲಿತಾಂಶಗಳು"
+  },
+  "search.searching": {
+    "en": "Searching…",
+    "kn": "ಹುಡುಕುತ್ತಿದ್ದೇವೆ…"
+  },
+  "search.loadingLists": {
+    "en": "Loading the lists.",
+    "kn": "ಪಟ್ಟಿಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ."
+  },
+  "search.loadFailTitle": {
+    "en": "Could not load the search.",
+    "kn": "ಹುಡುಕಾಟ ಲೋಡ್ ಆಗಲಿಲ್ಲ."
+  },
+  "search.loadFailMessage": {
+    "en": "Check your internet and try again.",
+    "kn": "ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "common.clear": {
+    "en": "Clear",
+    "kn": "ಅಳಿಸಿ"
+  },
+  "gallery.errorTitle": {
+    "en": "Could not load the photos",
+    "kn": "ಫೋಟೋಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ"
+  },
+  "gallery.errorText": {
+    "en": "Please check your internet connection and try again.",
+    "kn": "ದಯವಿಟ್ಟು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "gallery.offlineSaved": {
+    "en": "You are offline. Showing the photos saved earlier.",
+    "kn": "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಮೊದಲು ಉಳಿಸಿದ ಫೋಟೋಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ."
+  },
+  "gallery.offlineApp": {
+    "en": "You are offline. Showing the photos in the app.",
+    "kn": "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಆ್ಯಪ್‌ನಲ್ಲಿರುವ ಫೋಟೋಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ."
+  },
+  "gallery.closePhoto": {
+    "en": "Close photo",
+    "kn": "ಫೋಟೋ ಮುಚ್ಚಿ"
+  },
+  "contact.callShort": {
+    "en": "Call",
+    "kn": "ಕರೆ"
+  },
+  "contact.whatsappShort": {
+    "en": "WhatsApp",
+    "kn": "WhatsApp"
+  },
+  "contact.channel": {
+    "en": "Channel",
+    "kn": "ಚಾನೆಲ್"
+  },
+  "contact.directionsShort": {
+    "en": "Directions",
+    "kn": "ದಾರಿ"
+  },
+  "contact.donate": {
+    "en": "Donate",
+    "kn": "ದೇಣಿಗೆ"
+  },
+  "contact.linkError": {
+    "en": "Could not open that link.",
+    "kn": "ಆ ಲಿಂಕ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ."
+  },
+  "donate.support": {
+    "en": "Support our programs and services",
+    "kn": "ನಮ್ಮ ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಸೇವೆಗಳಿಗೆ ಬೆಂಬಲ ನೀಡಿ"
+  },
+  "donate.scan": {
+    "en": "Scan to Pay / Scan QR Code",
+    "kn": "ಪಾವತಿಸಲು QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"
+  },
+  "donate.viaUpi": {
+    "en": "Donate via UPI",
+    "kn": "UPI ಮೂಲಕ ದೇಣಿಗೆ ನೀಡಿ"
+  },
+  "donate.enterAmount": {
+    "en": "Enter amount",
+    "kn": "ಮೊತ್ತ ನಮೂದಿಸಿ"
+  },
+  "donate.amountRequired": {
+    "en": "Please enter an amount",
+    "kn": "ದಯವಿಟ್ಟು ಮೊತ್ತ ನಮೂದಿಸಿ"
+  },
+  "donate.amountInvalid": {
+    "en": "Please enter a valid amount greater than ₹0",
+    "kn": "₹0 ಗಿಂತ ಹೆಚ್ಚಿನ ಸರಿಯಾದ ಮೊತ್ತ ನಮೂದಿಸಿ"
+  },
+  "donate.viaUpiApp": {
+    "en": "Donate via UPI App",
+    "kn": "UPI ಆ್ಯಪ್ ಮೂಲಕ ದೇಣಿಗೆ ನೀಡಿ"
+  },
+  "donate.noUpi": {
+    "en": "No UPI apps found. Please scan the QR code or use Bank Transfer details.",
+    "kn": "UPI ಆ್ಯಪ್ ಸಿಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಬ್ಯಾಂಕ್ ವರ್ಗಾವಣೆ ವಿವರ ಬಳಸಿ."
+  },
+  "donate.bank": {
+    "en": "Direct Bank Transfer",
+    "kn": "ನೇರ ಬ್ಯಾಂಕ್ ವರ್ಗಾವಣೆ"
+  },
+  "donate.account": {
+    "en": "Account Number",
+    "kn": "ಖಾತೆ ಸಂಖ್ಯೆ"
+  },
+  "donate.ifsc": {
+    "en": "IFSC Code",
+    "kn": "IFSC ಕೋಡ್"
+  },
+  "donate.branch": {
+    "en": "Branch",
+    "kn": "ಶಾಖೆ"
+  },
+  "donate.upiId": {
+    "en": "UPI ID",
+    "kn": "UPI ID"
+  },
+  "events.dayToday": {
+    "en": ", today",
+    "kn": ", ಇಂದು"
+  },
+  "events.loadError": {
+    "en": "Could not load programmes. Please check your internet connection.",
+    "kn": "ಕಾರ್ಯಕ್ರಮಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ."
+  },
+  "events.refreshFailed": {
+    "en": "Could not refresh. Showing the last list.",
+    "kn": "ಹೊಸದಾಗಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಹಿಂದಿನ ಪಟ್ಟಿಯನ್ನು ತೋರಿಸಲಾಗಿದೆ."
+  },
+  "events.loadingSr": {
+    "en": "Loading programmes",
+    "kn": "ಕಾರ್ಯಕ್ರಮಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ"
+  },
+  "events.photoGridSr": {
+    "en": "{label}, photo {i} of {n}. Open photo",
+    "kn": "{label}, ಫೋಟೋ {i} / {n}. ಫೋಟೋ ತೆರೆಯಿರಿ"
+  },
+  "events.openPhotoFull": {
+    "en": "Open photo full screen",
+    "kn": "ಫೋಟೋ ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ತೆರೆಯಿರಿ"
+  },
+  "events.openLinkError": {
+    "en": "Could not open the link.",
+    "kn": "ಲಿಂಕ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ."
+  },
+  "panchang.prevDaySr": {
+    "en": "Previous day",
+    "kn": "ಹಿಂದಿನ ದಿನ"
+  },
+  "panchang.todaySr": {
+    "en": "Go to today",
+    "kn": "ಇಂದಿಗೆ ಹೋಗಿ"
+  },
+  "panchang.nextDaySr": {
+    "en": "Next day",
+    "kn": "ಮುಂದಿನ ದಿನ"
+  },
+  "panchang.pickDate": {
+    "en": "Pick a date",
+    "kn": "ದಿನಾಂಕ ಆರಿಸಿ"
+  },
+  "panchang.cityChange": {
+    "en": "City: {city}  ·  Change",
+    "kn": "ನಗರ: {city}  ·  ಬದಲಿಸಿ"
+  },
+  "panchang.citySr": {
+    "en": "City {city}. Change city",
+    "kn": "ನಗರ {city}. ನಗರ ಬದಲಿಸಿ"
+  },
+  "panchang.timePanchanga": {
+    "en": "Panchanga (24+)",
+    "kn": "ಪಂಚಾಂಗ (24+)"
+  },
+  "panchang.timeClock": {
+    "en": "Clock (24 hours)",
+    "kn": "ಗಡಿಯಾರ (24 ಗಂಟೆ)"
+  },
+  "panchang.chooseDate": {
+    "en": "Choose a date",
+    "kn": "ದಿನಾಂಕ ಆರಿಸಿ"
+  },
+  "panchang.calculatingSr": {
+    "en": "Calculating the Panchang",
+    "kn": "ಪಂಚಾಂಗ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತಿದೆ"
+  },
+  "panchang.calculating": {
+    "en": "Calculating…",
+    "kn": "ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತಿದೆ…"
+  },
+  "panchang.failed": {
+    "en": "The Panchang could not be calculated for this day and city. Please try again.",
+    "kn": "ಈ ದಿನ ಮತ್ತು ನಗರಕ್ಕೆ ಪಂಚಾಂಗ ಲೆಕ್ಕ ಹಾಕಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "panchang.chooseCity": {
+    "en": "Choose your city",
+    "kn": "ನಿಮ್ಮ ನಗರ ಆರಿಸಿ"
+  },
+  "common.retry": {
+    "en": "Retry",
+    "kn": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+  },
+  "reader.ofN": {
+    "en": "of {n}",
+    "kn": "/ {n}"
+  },
+  "reader.pillSr": {
+    "en": "{place}, {title}. Open contents",
+    "kn": "{place}, {title}. ವಿಷಯಸೂಚಿ ತೆರೆಯಿರಿ"
+  },
+  "reader.pillSrNum": {
+    "en": "{place} of {last}, {title}. Open contents",
+    "kn": "{last} ರಲ್ಲಿ {place}, {title}. ವಿಷಯಸೂಚಿ ತೆರೆಯಿರಿ"
+  },
+  "reader.scrollBook": {
+    "en": "Scroll through the book",
+    "kn": "ಪುಸ್ತಕದಲ್ಲಿ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ"
+  },
+  "reader.sectionN": {
+    "en": "Section {n}",
+    "kn": "ವಿಭಾಗ {n}"
+  },
+  "net.offline": {
+    "en": "No internet connection",
+    "kn": "ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಇಲ್ಲ"
+  },
+  "net.online": {
+    "en": "Back online",
+    "kn": "ಮತ್ತೆ ಆನ್‌ಲೈನ್"
+  },
+  "links.opening": {
+    "en": "Opening...",
+    "kn": "ತೆರೆಯಲಾಗುತ್ತಿದೆ..."
+  },
+  "pdf.noUrl": {
+    "en": "No PDF URL available for this book.",
+    "kn": "ಈ ಪುಸ್ತಕಕ್ಕೆ PDF ಲಭ್ಯವಿಲ್ಲ."
+  },
+  "pdf.noInternet": {
+    "en": "No internet connection. Please connect to download the PDF.",
+    "kn": "ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಇಲ್ಲ. PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕಿಸಿ."
+  },
+  "pdf.downloadFailed": {
+    "en": "Failed to download PDF. Please try again.",
+    "kn": "PDF ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "pdf.downloading": {
+    "en": "Downloading PDF: {p}%",
+    "kn": "PDF ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ: {p}%"
+  },
+  "pdf.loadingPdf": {
+    "en": "Loading PDF...",
+    "kn": "PDF ಲೋಡ್ ಆಗುತ್ತಿದೆ..."
+  },
+  "pdf.pageHint": {
+    "en": "Pg",
+    "kn": "ಪು"
+  },
+  "push.title": {
+    "en": "Get notified about programmes and announcements",
+    "kn": "ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಪ್ರಕಟಣೆಗಳ ಬಗ್ಗೆ ನೋಟಿಫಿಕೇಶನ್ ಪಡೆಯಿರಿ"
+  },
+  "push.text": {
+    "en": "We will send a short notice when there is a new programme or announcement. You can turn this off any time in Settings.",
+    "kn": "ಹೊಸ ಕಾರ್ಯಕ್ರಮ ಅಥವಾ ಪ್ರಕಟಣೆ ಇದ್ದಾಗ ಚಿಕ್ಕ ಸೂಚನೆ ಕಳುಹಿಸುತ್ತೇವೆ. ಇದನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಆಫ್ ಮಾಡಬಹುದು."
+  },
+  "push.notNow": {
+    "en": "Not now",
+    "kn": "ಈಗ ಬೇಡ"
+  },
+  "push.off": {
+    "en": "Notifications are off. You can turn them on in your phone settings.",
+    "kn": "ನೋಟಿಫಿಕೇಶನ್ ಆಫ್ ಆಗಿದೆ. ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಆನ್ ಮಾಡಬಹುದು."
   }
 }
