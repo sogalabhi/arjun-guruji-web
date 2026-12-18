@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Page from "../../layout/Page";
 import Icon from "../../components/ui/Icon";
@@ -37,14 +38,8 @@ export default function HomePage() {
     </>
   );
   return (
-    <Page title="Arjun Guruji" back={false} actions={actions} variant="gradient" maxWidth="max-w-2xl">
-      <div className="mb-4 flex items-center gap-4 py-2 sm:gap-6">
-        <img src="/images/guruji.webp" alt="Sri Arjuna Avadhoota Guruji" width="112" height="112" className="h-20 w-20 shrink-0 rounded-full border-2 border-white/30 object-cover sm:h-28 sm:w-28" />
-        <div>
-          <h2 className="text-xl font-semibold leading-snug sm:text-2xl">Sri Arjuna<br />Avadhoota Guruji</h2>
-          <p className="mt-2 text-[16px] text-white/80">SNSDS Trust · Mysuru</p>
-        </div>
-      </div>
+    <Page title="Arjun Guruji" back={false} actions={actions} variant="gradient" maxWidth="max-w-2xl" className="flex flex-col">
+      <GurujiPhoto />
       <TodayCard />
       <IosInstallHint />
       <Link to="/search" className="mt-5 flex min-h-[48px] items-center gap-2.5 rounded-xl border border-white/25 px-3 text-[17px] text-white/70 active:bg-white/15">
@@ -64,5 +59,35 @@ export default function HomePage() {
       </nav>
       <NoticePopup notices={notices} seen={seen} now={now} />
     </Page>
+  );
+}
+
+// The photo takes the height the rest of Home leaves (up to a third of the
+// screen), so the page fills the screen. Small, it has his name beside it;
+// with room for a big photo, it stands alone. The box's height comes only from
+// the page layout (its content sits absolutely inside), and is measured.
+function GurujiPhoto() {
+  const box = useRef(null);
+  const [height, setHeight] = useState(0);
+  useLayoutEffect(() => {
+    const element = box.current;
+    if (!element || typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(([entry]) => setHeight(entry.contentRect.height));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  const big = height >= 140;
+  return (
+    <div ref={box} className="relative mb-4 min-h-[88px] flex-1">
+      <div className="absolute inset-0 flex items-center justify-center gap-4">
+        <img src="/images/guruji.webp" alt="Sri Arjuna Avadhoota Guruji" width="594" height="588" className="h-full max-h-[33dvh] w-auto object-contain" />
+        {!big && (
+          <div className="min-w-0">
+            <h2 className="text-xl font-semibold leading-snug">Sri Arjuna<br />Avadhoota Guruji</h2>
+            <p className="mt-1 text-[16px] text-white/80">SNSDS Trust · Mysuru</p>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
