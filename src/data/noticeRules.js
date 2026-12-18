@@ -1,5 +1,6 @@
 import { istDay } from "./dates.js";
 import { publicUrl } from "./eventSchedule.js";
+import { formatDay, yearOf } from "../i18n/format.js";
 
 // Pure rules for announcements ("Notices"): mapping, grouping, wording, unread
 // counts and the Home popup. No Firebase imports, so tests can load this file.
@@ -51,11 +52,11 @@ export const sortNotices = (notices) => [...notices].sort((a, b) => b.time - a.t
 
 // Today / This week (the six days before today) / Earlier, by Indian calendar days.
 // A notice dated in the future counts as Today. Empty groups are left out.
-export function groupNotices(notices, now = Date.now()) {
+export function groupNotices(notices, now, t) {
   const groups = [
-    { key: "today", label: "Today", items: [] },
-    { key: "week", label: "This week", items: [] },
-    { key: "earlier", label: "Earlier", items: [] },
+    { key: "today", label: t("notices.group.today"), items: [] },
+    { key: "week", label: t("notices.group.week"), items: [] },
+    { key: "earlier", label: t("notices.group.earlier"), items: [] },
   ];
   const today = istDay(now);
   for (const notice of sortNotices(notices)) {
@@ -65,19 +66,14 @@ export function groupNotices(notices, now = Date.now()) {
   return groups.filter((group) => group.items.length);
 }
 
-const dayMonth = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" });
-const dayMonthYear = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
-const year = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", year: "numeric" });
-const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"} ago`;
-
 // "Just now", "5 minutes ago", "2 hours ago" (same Indian day), "Yesterday", else "12 Dec" ("12 Dec 2025" in another year).
-export function relativeTime(ms, now = Date.now()) {
+export function relativeTime(ms, now, t) {
   const diff = now - ms;
-  if (diff < 60000) return "Just now";
+  if (diff < 60000) return t("time.justNow");
   const days = istDay(now) - istDay(ms);
-  if (days <= 0) return diff < 3600000 ? plural(Math.floor(diff / 60000), "minute") : plural(Math.floor(diff / 3600000), "hour");
-  if (days === 1) return "Yesterday";
-  return year.format(ms) === year.format(now) ? dayMonth.format(ms) : dayMonthYear.format(ms);
+  if (days <= 0) return diff < 3600000 ? t.plural("time.minutesAgo", Math.floor(diff / 60000)) : t.plural("time.hoursAgo", Math.floor(diff / 3600000));
+  if (days === 1) return t("time.yesterday");
+  return formatDay(ms, t, { month: "short", year: yearOf(ms) !== yearOf(now) });
 }
 
 // The "last seen" time kept in storage, or 0 when missing or damaged.

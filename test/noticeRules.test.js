@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { tEn, tKn } from "./helpers/i18n.js";
 import { groupNotices, isUnread, mapNotice, parseLink, parseSeen, popupNotice, relativeTime, sortNotices, unreadCount } from "../src/data/noticeRules.js";
 
 const ist = (iso) => Date.parse(`${iso}+05:30`);
@@ -59,7 +60,7 @@ test("grouping: Today, This week, Earlier, split at Indian midnight", () => {
     make("seven-days", "2026-12-10T23:59:00"),
     make("future", "2026-12-18T09:00:00"),
   ];
-  const groups = groupNotices(list, now);
+  const groups = groupNotices(list, now, tEn);
   assert.deepEqual(groups.map((g) => [g.label, g.items.map((n) => n.id)]), [
     ["Today", ["future", "early-today"]],
     ["This week", ["late-yesterday", "six-days"]],
@@ -72,15 +73,15 @@ test("grouping follows India's day, not UTC's, across midnight", () => {
   const before = ist("2026-12-17T23:59:00");
   const after = ist("2026-12-18T00:01:00");
   const notice = make("n", "2026-12-17T23:30:00");
-  assert.equal(groupNotices([notice], before)[0].label, "Today");
-  assert.equal(groupNotices([notice], after)[0].label, "This week");
-  assert.equal(groupNotices([], now).length, 0);
+  assert.equal(groupNotices([notice], before, tEn)[0].label, "Today");
+  assert.equal(groupNotices([notice], after, tEn)[0].label, "This week");
+  assert.equal(groupNotices([], now, tEn).length, 0);
 });
 
 test("relative time wording", () => {
-  const at = (iso) => relativeTime(ist(iso), now);
+  const at = (iso) => relativeTime(ist(iso), now, tEn);
   assert.equal(at("2026-12-17T14:59:40"), "Just now");
-  assert.equal(relativeTime(now + 5000, now), "Just now");
+  assert.equal(relativeTime(now + 5000, now, tEn), "Just now");
   assert.equal(at("2026-12-17T14:59:00"), "1 minute ago");
   assert.equal(at("2026-12-17T14:15:00"), "45 minutes ago");
   assert.equal(at("2026-12-17T14:00:00"), "1 hour ago");
@@ -94,7 +95,7 @@ test("relative time wording", () => {
 });
 
 test("yesterday is by Indian day even less than 24 hours ago", () => {
-  assert.equal(relativeTime(ist("2026-12-17T23:50:00"), ist("2026-12-18T00:10:00")), "Yesterday");
+  assert.equal(relativeTime(ist("2026-12-17T23:50:00"), ist("2026-12-18T00:10:00"), tEn), "Yesterday");
 });
 
 test("unread counting uses the last-seen time and ignores very old notices", () => {
@@ -136,4 +137,16 @@ test("popup: not after seven days", () => {
   assert.equal(popupNotice([edge], { now }).id, "edge");
   assert.equal(popupNotice([old], { now }), null);
   assert.equal(popupNotice([old], { now: old.time + 7 * DAY }).id, "old");
+});
+
+test("notice groups and times read in Kannada, with Western digits", () => {
+  const list = [make("a", "2026-12-17T10:00:00"), make("b", "2026-12-01T10:00:00")];
+  assert.deepEqual(groupNotices(list, now, tKn).map((g) => g.label), ["ಇಂದು", "ಹಿಂದಿನವು"]);
+  const at = (iso) => relativeTime(ist(iso), now, tKn);
+  assert.equal(at("2026-12-17T14:59:40"), "ಈಗಷ್ಟೇ");
+  assert.equal(at("2026-12-17T14:15:00"), "45 ನಿಮಿಷಗಳ ಹಿಂದೆ");
+  assert.equal(at("2026-12-17T14:00:00"), "1 ಗಂಟೆಯ ಹಿಂದೆ");
+  assert.equal(at("2026-12-16T23:55:00"), "ನಿನ್ನೆ");
+  assert.equal(at("2026-12-15T10:00:00"), "15 ಡಿಸೆಂ");
+  assert.equal(at("2025-12-30T10:00:00"), "30 ಡಿಸೆಂ 2025");
 });

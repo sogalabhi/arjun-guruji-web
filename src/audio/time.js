@@ -12,11 +12,11 @@ export function formatTime(seconds) {
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
-// "1 minute 20 seconds", for aria-valuetext.
-export function spokenTime(seconds) {
+// "1 minute 20 seconds", for aria-valuetext. With a translator (t) it speaks the chosen language.
+export function spokenTime(seconds, t) {
   const total = whole(seconds);
   const parts = [];
-  const unit = (n, name) => `${n} ${name}${n === 1 ? "" : "s"}`;
+  const unit = (n, name) => (t ? t.plural(`time.${name}`, n) : `${n} ${name}${n === 1 ? "" : "s"}`);
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
   const s = total % 60;

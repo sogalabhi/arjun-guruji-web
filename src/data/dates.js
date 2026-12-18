@@ -1,3 +1,5 @@
+import { formatClock, formatDay } from "../i18n/format.js";
+
 export const DAY_MS = 86400000;
 export const IST_MS = 19800000;
 export const MIN_DATE = "1900-01-01";
@@ -31,14 +33,9 @@ export function monthCells(key) {
   });
 }
 
-const long = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric" });
-const short = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
-export const formatDate = (ms, full = false) => (full ? long : short).format(ms);
+// "Thursday, 15 October 2026" (full) or "15 Oct 2026", in the chosen language (t).
+export const formatDate = (ms, full, t) => formatDay(ms, t, full ? { weekday: "long", month: "long", year: true } : { month: "short", year: true });
 
-export function formatTime(ms) {
-  if (!Number.isFinite(ms)) return "—";
-  const date = new Date(ms + IST_MS);
-  const hours = date.getUTCHours();
-  return `${hours % 12 || 12}:${String(date.getUTCMinutes()).padStart(2, "0")} ${hours >= 12 ? "PM" : "AM"}`;
-}
-export const formatPeriod = (start, end) => `${formatTime(start)} – ${formatTime(end)}`;
+// "6:00 PM", or "ಸಂಜೆ 6:00" when a Kannada translator is passed.
+export const formatTime = (ms, t) => formatClock(ms, t);
+export const formatPeriod = (start, end, t) => `${formatTime(start, t)} – ${formatTime(end, t)}`;

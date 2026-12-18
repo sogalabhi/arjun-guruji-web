@@ -12,7 +12,7 @@ let shown = read(POPUP_KEY);
 
 const subscribe = (listener) => { listeners.add(listener); return () => listeners.delete(listener); };
 
-export const useSeen = () => useSyncExternalStore(subscribe, () => seen);
+export const useSeen = () => useSyncExternalStore(subscribe, () => seen, () => seen);
 export const getSeen = () => seen;
 export const getShownId = () => shown;
 
