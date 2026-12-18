@@ -1,6 +1,6 @@
-// The photo list lives in public/gallery.json (see docs/gallery.md); the app reads the same file.
-
-export const GALLERY_URL = "/gallery.json";
+// The photo list is the Firestore "Gallery" collection, one document per photo
+// ({ full, thumb, width, height, caption, order }), the images in Storage under Gallery/.
+// The app reads the same collection. Change it with tools/content/media.mjs gallery.
 
 const positive = (n) => (Number.isFinite(n) && n > 0 ? Math.round(n) : 0);
 
@@ -17,8 +17,18 @@ export function parseGallery(json) {
   });
 }
 
-export async function getGallery(fetchFn = fetch) {
-  const response = await fetchFn(GALLERY_URL, { cache: "no-cache" });
-  if (!response.ok) throw new Error(`Gallery request failed (${response.status})`);
-  return parseGallery(await response.json());
+// Firestore documents → the { photos } document parseGallery reads, in "order".
+export function galleryFromDocs(docs) {
+  const order = (d) => (Number.isFinite(d.order) ? d.order : 0);
+  return { photos: [...docs].sort((a, b) => order(a) - order(b)) };
+}
+
+async function loadFromFirestore() {
+  const [{ collection, getDocs }, { db }] = await Promise.all([import("firebase/firestore/lite"), import("../firebase")]);
+  const result = await getDocs(collection(db, "Gallery"));
+  return result.docs.map((doc) => doc.data());
+}
+
+export async function getGallery(load = loadFromFirestore) {
+  return parseGallery(galleryFromDocs(await load()));
 }

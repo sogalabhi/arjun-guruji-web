@@ -53,3 +53,16 @@ One entry, or a list of them:
 - **Changing an event:** `"mode": "update"` changes only the fields you list (e.g. `{ "id": "recurringEvent2", "mode": "update", "fields": { "endDate": "2030-12-31" } }`).
 - **Posters:** a `poster` is uploaded to `events/<id>.jpg` and becomes the event's `imageUrl`.
 - **Announcements:** a `notice` posts `Notifications/event-<id>` with the poster as its image, linking to the event. Running the file again never posts it twice. Once the Cloud Function is deployed, posting it also sends the phone notification.
+
+# Gallery and audiobooks (`media.mjs`)
+
+The website and the app read the Gallery and the audiobook list from Firestore (`Gallery`, `Audiobooks`), with files in Storage (`Gallery/`, `Audiobooks/<id>/`). Dry run by default; add `--write` to publish:
+
+```sh
+node media.mjs gallery                 # tools/content/gallery/gallery.json → Gallery (see docs/gallery.md)
+node media.mjs audiobook <id>          # timing files → Storage Audiobooks/<id>/, the book → Firestore Audiobooks/<id>
+```
+
+For an audiobook, upload its MP3s to Storage `Audiobooks/<id>/` first and add the book to `src/features/audiobook/books.json` (title, subtitle, cover, `writtenBook`, chapter numbering). A new document in `Audiobooks` appears in the app with no app update; set `visible: false` to hide one, `order` to sort.
+
+`cleanup-2026-12-18.mjs` was a one-off tidy of the Events and Books documents (already run); it is kept as a record.
