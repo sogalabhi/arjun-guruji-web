@@ -5,19 +5,21 @@ import { getAudioLibrary } from "../../data/audio";
 import { TileGrid, TileGridSkeleton } from "../../components/ui/ImageTile";
 import { EmptyState, ErrorState } from "../../components/ui/States";
 import { audioCategoryPath, tracksLabel, transitionName } from "./paths";
+import { useLang } from "../../i18n/lang";
 import "./audio.css";
 
 export default function AudioCategoriesPage() {
+  const { t } = useLang();
   const { data, error, reload } = useAsync(getAudioLibrary, []);
 
   return (
-    <Page title="Audio" variant="gradient">
+    <Page title={t("nav.audio")} variant="gradient">
       {error ? (
-        <ErrorState message="Audio needs an internet connection." onRetry={reload} />
+        <ErrorState message={t("audio.needsInternet")} onRetry={reload} />
       ) : !data ? (
         <TileGridSkeleton count={4} />
       ) : data.length === 0 ? (
-        <EmptyState title="No audio yet" message="Please check again soon." />
+        <EmptyState title={t("audio.noneTitle")} message={t("audio.checkSoon")} />
       ) : (
         <TileGrid>
           {data.map((c, i) => (
@@ -43,7 +45,7 @@ export default function AudioCategoriesPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               <span className="absolute inset-x-3 bottom-3">
                 <span className="block font-kannada text-[18px] font-bold leading-snug">{c.name}</span>
-                <span className="block text-[16px] opacity-90">{tracksLabel(c.count)}</span>
+                <span className="block text-[16px] opacity-90">{tracksLabel(c.count, t)}</span>
               </span>
             </Link>
           ))}

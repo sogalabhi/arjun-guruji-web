@@ -6,7 +6,8 @@ export const audioTrackPath = (track) => `${audioCategoryPath(track.categoryId)}
 // view-transition-name must be a valid CSS identifier.
 export const transitionName = (prefix, id) => `${prefix}-${String(id).replace(/[^a-zA-Z0-9_-]/g, "_")}`;
 
-export const tracksLabel = (count) => `${count} ${count === 1 ? "track" : "tracks"}`;
+// "3 tracks" / "3 ಆಡಿಯೋಗಳು"; `t` is the translator from useLang().
+export const tracksLabel = (count, t) => t.plural("audio.tracks", count);
 
 // True for an ordinary left click (not "open in new tab" and similar).
 export const isPlainClick = (event) =>

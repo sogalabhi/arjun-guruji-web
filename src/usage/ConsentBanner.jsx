@@ -2,30 +2,32 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { setConsent, trackPage } from "./usage";
 import { useConsent } from "./useConsent";
+import { useLang } from "../i18n/lang";
 
 // Asks once whether visits may be counted. Sits above the mini player and
 // doesn't block the page.
 export default function ConsentBanner() {
   const consent = useConsent();
+  const { t } = useLang();
   const { pathname } = useLocation();
   if (consent || pathname === "/privacy") return null;
 
   return (
     <aside
-      aria-label="Cookies"
+      aria-label={t("consent.label")}
       className="fixed inset-x-0 bottom-0 z-50 pb-[max(12px,env(safe-area-inset-bottom))] pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))]"
     >
       <div className="mx-auto max-w-2xl rounded-2xl bg-white p-4 text-ink shadow-2xl ring-1 ring-black/10">
         <p className="text-[16px] leading-snug">
-          May we count visits to improve this site? This uses cookies from Google Analytics. Nothing is used for ads.{" "}
-          <Link to="/privacy" className="font-semibold text-navy underline">Privacy</Link>
+          {t("consent.text")}{" "}
+          <Link to="/privacy" className="font-semibold text-navy underline">{t("nav.privacy")}</Link>
         </p>
         <div className="mt-3 flex gap-3">
           <button type="button" onClick={() => setConsent("granted")} className="min-h-tap flex-1 rounded-xl bg-navy px-4 text-[17px] font-semibold text-white active:opacity-80">
-            Allow
+            {t("common.allow")}
           </button>
           <button type="button" onClick={() => setConsent("denied")} className="min-h-tap flex-1 rounded-xl border border-black/25 px-4 text-[17px] font-semibold active:bg-black/5">
-            No thanks
+            {t("consent.no")}
           </button>
         </div>
       </div>

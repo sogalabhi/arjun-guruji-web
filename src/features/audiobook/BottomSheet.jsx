@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { CloseIcon } from "../../reader/icons";
+import { useLang } from "../../i18n/lang";
 
 // A sheet that rises from the bottom. Drag the top bar down (or flick it) to close; let go
 // early and it springs back. Uses the reader palette, so it follows the light/sepia/dark theme.
 export default function BottomSheet({ open, onClose, title, subtitle, children }) {
+  const { t } = useLang();
   const [mounted, setMounted] = useState(open);
   const [shown, setShown] = useState(false);
   const panel = useRef(null);
@@ -101,7 +103,7 @@ export default function BottomSheet({ open, onClose, title, subtitle, children }
                 </p>
               )}
             </div>
-            <button type="button" onClick={onClose} aria-label="Close" className="flex min-h-tap min-w-tap items-center justify-center rounded-full active:bg-black/10">
+            <button type="button" onClick={onClose} aria-label={t("common.close")} className="flex min-h-tap min-w-tap items-center justify-center rounded-full active:bg-black/10">
               <CloseIcon />
             </button>
           </div>

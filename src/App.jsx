@@ -7,6 +7,7 @@ import ProgressSaver from "./features/audiobook/ProgressSaver";
 import HomePage from "./features/home/HomePage";
 import { PanchangPreferencesProvider } from "./features/panchang/preferences";
 import ConsentBanner, { PageViewTracker } from "./usage/ConsentBanner";
+import { useLang } from "./i18n/lang";
 
 // New screens load on demand so the first page stays small.
 const BooksPage = lazy(() => import("./features/books/BooksPage"));
@@ -81,11 +82,12 @@ const routes = [
 const router = createBrowserRouter([{ element: <RouteLayout />, children: routes }]);
 
 export default function App() {
+  const { t } = useLang();
   return (
     <ReaderSettingsProvider>
       <PanchangPreferencesProvider>
       <AudioProvider>
-      <Suspense fallback={<div className="flex min-h-[100dvh] items-center justify-center bg-app-bar text-white" role="status"><p>Loading…</p></div>}>
+      <Suspense fallback={<div className="flex min-h-[100dvh] items-center justify-center bg-app-bar text-white" role="status"><p>{t("common.loadingDots")}</p></div>}>
         <RouterProvider router={router} />
       </Suspense>
       </AudioProvider>

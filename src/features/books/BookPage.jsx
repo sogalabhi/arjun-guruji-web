@@ -8,6 +8,7 @@ import { EmptyState, ErrorState, SkeletonList } from "../../components/ui/States
 import { chapterPath, lastChapterKey } from "./paths";
 import Icon from "../../components/ui/Icon";
 import { AUDIOBOOKS, audiobookPath, lengthLabel, totalDuration } from "../audiobook/data";
+import { useLang } from "../../i18n/lang";
 
 // pdf.js is large, so it loads only when a PDF book is opened.
 const PdfReader = lazy(() => import("./PdfReader"));
@@ -15,11 +16,12 @@ const PdfReader = lazy(() => import("./PdfReader"));
 // /books/:bookId — html book → reader, chapters book → chapter list, pdf → in-site PDF reader.
 export default function BookPage() {
   const { bookId } = useParams();
+  const { t } = useLang();
   const { data: book, error, loading, reload } = useAsync(() => getBook(bookId), [bookId]);
 
-  if (error) return <Page title="Books" backTo="/books" variant="gradient"><ErrorState onRetry={reload} /></Page>;
+  if (error) return <Page title={t("nav.books")} backTo="/books" variant="gradient"><ErrorState onRetry={reload} /></Page>;
   if (loading && !book) return <Page title="" backTo="/books" variant="gradient"><SkeletonList /></Page>;
-  if (!book) return <Page title="Books" backTo="/books" variant="gradient"><EmptyState title="Book not found" message="It may have been removed." /></Page>;
+  if (!book) return <Page title={t("nav.books")} backTo="/books" variant="gradient"><EmptyState title={t("books.notFound")} message={t("books.mayBeRemoved")} /></Page>;
 
   const kind = bookKind(book);
   if (kind === "html") return <Reader key={book.id} title={book.title} html={book.html} storageKey={`book:${book.id}`} backTo="/books" />;
@@ -37,6 +39,7 @@ function readLastChapter(id) {
 }
 
 function ChapterList({ book }) {
+  const { t } = useLang();
   const last = readLastChapter(book.id);
   const lastChapter = last && book.chapters[last - 1];
   const audiobook = AUDIOBOOKS.find((a) => a.bookId === book.id);
@@ -48,15 +51,15 @@ function ChapterList({ book }) {
             <Icon name="headphones" size={22} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[17px] font-semibold leading-tight">Listen to this book</span>
-            <span className="block text-[14px] text-white/75">Audiobook · {lengthLabel(totalDuration(audiobook))} · text follows the voice</span>
+            <span className="block text-[17px] font-semibold leading-tight">{t("books.listen")}</span>
+            <span className="block text-[14px] text-white/75">{t("books.listenSub", { length: lengthLabel(totalDuration(audiobook), t) })}</span>
           </span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="shrink-0 opacity-60" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
         </Link>
       )}
       {lastChapter && (
         <Link to={chapterPath(book.id, last)} className="mb-4 block rounded-2xl bg-tile px-4 py-4 text-ink active:opacity-90">
-          <span className="block text-[15px]">Continue reading</span>
+          <span className="block text-[15px]">{t("books.continueReading")}</span>
           <span className="block truncate font-kannada text-lg font-semibold">
             {last} · {lastChapter.title}
           </span>
@@ -78,10 +81,11 @@ function ChapterList({ book }) {
 }
 
 function PdfBook({ book }) {
+  const { t } = useLang();
   if (!book.pdfUrl) {
     return (
       <Page title={book.title} backTo="/books" variant="gradient">
-        <EmptyState title="Not available yet" message="This book is not available to read yet." />
+        <EmptyState title={t("books.notAvailableTitle")} message={t("books.notAvailable")} />
       </Page>
     );
   }

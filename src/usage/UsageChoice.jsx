@@ -1,16 +1,18 @@
 import { setConsent } from "./usage";
 import { useConsent } from "./useConsent";
+import { useLang } from "../i18n/lang";
 
 // Lets the visitor change their analytics choice later (Settings and Privacy).
 export default function UsageChoice() {
   const consent = useConsent();
+  const { t } = useLang();
   const options = [
-    { value: "granted", label: "Allow" },
-    { value: "denied", label: "Don't allow" },
+    { value: "granted", label: t("common.allow") },
+    { value: "denied", label: t("usage.dontAllow") },
   ];
   return (
     <div className="mt-3">
-      <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Usage statistics">
+      <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t("settings.usage")}>
         {options.map((o) => {
           const selected = consent === o.value;
           return (
@@ -28,7 +30,7 @@ export default function UsageChoice() {
         })}
       </div>
       <p className="mt-2 text-[15px] text-muted">
-        {consent === "granted" ? "Visits are being counted." : consent === "denied" ? "Visits are not counted." : "You haven't chosen yet."}
+        {consent === "granted" ? t("usage.counted") : consent === "denied" ? t("usage.notCounted") : t("usage.notChosen")}
       </p>
     </div>
   );

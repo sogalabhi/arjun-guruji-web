@@ -5,6 +5,7 @@ import { EmptyState } from "../../components/ui/States";
 import { formatTime } from "../../audio/time";
 import { AUDIOBOOKS, audiobookPath, isHeard, lengthLabel, listenPath, readProgress, totalDuration } from "./data";
 import Ring from "./Ring";
+import { useLang } from "../../i18n/lang";
 import "./listen.css";
 
 // Where the listener is in a book: { n, position, chapter } or null. A finished chapter
@@ -32,9 +33,10 @@ function bookFraction(book) {
 
 // /audiobooks — the shelf, a sibling of Books and Astottara.
 export function AudiobooksPage() {
+  const { t } = useLang();
   return (
-    <Page title="Audiobooks" variant="gradient" maxWidth="max-w-2xl">
-      <p className="mb-4 text-[16px] text-white/80">Listen to the books, with the text following along.</p>
+    <Page title={t("nav.audiobooks")} variant="gradient" maxWidth="max-w-2xl">
+      <p className="mb-4 text-[16px] text-white/80">{t("ab.intro")}</p>
       <ul className="grid gap-4">
         {AUDIOBOOKS.map((book, k) => {
           const r = resumePoint(book);
@@ -47,7 +49,7 @@ export function AudiobooksPage() {
                   <h2 className="font-kannada text-[22px] font-bold leading-snug">{book.title}</h2>
                   <p className="font-kannada text-[15px] text-white/80">{book.subtitle}</p>
                   <p className="mt-1 text-[14px] text-white/70">
-                    {book.chapters.length} chapters · {lengthLabel(totalDuration(book))}
+                    {t("ab.chapterCount", { n: book.chapters.length, length: lengthLabel(totalDuration(book), t) })}
                   </p>
                   <div className="mt-auto">
                     {r && (
@@ -57,7 +59,7 @@ export function AudiobooksPage() {
                     )}
                     <span className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-tile px-4 text-[15px] font-semibold text-navy">
                       <Icon name="play" size={18} />
-                      {r ? `Continue · Chapter ${r.n}` : "Start listening"}
+                      {r ? t("ab.continueChapter", { n: r.n }) : t("ab.start")}
                     </span>
                   </div>
                 </div>
@@ -73,11 +75,12 @@ export function AudiobooksPage() {
 // /audiobooks/:bookId — cover, Continue, and every chapter. Books › Gurudaari › Listen lands here too.
 export function AudiobookPage() {
   const { bookId } = useParams();
+  const { t } = useLang();
   const book = AUDIOBOOKS.find((b) => b.id === bookId);
   if (!book) {
     return (
-      <Page title="Audiobooks" backTo="/audiobooks" variant="gradient">
-        <EmptyState title="Audiobook not found" />
+      <Page title={t("nav.audiobooks")} backTo="/audiobooks" variant="gradient">
+        <EmptyState title={t("ab.notFound")} />
       </Page>
     );
   }
@@ -89,11 +92,11 @@ export function AudiobookPage() {
       <section className="ab-rise flex items-end gap-4">
         <img src={book.imageUrl} alt="" className="h-40 w-[112px] shrink-0 rounded-xl object-cover" />
         <div className="min-w-0 pb-1">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-tile">Audiobook</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-tile">{t("ab.label")}</p>
           <h2 className="font-kannada text-[28px] font-bold leading-tight">{book.title}</h2>
           <p className="font-kannada text-[15px] text-white/80">{book.subtitle}</p>
           <p className="mt-1 text-[14px] text-white/70">
-            {book.chapters.length} chapters · {lengthLabel(totalDuration(book))}
+            {t("ab.chapterCount", { n: book.chapters.length, length: lengthLabel(totalDuration(book), t) })}
           </p>
         </div>
       </section>
@@ -107,12 +110,10 @@ export function AudiobookPage() {
             <Icon name="play" size={22} />
           </span>
           <span className="min-w-0">
-            <span className="block text-[17px] font-bold leading-tight">{r ? "Continue listening" : "Start listening"}</span>
+            <span className="block text-[17px] font-bold leading-tight">{r ? t("ab.continue") : t("ab.start")}</span>
             <span className="block truncate text-[14px]">
               {r ? (
-                <>
-                  Chapter {r.n} · {formatTime(r.chapter.duration - r.position)} left
-                </>
+                t("ab.chapterLeft", { n: r.n, time: formatTime(r.chapter.duration - r.position) })
               ) : (
                 <span className="font-kannada">{book.chapters[0].title}</span>
               )}
@@ -121,11 +122,11 @@ export function AudiobookPage() {
         </Link>
         <Link to={`/books/${encodeURIComponent(book.bookId)}`} className="flex min-h-[64px] flex-col items-center justify-center rounded-2xl border border-white/30 px-4 text-[14px] active:bg-white/10">
           <Icon name="book" size={22} />
-          Read
+          {t("common.read")}
         </Link>
       </div>
 
-      <h3 className="mb-2 mt-7 text-[15px] font-semibold uppercase tracking-[0.12em] text-white/70">Chapters</h3>
+      <h3 className="mb-2 mt-7 text-[15px] font-semibold uppercase tracking-[0.12em] text-white/70">{t("ab.chapters")}</h3>
       <ol className="ab-rise border-y border-white/15" style={{ animationDelay: "120ms" }}>
         {book.chapters.map((c) => {
           const pos = progress[c.n] ?? 0;
@@ -138,7 +139,7 @@ export function AudiobookPage() {
                 <span className="min-w-0 flex-1">
                   <span className={`block font-kannada text-[17px] font-semibold leading-snug ${isCurrent ? "text-tile" : ""}`}>{c.title}</span>
                   <span className="block text-[14px] text-white/65">
-                    {isHeard(pos, c.duration) ? "Heard" : pos > 0 ? `${formatTime(c.duration - pos)} left` : formatTime(c.duration)}
+                    {isHeard(pos, c.duration) ? t("ab.heard") : pos > 0 ? t("ab.left", { time: formatTime(c.duration - pos) }) : formatTime(c.duration)}
                   </span>
                 </span>
                 <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isCurrent ? "bg-tile text-navy" : "border border-white/30"}`}>

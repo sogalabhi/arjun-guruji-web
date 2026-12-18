@@ -8,10 +8,12 @@ import { EmptyState, ErrorState, SkeletonList } from "../../components/ui/States
 import { bookPath, chapterPath, lastChapterKey } from "./paths";
 import Icon from "../../components/ui/Icon";
 import { AUDIOBOOKS, audioChapterFor, listenPath } from "../audiobook/data";
+import { useLang } from "../../i18n/lang";
 
 // /books/:bookId/:chapter (1-based)
 export default function ChapterPage() {
   const { bookId, chapter } = useParams();
+  const { t } = useLang();
   const n = parseInt(chapter, 10);
   const { data: book, error, loading, reload } = useAsync(() => getBook(bookId), [bookId]);
   const current = book?.chapters?.[n - 1];
@@ -25,19 +27,19 @@ export default function ChapterPage() {
     }
   }, [bookId, n, current]);
 
-  if (error) return <Page title="Books" backTo={bookPath(bookId)} variant="gradient"><ErrorState onRetry={reload} /></Page>;
+  if (error) return <Page title={t("nav.books")} backTo={bookPath(bookId)} variant="gradient"><ErrorState onRetry={reload} /></Page>;
   if (loading && !book) return <Page title="" backTo={bookPath(bookId)} variant="gradient"><SkeletonList /></Page>;
-  if (!current) return <Page title={book?.title ?? "Books"} backTo={bookPath(bookId)} variant="gradient"><EmptyState title="Chapter not found" /></Page>;
+  if (!current) return <Page title={book?.title ?? t("nav.books")} backTo={bookPath(bookId)} variant="gradient"><EmptyState title={t("books.chapterNotFound")} /></Page>;
 
   const prev = n > 1 ? book.chapters[n - 2] : null;
   const next = n < book.chapters.length ? book.chapters[n] : null;
 
   const footer = (
-    <nav className="grid gap-3" aria-label="Chapters">
-      {next && <ChapterLink to={chapterPath(bookId, n + 1)} label={`Next chapter · ${n + 1}`} title={next.title} primary />}
-      {prev && <ChapterLink to={chapterPath(bookId, n - 1)} label={`Previous chapter · ${n - 1}`} title={prev.title} />}
+    <nav className="grid gap-3" aria-label={t("books.chapters")}>
+      {next && <ChapterLink to={chapterPath(bookId, n + 1)} label={t("books.nextChapter", { n: n + 1 })} title={next.title} primary />}
+      {prev && <ChapterLink to={chapterPath(bookId, n - 1)} label={t("books.prevChapter", { n: n - 1 })} title={prev.title} />}
       <Link to={bookPath(bookId)} className="flex min-h-tap items-center justify-center rounded-2xl border px-4 py-3" style={{ borderColor: "var(--button-edge)" }}>
-        All chapters
+        {t("books.allChapters")}
       </Link>
     </nav>
   );
@@ -53,7 +55,7 @@ export default function ChapterPage() {
         style={{ bottom: "calc(20px + max(var(--mini-player-h, 0px), env(safe-area-inset-bottom)))" }}
       >
         <Icon name="headphones" size={22} />
-        Listen
+        {t("books.listenButton")}
       </Link>
     )}
     <Reader

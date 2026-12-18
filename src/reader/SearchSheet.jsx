@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { htmlToText, placeOf } from "./sectionParser";
 import { CloseIcon, SearchIcon } from "./icons";
+import { useLang } from "../i18n/lang";
 
 const SNIPPET = 40;
 
 // Searches each section's plain text; picking a result jumps there and
 // highlights matches in that section (reader_plan.md §16).
 export default function SearchSheet({ sections, initialQuery, onClose, onPick }) {
+  const { t } = useLang();
   const [query, setQuery] = useState(initialQuery ?? "");
   const input = useRef(null);
   const texts = useMemo(
@@ -46,7 +48,7 @@ export default function SearchSheet({ sections, initialQuery, onClose, onPick })
   const multi = sections.length > 1;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col" style={{ background: "var(--bg)", color: "var(--ink)" }} role="dialog" aria-modal="true" aria-label="Search">
+    <div className="fixed inset-0 z-50 flex flex-col" style={{ background: "var(--bg)", color: "var(--ink)" }} role="dialog" aria-modal="true" aria-label={t("nav.search")}>
       <header style={{ background: "var(--bar)", paddingTop: "env(safe-area-inset-top)" }} className="shrink-0">
         <form
           className="mx-auto flex max-w-3xl items-center gap-2 px-2 py-2"
@@ -63,19 +65,19 @@ export default function SearchSheet({ sections, initialQuery, onClose, onPick })
               enterKeyHint="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Type a word"
-              aria-label="Type a word"
+              placeholder={t("reader.typeWord")}
+              aria-label={t("reader.typeWord")}
               className="min-h-tap w-full bg-transparent font-kannada text-lg outline-none"
             />
           </div>
-          <button type="button" onClick={onClose} className="flex min-h-tap min-w-tap items-center justify-center" aria-label="Close search">
+          <button type="button" onClick={onClose} className="flex min-h-tap min-w-tap items-center justify-center" aria-label={t("reader.closeSearch")}>
             <CloseIcon />
           </button>
         </form>
       </header>
       <div className="flex-1 overflow-y-auto overscroll-contain">
         <div className="mx-auto max-w-3xl px-4 pb-[calc(24px+env(safe-area-inset-bottom))] pt-2">
-          {q.length >= 2 && results.length === 0 && <p className="py-10 text-center" style={{ color: "var(--muted)" }}>No matches found.</p>}
+          {q.length >= 2 && results.length === 0 && <p className="py-10 text-center" style={{ color: "var(--muted)" }}>{t("reader.noMatches")}</p>}
           <ul>
             {results.map((r) => (
               <li key={r.index}>
@@ -86,8 +88,8 @@ export default function SearchSheet({ sections, initialQuery, onClose, onPick })
                   style={{ borderColor: "var(--line)" }}
                 >
                   <span className="block text-[14px]" style={{ color: "var(--accent-line)" }}>
-                    {multi ? `${placeOf(sections, r.index)} · ` : ""}
-                    {r.count} {r.count === 1 ? "match" : "matches"}
+                    {multi ? `${placeOf(sections, r.index, t)} · ` : ""}
+                    {t.plural("reader.matches", r.count)}
                   </span>
                   {multi && <span className="block truncate font-kannada text-[17px] font-semibold">{sections[r.index].title}</span>}
                   <span className="mt-1 block font-kannada text-[15px]" style={{ color: "var(--muted)" }}>

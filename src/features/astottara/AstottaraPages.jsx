@@ -9,22 +9,24 @@ import SearchBox from "../../components/ui/SearchBox";
 import { searchTitles } from "../../data/search";
 import { astottaraPath as path } from "./paths";
 import { EmptyState, ErrorState, SkeletonList } from "../../components/ui/States";
+import { useLang } from "../../i18n/lang";
 
 export function AstottaraListPage() {
+  const { t } = useLang();
   const { data, error, reload } = useAsync(getAstottaras, []);
   const [query, setQuery] = useState("");
   const items = searchTitles(data ?? [], query);
   return (
-    <Page title="Astottara" variant="gradient">
+    <Page title={t("nav.astottara")} variant="gradient">
       <div className="mb-4">
-        <SearchBox value={query} onChange={setQuery} placeholder="Search astottaras" />
+        <SearchBox value={query} onChange={setQuery} placeholder={t("astottara.search")} />
       </div>
       {error ? (
         <ErrorState onRetry={reload} />
       ) : !data ? (
         <TileGridSkeleton />
       ) : items.length === 0 ? (
-        <EmptyState title="Nothing found" message="Try a different word." />
+        <EmptyState title={t("common.nothingFound")} message={t("common.tryDifferentWord")} />
       ) : (
         <TileGrid>
           {items.map((a) => (
@@ -38,9 +40,10 @@ export function AstottaraListPage() {
 
 export function AstottaraReaderPage() {
   const { id } = useParams();
+  const { t } = useLang();
   const { data, error, loading, reload } = useAsync(() => getAstottara(id), [id]);
-  if (error) return <Page title="Astottara" backTo="/astottara" variant="gradient"><ErrorState onRetry={reload} /></Page>;
+  if (error) return <Page title={t("nav.astottara")} backTo="/astottara" variant="gradient"><ErrorState onRetry={reload} /></Page>;
   if (loading && !data) return <Page title="" backTo="/astottara" variant="gradient"><SkeletonList /></Page>;
-  if (!data) return <Page title="Astottara" backTo="/astottara" variant="gradient"><EmptyState title="Not found" /></Page>;
+  if (!data) return <Page title={t("nav.astottara")} backTo="/astottara" variant="gradient"><EmptyState title={t("common.notFound")} /></Page>;
   return <Reader key={data.id} title={data.title} html={data.html} storageKey={`astottara:${data.id}`} backTo="/astottara" />;
 }

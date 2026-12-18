@@ -14,6 +14,7 @@ import { bookPath } from "../books/paths";
 import { astottaraPath } from "../astottara/paths";
 import { audioTrackPath } from "../audio/paths";
 import { lyricPath } from "../lyrics/paths";
+import { useLang } from "../../i18n/lang";
 
 // Each source becomes a list of { key, title, subtitle, imageUrl, to } results.
 const loadBooks = async () => (await getBooks()).map((b) => ({ key: b.id, title: b.title, imageUrl: b.imageUrl, to: bookPath(b.id) }));
@@ -27,15 +28,16 @@ const loadAudio = async () =>
 
 // Search across the titles of every book, astottara, audio track and lyric.
 export default function SearchPage() {
+  const { t } = useLang();
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
   const setQuery = (q) => setParams(q ? { q } : {}, { replace: true });
 
   const sections = [
-    { title: "Books", source: useAsync(loadBooks, []) },
-    { title: "Astottara", source: useAsync(loadAstottaras, []) },
-    { title: "Audio", source: useAsync(loadAudio, []) },
-    { title: "Lyrics", source: useAsync(loadLyrics, []) },
+    { title: t("nav.books"), source: useAsync(loadBooks, []) },
+    { title: t("nav.astottara"), source: useAsync(loadAstottaras, []) },
+    { title: t("nav.audio"), source: useAsync(loadAudio, []) },
+    { title: t("nav.lyrics"), source: useAsync(loadLyrics, []) },
   ].map((s) => ({ ...s, results: s.source.data ? searchTitles(s.source.data, query) : [] }));
 
   const searching = query.trim().length > 0;
@@ -53,16 +55,16 @@ export default function SearchPage() {
   }, [query, total]);
 
   return (
-    <Page title="Search" variant="gradient" maxWidth="max-w-2xl">
+    <Page title={t("nav.search")} variant="gradient" maxWidth="max-w-2xl">
       <div className="mb-5">
-        <SearchBox value={query} onChange={setQuery} placeholder="Search titles" autoFocus />
+        <SearchBox value={query} onChange={setQuery} placeholder={t("search.titles")} autoFocus />
       </div>
       {allFailed ? (
         <ErrorState onRetry={() => sections.forEach((s) => s.source.reload())} />
       ) : !searching ? (
-        <EmptyState title="Search books, astottara, audio and lyrics" message="Type in Kannada or in English letters, like guru, sai or sreedhara." />
+        <EmptyState title={t("search.emptyTitle")} message={t("search.emptyMessage")} />
       ) : nothingFound ? (
-        <EmptyState title="Nothing found" message="Try a different word or spelling." />
+        <EmptyState title={t("common.nothingFound")} message={t("search.tryDifferent")} />
       ) : (
         <div className="space-y-6">
           {sections.map((s) => (
@@ -75,6 +77,7 @@ export default function SearchPage() {
 }
 
 function Section({ title, source, results }) {
+  const { t } = useLang();
   if (source.data && !results.length) return null;
   return (
     <section aria-label={title}>
@@ -84,11 +87,11 @@ function Section({ title, source, results }) {
       </h2>
       {source.error ? (
         <p className="rounded-2xl border border-white/20 px-3 py-4 text-[15px]">
-          Could not load {title.toLowerCase()}.{" "}
-          <button type="button" onClick={source.reload} className="min-h-tap font-semibold underline">Try again</button>
+          {t("search.sectionError", { section: title.toLowerCase() })}{" "}
+          <button type="button" onClick={source.reload} className="min-h-tap font-semibold underline">{t("common.tryAgain")}</button>
         </p>
       ) : !source.data ? (
-        <div className="space-y-2" role="status" aria-label={`Loading ${title}`}>
+        <div className="space-y-2" role="status" aria-label={t("search.sectionLoading", { section: title })}>
           <Skeleton className="h-16" />
           <Skeleton className="h-16" />
         </div>

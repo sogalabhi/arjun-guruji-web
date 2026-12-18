@@ -1,6 +1,7 @@
 import Page from "../../layout/Page";
 import Icon from "../../components/ui/Icon";
 import { contactInfo as info } from "./contactInfo";
+import { useLang } from "../../i18n/lang";
 
 function ExternalLink({ href, className = "", children, ...rest }) {
   return <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...rest}>{children}</a>;
@@ -22,45 +23,49 @@ function MapsLogo() {
 }
 
 export default function ContactPage() {
+  const { t } = useLang();
+  // Place names and addresses written in English in contactInfo.js come from the translation table.
+  const placeTitle = (place) => t(`contact.loc.${place.id}`);
+  const placeAddress = (place) => (place.id === "ashrama" ? t("contact.loc.ashramaAddress") : place.address);
   return (
-    <Page title="Contact" variant="gradient" maxWidth="max-w-2xl">
+    <Page title={t("nav.contact")} variant="gradient" maxWidth="max-w-2xl">
       <div className="mb-6 flex items-center gap-4 py-2">
         <img src="/images/trust-logo.png" alt="" width="88" height="88" className="h-20 w-20 shrink-0 rounded-full bg-white object-contain p-1" />
-        <div><h2 className="text-xl font-semibold">SNSDS Trust</h2><p className="mt-1 text-[16px] text-white/80">Stay connected with Guruji.</p></div>
+        <div><h2 className="text-xl font-semibold">SNSDS Trust</h2><p className="mt-1 text-[16px] text-white/80">{t("contact.stay")}</p></div>
       </div>
       <section aria-labelledby="contact-actions">
-        <h2 id="contact-actions" className="text-lg font-semibold">Tap to contact</h2>
-        <p className="mt-1 text-[16px] text-white/80">Call · WhatsApp · Directions to Gurunivasa</p>
+        <h2 id="contact-actions" className="text-lg font-semibold">{t("contact.tap")}</h2>
+        <p className="mt-1 text-[16px] text-white/80">{t("contact.tapSub")}</p>
         <div className="mt-4 flex items-start justify-around gap-3">
-          <a href={info.phoneUrl} aria-label={`Call ${info.phone}`} className={actionButton}><PhoneLogo /></a>
-          <ExternalLink href={info.whatsapp} aria-label="WhatsApp channel" className={actionButton}><WhatsAppLogo /></ExternalLink>
-          <ExternalLink href={info.locations[0].mapUrl} aria-label={`Directions to ${info.locations[0].title} in Google Maps`} className={actionButton}><MapsLogo /></ExternalLink>
+          <a href={info.phoneUrl} aria-label={t("contact.call", { phone: info.phone })} className={actionButton}><PhoneLogo /></a>
+          <ExternalLink href={info.whatsapp} aria-label={t("contact.whatsapp")} className={actionButton}><WhatsAppLogo /></ExternalLink>
+          <ExternalLink href={info.locations[0].mapUrl} aria-label={t("contact.directionsTo", { title: placeTitle(info.locations[0]) })} className={actionButton}><MapsLogo /></ExternalLink>
         </div>
       </section>
       <section id="locations" aria-labelledby="locations-heading" className="mt-7 scroll-mt-24">
-        <h2 id="locations-heading" className="mb-3 text-lg font-semibold">Visit us</h2>
+        <h2 id="locations-heading" className="mb-3 text-lg font-semibold">{t("contact.visit")}</h2>
         <div className="space-y-3">
           {info.locations.map((place) => (
-            <article key={place.title} className="rounded-2xl border border-white/20 p-4 sm:p-5">
-              <h3 className="flex items-start gap-2 text-[18px] font-semibold"><Icon name="pin" size={22} className="mt-0.5 shrink-0 text-tile" />{place.title}</h3>
-              <address className="mt-3 font-kannada text-[17px] not-italic leading-relaxed text-white/90">{place.address}</address>
+            <article key={place.id} className="rounded-2xl border border-white/20 p-4 sm:p-5">
+              <h3 className="flex items-start gap-2 text-[18px] font-semibold"><Icon name="pin" size={22} className="mt-0.5 shrink-0 text-tile" />{placeTitle(place)}</h3>
+              <address className="mt-3 font-kannada text-[17px] not-italic leading-relaxed text-white/90">{placeAddress(place)}</address>
               {place.directions && <p lang="kn" className="mt-3 font-kannada text-[17px] leading-relaxed text-white/90">{place.directions}</p>}
-              <ExternalLink href={place.mapUrl} className="mt-4 inline-flex min-h-tap items-center gap-2 rounded-xl bg-tile px-4 py-2 text-[16px] font-semibold text-navy active:opacity-90">Open in Maps<Icon name="external" size={18} /></ExternalLink>
+              <ExternalLink href={place.mapUrl} className="mt-4 inline-flex min-h-tap items-center gap-2 rounded-xl bg-tile px-4 py-2 text-[16px] font-semibold text-navy active:opacity-90">{t("contact.openMaps")}<Icon name="external" size={18} /></ExternalLink>
             </article>
           ))}
         </div>
         <div className="mt-3 rounded-2xl border border-white/20 p-4 sm:p-5">
-          <h3 className="flex items-center gap-2 text-[18px] font-semibold"><Icon name="bus" size={22} className="text-tile" />Bus to the Ashrama</h3>
+          <h3 className="flex items-center gap-2 text-[18px] font-semibold"><Icon name="bus" size={22} className="text-tile" />{t("contact.bus")}</h3>
           <p lang="kn" className="mt-3 font-kannada text-[17px] leading-relaxed text-white/90">ಸಾರಿಗೆ ಸೌಕರ್ಯ ಮಾಹಿತಿ: ಮೈಸೂರು ಬಸ್ ನಿಲ್ದಾಣದಿಂದ ಬನ್ನೂರು ಕಡೆಗೆ ತೆರಳುವ ಬಸ್ ನಂಬರ್: 308, 328, 405. ಇಳಿಯುವ ಸ್ಥಳ: ಬಿದರಹುಂಡಿ ಗೇಟ್.</p>
         </div>
       </section>
       <section aria-labelledby="social-heading" className="mt-7">
-        <h2 id="social-heading" className="mb-3 text-lg font-semibold">Online</h2>
+        <h2 id="social-heading" className="mb-3 text-lg font-semibold">{t("contact.online")}</h2>
         <div className="overflow-hidden rounded-2xl border border-white/20">
           {info.social.map((link) => (
-            <ExternalLink key={link.title} href={link.url} className="flex min-h-[60px] items-center gap-3 border-b border-white/15 px-4 py-3 last:border-0 active:bg-white/10"><Icon name={link.icon} size={22} className="shrink-0 text-tile" /><span className="flex-1 text-[17px]">{link.title}</span><Icon name="external" size={18} className="shrink-0 text-white/70" /></ExternalLink>
+            <ExternalLink key={link.id ?? link.title} href={link.url} className="flex min-h-[60px] items-center gap-3 border-b border-white/15 px-4 py-3 last:border-0 active:bg-white/10"><Icon name={link.icon} size={22} className="shrink-0 text-tile" /><span className="flex-1 text-[17px]">{link.id === "website" ? t("contact.social.website") : link.title}</span><Icon name="external" size={18} className="shrink-0 text-white/70" /></ExternalLink>
           ))}
-          <a href={`mailto:${info.email}`} className="flex min-h-[60px] items-start gap-3 border-t border-white/15 px-4 py-3 active:bg-white/10"><Icon name="mail" size={22} className="mt-1 shrink-0 text-tile" /><span className="min-w-0 flex-1"><span className="block text-[17px]">Email us</span><span className="block break-words text-[16px] text-white/80">{info.email}</span></span></a>
+          <a href={`mailto:${info.email}`} className="flex min-h-[60px] items-start gap-3 border-t border-white/15 px-4 py-3 active:bg-white/10"><Icon name="mail" size={22} className="mt-1 shrink-0 text-tile" /><span className="min-w-0 flex-1"><span className="block text-[17px]">{t("contact.email")}</span><span className="block break-words text-[16px] text-white/80">{info.email}</span></span></a>
         </div>
       </section>
     </Page>

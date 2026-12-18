@@ -7,11 +7,13 @@ import { usePlayer } from "../../audio/context";
 import { EmptyState, ErrorState, SkeletonList } from "../../components/ui/States";
 import Equalizer from "./Equalizer";
 import { audioTrackPath, isPlainClick, transitionName, tracksLabel } from "./paths";
+import { useLang } from "../../i18n/lang";
 import "./audio.css";
 
 export default function AudioCategoryPage() {
   const { categoryId } = useParams();
   const navigate = useNavigate();
+  const { t } = useLang();
   const { data, error, reload } = useAsync(getAudioLibrary, []);
   const { track: playing, status, actions } = usePlayer();
   const category = data?.find((c) => c.id === categoryId);
@@ -31,13 +33,13 @@ export default function AudioCategoryPage() {
   };
 
   return (
-    <Page title={category?.name ?? "Audio"} backTo="/audio" variant="gradient" maxWidth="max-w-2xl">
+    <Page title={category?.name ?? t("nav.audio")} backTo="/audio" variant="gradient" maxWidth="max-w-2xl">
       {error ? (
-        <ErrorState message="Audio needs an internet connection." onRetry={reload} />
+        <ErrorState message={t("audio.needsInternet")} onRetry={reload} />
       ) : !data ? (
         <SkeletonList />
       ) : !category ? (
-        <EmptyState title="Not found" message="This audio list could not be found." />
+        <EmptyState title={t("common.notFound")} message={t("audio.listNotFound")} />
       ) : (
         <>
           {category.imageUrl && (
@@ -51,10 +53,10 @@ export default function AudioCategoryPage() {
             </div>
           )}
           {tracks.length === 0 ? (
-            <EmptyState title="No tracks yet" message="Please check again soon." />
+            <EmptyState title={t("audio.noTracks")} message={t("audio.checkSoon")} />
           ) : (
             <>
-              <p className="mb-3 text-[16px] opacity-85">{tracksLabel(tracks.length)}</p>
+              <p className="mb-3 text-[16px] opacity-85">{tracksLabel(tracks.length, t)}</p>
               <div className="mb-5 grid grid-cols-2 gap-3">
                 <button
                   type="button"
@@ -62,7 +64,7 @@ export default function AudioCategoryPage() {
                   className="flex min-h-[56px] items-center justify-center gap-2 rounded-xl bg-tile px-3 text-[18px] font-semibold text-navy transition-transform active:scale-[0.98]"
                 >
                   <Icon name="play" size={22} />
-                  <span>Play all</span>
+                  <span>{t("audio.playAll")}</span>
                 </button>
                 <button
                   type="button"
@@ -70,16 +72,16 @@ export default function AudioCategoryPage() {
                   className="flex min-h-[56px] items-center justify-center gap-2 rounded-xl border-2 border-white/60 px-3 text-[18px] font-semibold transition-transform active:scale-[0.98]"
                 >
                   <Icon name="shuffle" size={22} />
-                  <span>Shuffle</span>
+                  <span>{t("audio.shuffle")}</span>
                 </button>
               </div>
               <ul className="border-y border-white/15">
-                {tracks.map((t, i) => {
-                  const isCurrent = playing?.id === t.id && playing.categoryId === t.categoryId;
+                {tracks.map((track, i) => {
+                  const isCurrent = playing?.id === track.id && playing.categoryId === track.categoryId;
                   return (
-                    <li key={t.id} className="audio-rise border-b border-white/15 last:border-0" style={{ "--d": `${Math.min(i, 8) * 40}ms` }}>
+                    <li key={track.id} className="audio-rise border-b border-white/15 last:border-0" style={{ "--d": `${Math.min(i, 8) * 40}ms` }}>
                       <Link
-                        to={audioTrackPath(t)}
+                        to={audioTrackPath(track)}
                         aria-current={isCurrent ? "true" : undefined}
                         onClick={(e) => {
                           if (isPlainClick(e)) actions.play(tracks, i);
@@ -88,15 +90,15 @@ export default function AudioCategoryPage() {
                       >
                         <span className="w-7 shrink-0 text-center text-[16px] tabular-nums opacity-80">{i + 1}</span>
                         <span className="min-w-0 flex-1">
-                          <span className="block font-kannada text-[17px] font-semibold leading-snug">{t.title}</span>
+                          <span className="block font-kannada text-[17px] font-semibold leading-snug">{track.title}</span>
                           <span className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[16px]">
                             {isCurrent && (
                               <span className="inline-flex items-center gap-1.5 font-semibold">
                                 <Equalizer playing={status === "playing" || status === "loading"} />
-                                {status === "playing" ? "Now playing" : status === "loading" ? "Loading" : "Paused"}
+                                {status === "playing" ? t("audio.nowPlaying") : status === "loading" ? t("audio.loading") : t("audio.paused")}
                               </span>
                             )}
-                            {t.lyrics && <span className="rounded-md border border-white/40 px-1.5 text-[14px] leading-6">Lyrics</span>}
+                            {track.lyrics && <span className="rounded-md border border-white/40 px-1.5 text-[14px] leading-6">{t("audio.hasLyrics")}</span>}
                           </span>
                         </span>
                       </Link>

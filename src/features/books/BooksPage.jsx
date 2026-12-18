@@ -7,27 +7,29 @@ import SearchBox from "../../components/ui/SearchBox";
 import { searchTitles } from "../../data/search";
 import { EmptyState, ErrorState } from "../../components/ui/States";
 import { bookPath } from "./paths";
+import { useLang } from "../../i18n/lang";
 
 export default function BooksPage() {
+  const { t } = useLang();
   const { data, error, reload } = useAsync(getBooks, []);
   const [query, setQuery] = useState("");
   const books = searchTitles(data ?? [], query);
 
   return (
-    <Page title="Books" variant="gradient">
+    <Page title={t("nav.books")} variant="gradient">
       <div className="mb-4">
-        <SearchBox value={query} onChange={setQuery} placeholder="Search books" />
+        <SearchBox value={query} onChange={setQuery} placeholder={t("books.search")} />
       </div>
       {error ? (
         <ErrorState onRetry={reload} />
       ) : !data ? (
         <TileGridSkeleton />
       ) : books.length === 0 ? (
-        <EmptyState title="No books found" message={query ? "Try a different word." : undefined} />
+        <EmptyState title={t("books.none")} message={query ? t("common.tryDifferentWord") : undefined} />
       ) : (
         <TileGrid>
           {books.map((b) => (
-            <ImageTile key={b.id} to={bookPath(b.id)} imageUrl={b.imageUrl} title={b.title} badge={bookKind(b) === "pdf" ? "PDF" : null} />
+            <ImageTile key={b.id} to={bookPath(b.id)} imageUrl={b.imageUrl} title={b.title} badge={bookKind(b) === "pdf" ? t("books.pdf") : null} />
           ))}
         </TileGrid>
       )}

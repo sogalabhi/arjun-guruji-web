@@ -1,16 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { dateKey, dateMillis } from "../../data/dates";
 import { MONTHS, WEEKDAYS, translateName } from "../../data/panchangKannada";
 import { panchangDuration, panchangTime } from "../../data/panchangFormatting";
 import { ErrorState, SkeletonList } from "../../components/ui/States";
 import { usePanchang } from "./usePanchang";
+import { useLang } from "../../i18n/lang";
 
 function FieldCard({ title, fields }) {
   return <section className="rounded-2xl border border-white/20 p-4 sm:p-5"><h3 className="text-xl font-semibold text-tile">{title}</h3><dl className="mt-3 divide-y divide-white/20">{fields.map(([label, value]) => <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 py-3"><dt className="text-[16px] text-white/80">{label}</dt><dd className="max-w-full text-[17px] font-semibold [overflow-wrap:anywhere]">{value}</dd></div>)}</dl></section>;
 }
 
 export default function PanchangDetails({ date, city }) {
-  const [language, setLanguage] = useState("kn");
+  // Starts in the site language; the select below still switches this page on its own.
+  const { lang: siteLanguage, t: tr } = useLang();
+  const [language, setLanguage] = useState(siteLanguage);
+  useEffect(() => setLanguage(siteLanguage), [siteLanguage]);
   const [extended, setExtended] = useState(true);
   const { info, error, reload } = usePanchang(date, city, true);
   if (error) return <ErrorState message={error.message} onRetry={reload} />;
@@ -57,8 +61,8 @@ export default function PanchangDetails({ date, city }) {
   const transitions = [[text("ತಿಥಿ ಬದಲಾವಣೆಗಳು", "Tithi transitions"), d.tithis, "tithi"], [text("ನಕ್ಷತ್ರ ಬದಲಾವಣೆಗಳು", "Nakshatra transitions"), d.nakshatras, "nakshatra"], [text("ಯೋಗ ಬದಲಾವಣೆಗಳು", "Yoga transitions"), d.yogas, "yoga"], [text("ಎಲ್ಲ ಕರಣಗಳು", "All Karanas"), d.karanas, "karana"]];
   return <div lang={language} className="space-y-5">
     <div className="flex flex-wrap items-end gap-3">
-      <label className="min-w-0 flex-1 text-[16px]">{text("ಭಾಷೆ", "Language")}<select aria-label="Language" value={language} onChange={(event) => setLanguage(event.target.value)} className="mt-2 block min-h-tap w-full rounded-xl bg-white px-3 py-2 text-ink"><option value="kn">ಕನ್ನಡ</option><option value="en">English</option></select></label>
-      <label className="min-w-0 flex-1 text-[16px]">{text("ಸಮಯದ ರೂಪ", "Time format")}<select aria-label="Time format" value={extended ? "extended" : "clock"} onChange={(event) => setExtended(event.target.value === "extended")} className="mt-2 block min-h-tap w-full rounded-xl bg-white px-3 py-2 text-ink"><option value="extended">{text("ಪಂಚಾಂಗ (24+)", "Panchanga (24+)")}</option><option value="clock">{text("ಗಡಿಯಾರ (24 ಗಂಟೆ)", "Clock (24 hours)")}</option></select></label>
+      <label className="min-w-0 flex-1 text-[16px]">{text("ಭಾಷೆ", "Language")}<select aria-label={tr("panchang.language")} value={language} onChange={(event) => setLanguage(event.target.value)} className="mt-2 block min-h-tap w-full rounded-xl bg-white px-3 py-2 text-ink"><option value="kn">ಕನ್ನಡ</option><option value="en">English</option></select></label>
+      <label className="min-w-0 flex-1 text-[16px]">{text("ಸಮಯದ ರೂಪ", "Time format")}<select aria-label={tr("panchang.timeFormat")} value={extended ? "extended" : "clock"} onChange={(event) => setExtended(event.target.value === "extended")} className="mt-2 block min-h-tap w-full rounded-xl bg-white px-3 py-2 text-ink"><option value="extended">{text("ಪಂಚಾಂಗ (24+)", "Panchanga (24+)")}</option><option value="clock">{text("ಗಡಿಯಾರ (24 ಗಂಟೆ)", "Clock (24 hours)")}</option></select></label>
     </div>
     <div className="rounded-2xl bg-tile p-4 text-navy sm:p-5">
       <h2 className="text-2xl font-semibold">{name(info.paksha)} {name(info.tithiName)}</h2>

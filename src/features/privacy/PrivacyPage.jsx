@@ -1,10 +1,12 @@
 import Page from "../../layout/Page";
 import UsageChoice from "../../usage/UsageChoice";
+import { useLang } from "../../i18n/lang";
 
 // What the website stores and counts, in plain words.
 export default function PrivacyPage() {
+  const { t } = useLang();
   return (
-    <Page title="Privacy" maxWidth="max-w-2xl">
+    <Page title={t("nav.privacy")} maxWidth="max-w-2xl">
       <div className="space-y-4 text-[17px] leading-relaxed">
         <section className="rounded-2xl bg-white p-4 shadow-sm">
           <h2 className="text-lg font-semibold">Usage statistics</h2>

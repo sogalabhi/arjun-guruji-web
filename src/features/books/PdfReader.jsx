@@ -4,6 +4,7 @@ import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import Page from "../../layout/Page";
 import { ErrorState } from "../../components/ui/States";
 import { pdfPageKey } from "./paths";
+import { useLang } from "../../i18n/lang";
 import "./pdf.css";
 
 GlobalWorkerOptions.workerSrc = workerUrl;
@@ -24,6 +25,7 @@ function savedPage(id) {
 // own PDF viewer (with its Download and Print buttons) never opens. The file itself
 // is still public, so this deters casual saving rather than preventing it.
 export default function PdfReader({ book }) {
+  const { t } = useLang();
   const [pdf, setPdf] = useState(null);
   const [error, setError] = useState(null);
   const [attempt, setAttempt] = useState(0);
@@ -113,10 +115,10 @@ export default function PdfReader({ book }) {
   return (
     <Page title={book.title} backTo="/books" variant="gradient" maxWidth="max-w-4xl" className="!px-0">
       {error ? (
-        <ErrorState message="This book could not be opened. Please check your internet connection." onRetry={() => setAttempt((n) => n + 1)} />
+        <ErrorState message={t("pdf.error")} onRetry={() => setAttempt((n) => n + 1)} />
       ) : !pdf ? (
         <div role="status" className="mx-auto max-w-sm px-4 py-16 text-center">
-          <p className="text-[18px] font-semibold">Opening the book…</p>
+          <p className="text-[18px] font-semibold">{t("pdf.opening")}</p>
           <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/20" aria-hidden="true">
             <div className="h-full origin-left bg-tile transition-transform" style={{ transform: `scaleX(${progress || 0.05})` }} />
           </div>
@@ -126,18 +128,18 @@ export default function PdfReader({ book }) {
           {/* One slim row under the app bar: page on the left, zoom on the right. */}
           <div className="sticky top-[calc(56px+env(safe-area-inset-top))] z-20 -mt-4 mb-2 flex h-10 items-center justify-between gap-2 bg-navy px-2 text-[15px]">
             <div className="flex items-center">
-              <button type="button" className={button} onClick={() => goTo(current - 1)} disabled={current <= 1} aria-label="Previous page">‹</button>
+              <button type="button" className={button} onClick={() => goTo(current - 1)} disabled={current <= 1} aria-label={t("pdf.prevPage")}>‹</button>
               <form onSubmit={submitJump} className="flex items-center gap-1">
-                <label className="sr-only" htmlFor="pdf-jump">Go to page</label>
+                <label className="sr-only" htmlFor="pdf-jump">{t("pdf.goToPage")}</label>
                 <input id="pdf-jump" inputMode="numeric" value={jump} onChange={(e) => setJump(e.target.value.replace(/\D/g, ""))} placeholder={String(current)} className="h-7 w-11 rounded bg-white/15 text-center text-[16px] placeholder:text-white" />
                 <span className="opacity-80">/ {total}</span>
               </form>
-              <button type="button" className={button} onClick={() => goTo(current + 1)} disabled={current >= total} aria-label="Next page">›</button>
+              <button type="button" className={button} onClick={() => goTo(current + 1)} disabled={current >= total} aria-label={t("pdf.nextPage")}>›</button>
             </div>
             <div className="flex items-center">
-              <button type="button" className={button} onClick={() => setZoom((z) => Math.max(0, z - 1))} disabled={zoom === 0} aria-label="Zoom out">−</button>
+              <button type="button" className={button} onClick={() => setZoom((z) => Math.max(0, z - 1))} disabled={zoom === 0} aria-label={t("pdf.zoomOut")}>−</button>
               <span className="w-11 text-center tabular-nums opacity-80" aria-live="polite">{Math.round(ZOOMS[zoom] * 100)}%</span>
-              <button type="button" className={button} onClick={() => setZoom((z) => Math.min(ZOOMS.length - 1, z + 1))} disabled={zoom === ZOOMS.length - 1} aria-label="Zoom in">+</button>
+              <button type="button" className={button} onClick={() => setZoom((z) => Math.min(ZOOMS.length - 1, z + 1))} disabled={zoom === ZOOMS.length - 1} aria-label={t("pdf.zoomIn")}>+</button>
             </div>
           </div>
           <div ref={scroller} className="pdf-reader overflow-x-auto px-4" onContextMenu={(e) => e.preventDefault()} onDragStart={(e) => e.preventDefault()}>
@@ -147,7 +149,7 @@ export default function PdfReader({ book }) {
               ))}
             </div>
           </div>
-          <p className="pdf-print-note">This book can be read on the website.</p>
+          <p className="pdf-print-note">{t("pdf.printNote")}</p>
         </>
       )}
     </Page>
@@ -155,6 +157,7 @@ export default function PdfReader({ book }) {
 }
 
 function PdfPage({ pdf, number, ratio, draw, zoom }) {
+  const { t } = useLang();
   const box = useRef(null);
   const canvas = useRef(null);
   const [pageRatio, setPageRatio] = useState(ratio);
@@ -189,8 +192,8 @@ function PdfPage({ pdf, number, ratio, draw, zoom }) {
 
   return (
     <div id={`pdf-page-${number}`} data-page={number} ref={box} className="relative scroll-mt-32 overflow-hidden rounded-md bg-white" style={{ aspectRatio: `1 / ${pageRatio}` }}>
-      <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-label={`Page ${number}`} role="img" />
-      {!drawn && <span className="absolute inset-0 flex items-center justify-center text-[16px] text-muted">Page {number}</span>}
+      <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-label={t("pdf.page", { n: number })} role="img" />
+      {!drawn && <span className="absolute inset-0 flex items-center justify-center text-[16px] text-muted">{t("pdf.page", { n: number })}</span>}
     </div>
   );
 }

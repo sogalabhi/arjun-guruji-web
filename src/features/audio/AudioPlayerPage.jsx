@@ -12,12 +12,13 @@ import SeekBar from "./SeekBar";
 import PlayerControls, { SkipButtons } from "./PlayerControls";
 import Equalizer from "./Equalizer";
 import { audioCategoryPath, audioTrackPath } from "./paths";
+import { useLang } from "../../i18n/lang";
 import "./audio.css";
 
 const VIEWS = [
-  ["art", "Image"],
-  ["lyrics", "Lyrics"],
-  ["queue", "Up next"],
+  ["art", "audio.view.art"],
+  ["lyrics", "audio.view.lyrics"],
+  ["queue", "audio.view.queue"],
 ];
 
 const keyOf = (track) => (track ? `${track.categoryId}/${track.id}` : null);
@@ -25,6 +26,7 @@ const keyOf = (track) => (track ? `${track.categoryId}/${track.id}` : null);
 export default function AudioPlayerPage() {
   const { categoryId, trackId } = useParams();
   const navigate = useNavigate();
+  const { t } = useLang();
   const player = usePlayer();
   const { actions, track: playerTrack } = player;
   const { data: library, error, reload } = useAsync(getAudioLibrary, []);
@@ -114,15 +116,15 @@ export default function AudioPlayerPage() {
           {view === "queue" && <QueuePanel list={list} currentIndex={currentIndex} status={status} onPick={(i) => actions.play(list, i)} />}
         </div>
         <p className="sr-only" aria-live="polite">
-          {status === "error" ? "" : `${playing ? "Now playing" : "Paused"}: ${track.title}`}
+          {status === "error" ? "" : t(playing ? "audio.nowPlayingTitle" : "audio.pausedTitle", { title: track.title })}
         </p>
         {status === "error" && (
           <div role="alert" className="mt-3 flex shrink-0 items-center gap-3 rounded-2xl border-2 border-white/60 p-3">
             <p className="min-w-0 flex-1 text-[16px]">
-              <span className="font-semibold">Couldn&rsquo;t play this track.</span> Check your internet.
+              <span className="font-semibold">{t("audio.cantPlayTrack")}</span> {t("audio.checkInternet")}
             </p>
             <button type="button" onClick={actions.retry} className="min-h-tap shrink-0 rounded-xl bg-tile px-4 text-[16px] font-semibold text-navy active:opacity-80">
-              Try again
+              {t("common.tryAgain")}
             </button>
           </div>
         )}
@@ -135,22 +137,22 @@ export default function AudioPlayerPage() {
       </div>
     );
   } else if (error) {
-    body = <ErrorState message="Audio needs an internet connection." onRetry={reload} />;
+    body = <ErrorState message={t("audio.needsInternet")} onRetry={reload} />;
   } else if (!library) {
     body = <SkeletonList rows={4} />;
   } else {
     body = (
       <div className="text-center">
-        <EmptyState title="Track not found" message="This audio link may be old." />
+        <EmptyState title={t("audio.trackNotFound")} message={t("audio.linkOld")} />
         <Link to={audioCategoryPath(categoryId)} className="inline-flex min-h-[56px] items-center rounded-xl bg-tile px-6 text-[18px] font-semibold text-navy">
-          See the audio list
+          {t("audio.seeList")}
         </Link>
       </div>
     );
   }
 
   return (
-    <Page title="Audio player" docTitle={track?.title} backTo={audioCategoryPath(categoryId)} variant="overlay" maxWidth="max-w-xl" fit>
+    <Page title={t("audio.playerTitle")} docTitle={track?.title} backTo={audioCategoryPath(categoryId)} variant="overlay" maxWidth="max-w-xl" fit>
       <div className="fixed inset-0 -z-10 bg-app-bar" aria-hidden="true" />
       {body}
     </Page>
@@ -158,9 +160,10 @@ export default function AudioPlayerPage() {
 }
 
 function Segmented({ view, onChange }) {
+  const { t } = useLang();
   const active = VIEWS.findIndex(([value]) => value === view);
   return (
-    <div role="group" aria-label="Show" className="audio-seg shrink-0 rounded-full border border-white/30" style={{ "--i": active }}>
+    <div role="group" aria-label={t("audio.show")} className="audio-seg shrink-0 rounded-full border border-white/30" style={{ "--i": active }}>
       <span className="audio-seg-pill rounded-full bg-tile" aria-hidden="true" />
       {VIEWS.map(([value, label]) => (
         <button
@@ -170,7 +173,7 @@ function Segmented({ view, onChange }) {
           onClick={() => onChange(value)}
           className={`relative z-10 min-h-tap rounded-full px-2 text-[16px] ${view === value ? "font-bold text-navy" : "text-white"}`}
         >
-          {label}
+          {t(label)}
         </button>
       ))}
     </div>
@@ -201,21 +204,23 @@ function ArtPanel({ track, playing, slide, trackKey }) {
 }
 
 function LyricsPanel({ track }) {
+  const { t } = useLang();
   const fontSize = useReaderSettings()?.settings.fontSize ?? 20;
   return (
-    <div role="region" aria-label="Lyrics" tabIndex={0} className="audio-panel overflow-y-auto overscroll-contain py-2">
+    <div role="region" aria-label={t("audio.lyricsRegion")} tabIndex={0} className="audio-panel overflow-y-auto overscroll-contain py-2">
       {track.lyrics ? (
         <p className="whitespace-pre-line font-kannada" style={{ fontSize, lineHeight: 1.8 }}>
           {track.lyrics}
         </p>
       ) : (
-        <p className="py-8 text-center text-[18px]">No lyrics for this track</p>
+        <p className="py-8 text-center text-[18px]">{t("audio.noLyrics")}</p>
       )}
     </div>
   );
 }
 
 function QueuePanel({ list, currentIndex, status, onPick }) {
+  const { t: tr } = useLang();
   const box = useRef(null);
   const row = useRef(null);
 
@@ -227,7 +232,7 @@ function QueuePanel({ list, currentIndex, status, onPick }) {
   }, []);
 
   return (
-    <ul ref={box} aria-label="Up next" className="audio-panel relative overflow-y-auto overscroll-contain border-y border-white/15">
+    <ul ref={box} aria-label={tr("audio.view.queue")} className="audio-panel relative overflow-y-auto overscroll-contain border-y border-white/15">
       {list.map((t, i) => {
         const isCurrent = i === currentIndex;
         return (
@@ -243,7 +248,7 @@ function QueuePanel({ list, currentIndex, status, onPick }) {
               {isCurrent && (
                 <span className="inline-flex shrink-0 items-center gap-1.5 text-[16px] font-semibold">
                   <Equalizer playing={status === "playing" || status === "loading"} />
-                  {status === "playing" ? "Playing" : status === "loading" ? "Loading" : "Paused"}
+                  {status === "playing" ? tr("audio.playing") : status === "loading" ? tr("audio.loading") : tr("audio.paused")}
                 </span>
               )}
             </button>

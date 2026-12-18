@@ -97,12 +97,12 @@ export function indexOfLabel(sections, label) {
 }
 
 // The section's number, or where an unnumbered piece sits.
-export function placeOf(sections, index) {
+export function placeOf(sections, index, t) {
   const own = sections[index].label;
   if (own != null) return String(own);
   for (let i = index - 1; i >= 0; i--) {
-    if (sections[i].label != null) return `After ${sections[i].label}`;
+    if (sections[i].label != null) return t("reader.after", { n: sections[i].label });
   }
   const next = sections.slice(index).find((s) => s.label != null);
-  return `Before ${next?.label ?? 1}`;
+  return t("reader.before", { n: next?.label ?? 1 });
 }

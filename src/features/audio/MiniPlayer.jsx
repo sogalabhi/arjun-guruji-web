@@ -5,6 +5,7 @@ import { usePlayer, usePlayerTime } from "../../audio/context";
 import { haptic } from "../../audio/mediaSession";
 import Equalizer from "./Equalizer";
 import { audioTrackPath } from "./paths";
+import { useLang } from "../../i18n/lang";
 import "./audio.css";
 
 // Thin yellow line along the top edge showing how far the track has played.
@@ -23,6 +24,7 @@ function MiniProgress() {
 // inset) is published as --mini-player-h so pages can keep their content clear of it.
 export default function MiniPlayer() {
   const { track, status, actions } = usePlayer();
+  const { t: tr } = useLang();
   // The music player and the audiobook read-along screen have their own controls.
   const onMusicPlayer = useMatch("/audio/:categoryId/:trackId") !== null;
   const onListen = useMatch("/audiobooks/:bookId/:chapter") !== null;
@@ -82,7 +84,7 @@ export default function MiniPlayer() {
   const t = last.current;
   const playing = status === "playing" || status === "loading";
   const failed = status === "error";
-  const label = failed ? "Try again" : playing ? "Pause" : "Play";
+  const label = failed ? tr("common.tryAgain") : playing ? tr("audio.pause") : tr("audio.play");
 
   return (
     <div
@@ -94,11 +96,11 @@ export default function MiniPlayer() {
     >
       <section
         role="region"
-        aria-label="Now playing"
+        aria-label={tr("audio.mini.label")}
         className="pointer-events-auto relative mx-auto flex max-w-5xl items-center gap-1 overflow-hidden rounded-t-2xl bg-navy py-2 pl-[max(8px,env(safe-area-inset-left))] pr-[max(8px,env(safe-area-inset-right))] text-white shadow-[0_-4px_16px_rgba(0,0,0,0.35)]"
       >
         <MiniProgress />
-        <Link to={t.href ?? audioTrackPath(t)} unstable_viewTransition className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-xl pt-1" aria-label={`Open player: ${t.title}`}>
+        <Link to={t.href ?? audioTrackPath(t)} unstable_viewTransition className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-xl pt-1" aria-label={tr("audio.mini.open", { title: t.title })}>
           {t.imageUrl ? (
             <img src={t.imageUrl} alt="" width="48" height="48" className="h-12 w-12 shrink-0 rounded-lg object-cover" style={{ viewTransitionName: "player-art" }} />
           ) : (
@@ -112,11 +114,11 @@ export default function MiniPlayer() {
             </span>
             <span className="flex items-center gap-1.5 text-[15px]">
               {failed ? (
-                <span className="font-semibold">Couldn&rsquo;t play. Tap Try again.</span>
+                <span className="font-semibold">{tr("audio.mini.failed")}</span>
               ) : (
                 <>
                   <Equalizer playing={status === "playing"} />
-                  <span className="truncate font-kannada opacity-90">{status === "loading" ? "Loading…" : t.category}</span>
+                  <span className="truncate font-kannada opacity-90">{status === "loading" ? tr("audio.mini.loading") : t.category}</span>
                 </>
               )}
             </span>
@@ -145,7 +147,7 @@ export default function MiniPlayer() {
           className="flex min-h-[56px] min-w-[64px] flex-col items-center justify-center gap-0.5 rounded-xl pt-1 text-[15px] active:bg-white/15"
         >
           <Icon name="close" size={26} />
-          <span>Close</span>
+          <span>{tr("common.close")}</span>
         </button>
       </section>
     </div>

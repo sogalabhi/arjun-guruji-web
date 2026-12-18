@@ -72,9 +72,8 @@ export async function loadChapter(n) {
   return { ...meta, segments: json.segments };
 }
 
-// "4 h 22 min" style lengths for lists.
-export function lengthLabel(seconds) {
+// "4 h 22 min" / "4 ಗಂಟೆ 22 ನಿಮಿಷ" style lengths for lists (t is the translator from useLang()).
+export function lengthLabel(seconds, t) {
   const m = Math.round(seconds / 60);
-  if (m < 60) return `${m} min`;
-  return `${Math.floor(m / 60)} h ${m % 60} min`;
+  return m < 60 ? t("len.min", { m }) : t("len.hourMin", { h: Math.floor(m / 60), m: m % 60 });
 }

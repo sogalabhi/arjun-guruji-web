@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePlayer, usePlayerTime } from "../../audio/context";
 import { formatTime, spokenTime } from "../../audio/time";
+import { useLang } from "../../i18n/lang";
 import "./audio.css";
 
 // Range input over custom rails: buffered (soft) and played (yellow) fills, a time
@@ -8,6 +9,7 @@ import "./audio.css";
 // Only this component re-renders on every time update.
 export default function SeekBar({ children }) {
   const { actions } = usePlayer();
+  const { t } = useLang();
   const { position, duration, buffered } = usePlayerTime();
   const [drag, setDrag] = useState(null); // seconds while the thumb is held, else null
   const dragRef = useRef(null);
@@ -65,8 +67,8 @@ export default function SeekBar({ children }) {
           value={Math.min(Math.floor(shown), max)}
           onPointerDown={onPointerDown}
           onChange={onChange}
-          aria-label="Seek"
-          aria-valuetext={`${spokenTime(shown)} of ${spokenTime(duration)}`}
+          aria-label={t("audio.seek")}
+          aria-valuetext={t("audio.seekValue", { a: spokenTime(shown, t), b: spokenTime(duration, t) })}
         />
         {drag !== null && (
           <span className="audio-seek-bubble" style={{ left: `calc(10px + (100% - 20px) * ${fraction(drag)})` }} aria-hidden="true">
@@ -76,12 +78,12 @@ export default function SeekBar({ children }) {
       </div>
       <div className="flex items-center justify-between gap-2 text-[16px] tabular-nums">
         <span>
-          <span className="sr-only">Elapsed </span>
+          <span className="sr-only">{t("audio.elapsed")} </span>
           {formatTime(shown)}
         </span>
         {children}
         <span>
-          <span className="sr-only">Total </span>
+          <span className="sr-only">{t("audio.total")} </span>
           {formatTime(duration)}
         </span>
       </div>

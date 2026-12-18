@@ -7,10 +7,10 @@ import { clearMarks, highlight } from "./highlight";
 import ContentsSheet from "./ContentsSheet";
 import SearchSheet from "./SearchSheet";
 import { ChevronLeft, ChevronRight, ChevronUp, ListIcon, SearchIcon, SunIcon, BookIcon, MoonIcon } from "./icons";
+import { useLang } from "../i18n/lang";
 import "./reader.css";
 
 const clean = (html) => DOMPurify.sanitize(html ?? "", { USE_PROFILES: { html: true } });
-const THEME_NAMES = { light: "Light background", sepia: "Sepia background", dark: "Dark background" };
 const THEME_ICONS = { light: SunIcon, sepia: BookIcon, dark: MoonIcon };
 const BAR_COLORS = { light: "#F2EADC", sepia: "#EADFC6", dark: "#1E1A16" };
 const READING_LINE = 0.3;
@@ -37,6 +37,7 @@ function savePosition(key, pos) {
  */
 export default function Reader({ title, html, storageKey, backTo = "/", footer = null, splitOnHr = true }) {
   const navigate = useNavigate();
+  const { t } = useLang();
   const { settings, update } = useReaderSettings();
   const sections = useMemo(() => parseSections(html, { split: splitOnHr }), [html, splitOnHr]);
   const rendered = useMemo(
@@ -204,12 +205,12 @@ export default function Reader({ title, html, storageKey, backTo = "/", footer =
   const k = stepIndex(settings.fontSize);
   const setSize = (step) => {
     update({ fontSize: FONT_STEPS[step] });
-    showToast(`Text size ${step + 1} of ${FONT_STEPS.length}`);
+    showToast(t("reader.textSize", { n: step + 1, m: FONT_STEPS.length }));
   };
   const cycleTheme = () => {
     const next = THEMES[(THEMES.indexOf(settings.theme) + 1) % THEMES.length];
     update({ theme: next });
-    showToast(THEME_NAMES[next]);
+    showToast(t(`reader.theme.${next}`));
   };
 
   const goBack = () => {
@@ -225,27 +226,27 @@ export default function Reader({ title, html, storageKey, backTo = "/", footer =
     <div className="reader" data-theme={settings.theme}>
       <header className="sticky top-0 z-30 border-b" style={{ background: "var(--bar)", borderColor: "var(--line)", paddingTop: "env(safe-area-inset-top)" }}>
         <div className="mx-auto flex h-14 max-w-3xl items-center pl-[max(4px,env(safe-area-inset-left))] pr-[max(4px,env(safe-area-inset-right))]">
-          <BarButton label="Back" onClick={goBack}>
+          <BarButton label={t("common.back")} onClick={goBack}>
             <ChevronLeft />
           </BarButton>
           {multi && (
-            <BarButton label="Contents" onClick={() => setContentsOpen(true)}>
+            <BarButton label={t("reader.contents")} onClick={() => setContentsOpen(true)}>
               <ListIcon />
             </BarButton>
           )}
           <h1 className="min-w-0 flex-1 truncate px-1 text-center font-kannada text-[17px] font-semibold">{title}</h1>
           {!empty && (
-            <BarButton label="Search" onClick={() => setSearchOpen(true)}>
+            <BarButton label={t("nav.search")} onClick={() => setSearchOpen(true)}>
               <SearchIcon />
             </BarButton>
           )}
-          <BarButton label="Change background colour" onClick={cycleTheme}>
+          <BarButton label={t("ab.changeBackground")} onClick={cycleTheme}>
             <ThemeIcon />
           </BarButton>
-          <BarButton label="Smaller text" disabled={k === 0} onClick={() => setSize(k - 1)}>
+          <BarButton label={t("settings.smaller")} disabled={k === 0} onClick={() => setSize(k - 1)}>
             <span className="font-sans text-[15px]">A−</span>
           </BarButton>
-          <BarButton label="Larger text" disabled={k === FONT_STEPS.length - 1} onClick={() => setSize(k + 1)}>
+          <BarButton label={t("settings.larger")} disabled={k === FONT_STEPS.length - 1} onClick={() => setSize(k + 1)}>
             <span className="font-sans text-[19px]">A+</span>
           </BarButton>
         </div>
@@ -262,7 +263,7 @@ export default function Reader({ title, html, storageKey, backTo = "/", footer =
       >
         {empty && (
           <div className="py-16 text-center font-sans" role="alert">
-            <p className="text-lg">Failed to load content</p>
+            <p className="text-lg">{t("reader.failed")}</p>
           </div>
         )}
 
@@ -295,7 +296,7 @@ export default function Reader({ title, html, storageKey, backTo = "/", footer =
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block text-[14px]" style={{ color: "var(--accent-line)" }}>
-                      Next · {placeOf(sections, i + 1)}
+                      {t("reader.nextPlace", { place: placeOf(sections, i + 1, t) })}
                     </span>
                     <span className="block truncate font-kannada text-[17px]">{sections[i + 1].title}</span>
                   </span>
@@ -303,14 +304,14 @@ export default function Reader({ title, html, storageKey, backTo = "/", footer =
                 </button>
               ) : (
                 <div className="mt-6 rounded-2xl border px-4 py-5 text-center font-sans" style={{ background: "var(--surface)", borderColor: "var(--line)" }}>
-                  <p className="text-lg">End of book</p>
+                  <p className="text-lg">{t("reader.endOfBook")}</p>
                   <button
                     type="button"
                     onClick={() => setContentsOpen(true)}
                     className="mt-3 min-h-tap rounded-xl border px-5"
                     style={{ borderColor: "var(--button-edge)" }}
                   >
-                    Back to contents
+                    {t("reader.backToContents")}
                   </button>
                 </div>
               )}
@@ -338,7 +339,7 @@ export default function Reader({ title, html, storageKey, backTo = "/", footer =
           className="fixed left-1/2 z-40 min-h-tap -translate-x-1/2 rounded-full px-5 font-sans text-[15px] shadow-lg"
           style={{ background: "var(--bubble-bg)", color: "var(--bubble-fg)", bottom: multi ? "calc(var(--bottom-bar-h) + var(--mini-player-h, 0px) + 12px)" : "calc(16px + max(var(--mini-player-h, 0px), env(safe-area-inset-bottom)))" }}
         >
-          Clear highlights
+          {t("reader.clearHighlights")}
         </button>
       )}
 
@@ -382,12 +383,13 @@ function BarButton({ label, onClick, disabled = false, children }) {
 
 // Progress strip + previous / "14 of 29" / next (reader_plan.md §8).
 function LocationBar({ sections, current, max, onPrev, onNext, onContents }) {
+  const { t } = useLang();
   const { index, r } = current;
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-30 border-t font-sans"
       style={{ background: "var(--bar)", borderColor: "var(--line)", bottom: "var(--mini-player-h, 0px)", paddingBottom: "env(safe-area-inset-bottom)" }}
-      aria-label="Reading position"
+      aria-label={t("reader.position")}
     >
       <div className="flex h-[5px] gap-[2px]" aria-hidden="true">
         {sections.map((s, i) => (
@@ -404,15 +406,15 @@ function LocationBar({ sections, current, max, onPrev, onNext, onContents }) {
           type="button"
           onClick={onPrev}
           disabled={index === 0}
-          aria-label="Previous section"
+          aria-label={t("reader.prevSection")}
           className="flex h-[58px] w-[56px] shrink-0 items-center justify-center rounded-xl border disabled:opacity-35"
           style={{ borderColor: "var(--button-edge)" }}
         >
           <ChevronLeft />
         </button>
-        <button type="button" onClick={onContents} className="min-w-0 flex-1 rounded-xl px-2 py-1 text-center" aria-label="Open contents">
+        <button type="button" onClick={onContents} className="min-w-0 flex-1 rounded-xl px-2 py-1 text-center" aria-label={t("reader.openContents")}>
           <span className="flex items-center justify-center gap-1 text-[14px]" style={{ color: "var(--accent-line)" }}>
-            {placeOf(sections, index)} of {max} · Contents <ChevronUp />
+            {t("reader.placeOf", { place: placeOf(sections, index, t), max })} <ChevronUp />
           </span>
           <span className="block truncate font-kannada text-[17px]">{sections[index]?.title}</span>
         </button>
@@ -420,7 +422,7 @@ function LocationBar({ sections, current, max, onPrev, onNext, onContents }) {
           type="button"
           onClick={onNext}
           disabled={index === sections.length - 1}
-          aria-label="Next section"
+          aria-label={t("reader.nextSection")}
           className="flex h-[58px] w-[56px] shrink-0 items-center justify-center rounded-xl border disabled:opacity-35"
           style={{ borderColor: "var(--button-edge)" }}
         >

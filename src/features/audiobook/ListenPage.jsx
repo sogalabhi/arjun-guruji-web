@@ -13,6 +13,7 @@ import Ring from "./Ring";
 import { GURUDAARI, audiobookPath, bookChapterFor, isHeard, listenPath, loadChapter, readProgress } from "./data";
 import { buildBlocks, paragraphMarks, segmentAt, verseLines } from "./segments";
 import "../../reader/reader.css";
+import { useLang } from "../../i18n/lang";
 import "./listen.css";
 
 const BOOK = GURUDAARI;
@@ -37,24 +38,25 @@ export default function ListenPage() {
   const n = Number.parseInt(chapter, 10);
   const { data, error, loading, reload } = useAsync(() => loadChapter(n), [n]);
   const { settings } = useReaderSettings();
+  const { t } = useLang();
 
   useEffect(() => {
     const title = BOOK.chapters.find((c) => c.n === n)?.title;
-    document.title = title ? `${title} · ${BOOK.title} · Arjun Guruji` : "Audiobook · Arjun Guruji";
-  }, [n]);
+    document.title = title ? `${title} · ${BOOK.title} · Arjun Guruji` : `${t("ab.docTitle")} · Arjun Guruji`;
+  }, [n, t]);
 
   let body;
   if (error) {
     body = (
       <div className="py-16 text-center font-sans" role="alert">
-        <p className="text-lg">Couldn&rsquo;t open this chapter.</p>
+        <p className="text-lg">{t("ab.openError")}</p>
         <button type="button" onClick={reload} className="mt-4 min-h-tap rounded-xl border px-5" style={{ borderColor: "var(--button-edge)" }}>
-          Try again
+          {t("common.tryAgain")}
         </button>
       </div>
     );
   } else if (loading || !data) {
-    body = !loading && !data ? <p className="py-16 text-center font-sans text-lg">Chapter not found</p> : <TextSkeleton />;
+    body = !loading && !data ? <p className="py-16 text-center font-sans text-lg">{t("ab.chapterNotFound")}</p> : <TextSkeleton />;
   }
 
   return (
@@ -73,32 +75,33 @@ export default function ListenPage() {
 
 function TopBar({ n }) {
   const navigate = useNavigate();
+  const { t } = useLang();
   const { settings, update } = useReaderSettings();
   const ThemeIcon = THEME_ICONS[settings.theme];
   const bookChapter = bookChapterFor(n);
   return (
     <header className="ra-bar sticky top-0 z-30" style={{ paddingTop: "env(safe-area-inset-top)" }}>
       <div className="mx-auto flex h-14 max-w-3xl items-center gap-1 px-1">
-        <BarButton label="Back" onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate(audiobookPath(BOOK)))}>
+        <BarButton label={t("common.back")} onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate(audiobookPath(BOOK)))}>
           <ChevronLeft />
         </BarButton>
         <div className="min-w-0 flex-1 text-center leading-tight">
           <p className="truncate font-kannada text-[16px] font-semibold">{BOOK.title}</p>
           <p className="truncate text-[13px]" style={{ color: "var(--muted)" }}>
-            Chapter {n}
+            {t("ab.chapter", { n })}
           </p>
         </div>
         {bookChapter && (
           <Link
             to={`/books/${encodeURIComponent(BOOK.bookId)}/${bookChapter}`}
             className="flex min-h-tap items-center gap-1.5 rounded-full px-3 text-[15px] active:bg-black/10"
-            aria-label="Read this chapter without audio"
+            aria-label={t("ab.readWithoutAudio")}
           >
             <Icon name="lyrics" size={22} />
-            <span>Read</span>
+            <span>{t("common.read")}</span>
           </Link>
         )}
-        <BarButton label="Change background colour" onClick={() => update({ theme: THEMES[(THEMES.indexOf(settings.theme) + 1) % THEMES.length] })}>
+        <BarButton label={t("ab.changeBackground")} onClick={() => update({ theme: THEMES[(THEMES.indexOf(settings.theme) + 1) % THEMES.length] })}>
           <ThemeIcon />
         </BarButton>
       </div>
@@ -117,6 +120,7 @@ function TimeTick({ onTick }) {
 
 function ReadAlong({ chapter }) {
   const navigate = useNavigate();
+  const { t } = useLang();
   const [params] = useSearchParams();
   const { settings } = useReaderSettings();
   const player = usePlayer();
@@ -395,7 +399,7 @@ function ReadAlong({ chapter }) {
 
       <main className="ra-enter mx-auto max-w-[680px] px-5 pt-5" style={{ fontSize: settings.fontSize, fontFamily, paddingBottom: "calc(var(--ra-dock-h, 240px) + 40vh)" }}>
         <p className="mb-1 text-center font-sans text-[13px] font-semibold uppercase tracking-[0.14em]" style={{ color: "var(--muted)" }}>
-          Chapter {chapter.n} · {Math.round(chapter.duration / 60)} min
+          {t("ab.chapterMinutes", { n: chapter.n, m: Math.round(chapter.duration / 60) })}
         </p>
         <div className={`ra-text ${current < 0 ? "is-idle" : ""}`}>
           {blocks.map((block) => {
@@ -433,7 +437,7 @@ function ReadAlong({ chapter }) {
           >
             <span className="min-w-0 flex-1">
               <span className="block text-[14px]" style={{ color: "var(--accent-line)" }}>
-                Up next · Chapter {nextChapter.n}
+                {t("ab.upNext", { n: nextChapter.n })}
               </span>
               <span className="block truncate font-kannada text-[17px] font-semibold">{nextChapter.title}</span>
             </span>
@@ -452,7 +456,7 @@ function ReadAlong({ chapter }) {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="ra-now-arrow" style={{ transform: `rotate(${away < 0 ? 180 : 0}deg)` }} aria-hidden="true">
           <path d="M12 5v14M6 13l6 6 6-6" />
         </svg>
-        Back to now
+        {t("ab.backToNow")}
       </button>
 
       <div ref={dock} className="ra-dock fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)]">
@@ -460,10 +464,10 @@ function ReadAlong({ chapter }) {
           {status === "error" && (
             <div role="alert" className="mb-3 flex items-center gap-3 py-1">
               <p className="min-w-0 flex-1 text-[15px]">
-                <span className="font-semibold">Couldn&rsquo;t play.</span> Check your internet.
+                <span className="font-semibold">{t("ab.cantPlay")}</span> {t("audio.checkInternet")}
               </p>
               <button type="button" onClick={actions.retry} className="ra-chip min-h-[40px] text-[15px]">
-                Try again
+                {t("common.tryAgain")}
               </button>
             </div>
           )}
@@ -482,7 +486,7 @@ function ReadAlong({ chapter }) {
               step="0.1"
               defaultValue={startAt}
               onChange={(e) => seek(Number(e.target.value))}
-              aria-label="Position in chapter"
+              aria-label={t("ab.position")}
               className="ra-range absolute inset-0 h-full w-full cursor-pointer"
             />
           </div>
@@ -493,13 +497,13 @@ function ReadAlong({ chapter }) {
           </div>
 
           <div className="mt-1.5 flex items-center justify-between">
-            <button type="button" onClick={() => prevChapter && goChapter(prevChapter.n)} disabled={!prevChapter} className="ra-round" aria-label="Previous chapter">
+            <button type="button" onClick={() => prevChapter && goChapter(prevChapter.n)} disabled={!prevChapter} className="ra-round" aria-label={t("ab.prevChapter")}>
               <Icon name="previous" size={26} />
             </button>
-            <button type="button" onClick={() => skip(-SKIP)} className="ra-round" aria-label="Back 10 seconds">
+            <button type="button" onClick={() => skip(-SKIP)} className="ra-round" aria-label={t("audio.skipBackSr")}>
               <Icon name="rewind10" size={32} />
             </button>
-            <button type="button" onClick={toggle} className={`ra-play ${status === "loading" ? "is-loading" : ""}`} aria-label={playing ? "Pause" : "Play"}>
+            <button type="button" onClick={toggle} className={`ra-play ${status === "loading" ? "is-loading" : ""}`} aria-label={playing ? t("audio.pause") : t("audio.play")}>
               <span className={`ra-pp ${playing ? "" : "is-on"}`}>
                 <Icon name="play" size={30} />
               </span>
@@ -507,10 +511,10 @@ function ReadAlong({ chapter }) {
                 <Icon name="pause" size={30} />
               </span>
             </button>
-            <button type="button" onClick={() => skip(SKIP)} className="ra-round" aria-label="Forward 10 seconds">
+            <button type="button" onClick={() => skip(SKIP)} className="ra-round" aria-label={t("audio.skipForwardSr")}>
               <Icon name="forward10" size={32} />
             </button>
-            <button type="button" onClick={() => nextChapter && goChapter(nextChapter.n)} disabled={!nextChapter} className="ra-round" aria-label="Next chapter">
+            <button type="button" onClick={() => nextChapter && goChapter(nextChapter.n)} disabled={!nextChapter} className="ra-round" aria-label={t("ab.nextChapter")}>
               <Icon name="next" size={26} />
             </button>
           </div>
@@ -520,26 +524,26 @@ function ReadAlong({ chapter }) {
               type="button"
               onClick={() => actions.setRate(SPEEDS[(SPEEDS.indexOf(player.bookRate) + 1) % SPEEDS.length] ?? 1)}
               className="ra-tool"
-              aria-label={`Speed ${player.bookRate} times. Change speed`}
+              aria-label={t("ab.speedLabel", { x: player.bookRate })}
             >
               <span key={player.bookRate} className="ra-tool-value">
                 {player.bookRate}×
               </span>
-              <span>Speed</span>
+              <span>{t("ab.speed")}</span>
             </button>
-            <button type="button" onClick={() => setSheet("sleep")} className={`ra-tool ${player.sleep ? "is-on" : ""}`} aria-label="Sleep timer">
+            <button type="button" onClick={() => setSheet("sleep")} className={`ra-tool ${player.sleep ? "is-on" : ""}`} aria-label={t("ab.sleepTimer")}>
               <Icon name="sleep" size={20} />
               <SleepLabel sleep={player.sleep} />
             </button>
-            <button type="button" onClick={() => setSheet("chapters")} className="ra-tool" aria-label="All chapters">
+            <button type="button" onClick={() => setSheet("chapters")} className="ra-tool" aria-label={t("ab.allChapters")}>
               <Icon name="queue" size={20} />
-              <span>Chapters</span>
+              <span>{t("ab.chapters")}</span>
             </button>
           </div>
         </div>
       </div>
 
-      <BottomSheet open={sheet === "chapters"} onClose={closeSheet} title="Chapters" subtitle={`${BOOK.title} · ${BOOK.chapters.length} chapters`}>
+      <BottomSheet open={sheet === "chapters"} onClose={closeSheet} title={t("ab.chapters")} subtitle={t("ab.subtitle", { book: BOOK.title, n: BOOK.chapters.length })}>
         <ChapterList
           current={chapter.n}
           playing={attached && playing}
@@ -550,7 +554,7 @@ function ReadAlong({ chapter }) {
         />
       </BottomSheet>
 
-      <BottomSheet open={sheet === "sleep"} onClose={closeSheet} title="Sleep timer" subtitle="Playback fades out and pauses">
+      <BottomSheet open={sheet === "sleep"} onClose={closeSheet} title={t("ab.sleepTimer")} subtitle={t("ab.sleepSubtitle")}>
         <SleepOptions
           sleep={player.sleep}
           onPick={(value) => {
@@ -582,18 +586,20 @@ function Sentence({ i, seg, state, els, onPick, verse = false }) {
 
 // "Sleep", "End of ch.", or a live m:ss countdown.
 function SleepLabel({ sleep }) {
+  const { t } = useLang();
   const [, tick] = useState(0);
   useEffect(() => {
     if (sleep?.mode !== "time") return undefined;
     const id = setInterval(() => tick((n) => n + 1), 1000);
     return () => clearInterval(id);
   }, [sleep]);
-  if (!sleep) return <span>Sleep</span>;
-  if (sleep.mode === "end") return <span>End of ch.</span>;
+  if (!sleep) return <span>{t("ab.sleep")}</span>;
+  if (sleep.mode === "end") return <span>{t("ab.endOfChShort")}</span>;
   return <span className="tabular-nums">{formatTime(Math.max(0, (sleep.until - Date.now()) / 1000))}</span>;
 }
 
 function SleepOptions({ sleep, onPick }) {
+  const { t } = useLang();
   const option = (value, label, active) => (
     <li key={label}>
       <button type="button" onClick={() => onPick(value)} className="ra-option" aria-pressed={active}>
@@ -608,14 +614,15 @@ function SleepOptions({ sleep, onPick }) {
   );
   return (
     <ul className="px-3 pb-4">
-      {SLEEP_MINUTES.map((m) => option(m, `${m} minutes`, false))}
-      {option("end", "End of this chapter", sleep?.mode === "end")}
-      {sleep && option(null, "Turn off sleep timer", false)}
+      {SLEEP_MINUTES.map((m) => option(m, t("ab.minutesOption", { m }), false))}
+      {option("end", t("ab.endOfChapter"), sleep?.mode === "end")}
+      {sleep && option(null, t("ab.turnOffSleep"), false)}
     </ul>
   );
 }
 
 function ChapterList({ current, playing, onPick }) {
+  const { t } = useLang();
   const row = useRef(null);
   const progress = readProgress()[BOOK.id] ?? {};
   useEffect(() => {
@@ -641,7 +648,7 @@ function ChapterList({ current, playing, onPick }) {
                 </span>
                 <span className="flex items-center gap-1.5 font-sans text-[14px]" style={{ color: "var(--muted)" }}>
                   {isCurrent && <Equalizer playing={playing} />}
-                  {isCurrent ? (playing ? "Playing" : "This chapter") : isHeard(pos, c.duration) ? "Heard" : pos > 0 ? `${formatTime(c.duration - pos)} left` : formatTime(c.duration)}
+                  {isCurrent ? (playing ? t("ab.playing") : t("ab.thisChapter")) : isHeard(pos, c.duration) ? t("ab.heard") : pos > 0 ? t("ab.left", { time: formatTime(c.duration - pos) }) : formatTime(c.duration)}
                 </span>
               </span>
             </button>
@@ -661,8 +668,9 @@ function BarButton({ label, onClick, children }) {
 }
 
 function TextSkeleton() {
+  const { t } = useLang();
   return (
-    <div className="animate-pulse space-y-3" aria-label="Loading">
+    <div className="animate-pulse space-y-3" aria-label={t("common.loading")}>
       {[92, 100, 96, 70, 0, 100, 88, 94, 60].map((w, k) => (
         <div key={k} className="h-4 rounded" style={{ width: `${w}%`, background: w ? "var(--line)" : "transparent" }} />
       ))}

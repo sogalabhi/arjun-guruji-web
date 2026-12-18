@@ -9,9 +9,11 @@ import SearchBox from "../../components/ui/SearchBox";
 import { searchTitles } from "../../data/search";
 import { lyricPath, lyricsCategoryPath as categoryPath } from "./paths";
 import { EmptyState, ErrorState, SkeletonList } from "../../components/ui/States";
+import { useLang } from "../../i18n/lang";
 
 // Categories, plus a search across every lyric title.
 export function LyricsCategoriesPage() {
+  const { t } = useLang();
   const categories = useAsync(getLyricCategories, []);
   const lyrics = useAsync(getLyrics, []);
   const [query, setQuery] = useState("");
@@ -19,14 +21,14 @@ export function LyricsCategoriesPage() {
   const found = searching ? searchTitles(lyrics.data ?? [], query) : [];
 
   return (
-    <Page title="Lyrics" variant="gradient">
+    <Page title={t("nav.lyrics")} variant="gradient">
       <div className="mb-4">
-        <SearchBox value={query} onChange={setQuery} placeholder="Search all lyrics" />
+        <SearchBox value={query} onChange={setQuery} placeholder={t("lyrics.search")} />
       </div>
       {categories.error ? (
         <ErrorState onRetry={categories.reload} />
       ) : searching ? (
-        found.length ? <LyricList items={found} showCategory /> : <EmptyState title="No lyrics found" message="Try a different word." />
+        found.length ? <LyricList items={found} showCategory /> : <EmptyState title={t("lyrics.none")} message={t("common.tryDifferentWord")} />
       ) : !categories.data ? (
         <TileGridSkeleton count={3} />
       ) : (
@@ -37,7 +39,7 @@ export function LyricsCategoriesPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               <span className="absolute inset-x-3 bottom-3">
                 <span className="block font-kannada text-[18px] font-bold leading-snug">{c.name}</span>
-                <span className="block text-[14px] opacity-85">{c.count} songs</span>
+                <span className="block text-[14px] opacity-85">{t.plural("lyrics.songs", c.count)}</span>
               </span>
             </Link>
           ))}
@@ -49,20 +51,21 @@ export function LyricsCategoriesPage() {
 
 export function LyricsCategoryPage() {
   const { category } = useParams();
+  const { t } = useLang();
   const { data, error, reload } = useAsync(getLyrics, []);
   const [query, setQuery] = useState("");
   const items = searchTitles((data ?? []).filter((l) => l.category === category), query);
   return (
     <Page title={category} backTo="/lyrics" variant="gradient">
       <div className="mb-4">
-        <SearchBox value={query} onChange={setQuery} placeholder="Search in this list" />
+        <SearchBox value={query} onChange={setQuery} placeholder={t("lyrics.searchInList")} />
       </div>
       {error ? (
         <ErrorState onRetry={reload} />
       ) : !data ? (
         <SkeletonList />
       ) : items.length === 0 ? (
-        <EmptyState title="No lyrics found" />
+        <EmptyState title={t("lyrics.none")} />
       ) : (
         <LyricList items={items} />
       )}
@@ -90,10 +93,11 @@ function LyricList({ items, showCategory = false }) {
 
 export function LyricReaderPage() {
   const { category, id } = useParams();
+  const { t } = useLang();
   const back = categoryPath(category);
   const { data, error, loading, reload } = useAsync(() => getLyric(id), [id]);
-  if (error) return <Page title="Lyrics" backTo={back} variant="gradient"><ErrorState onRetry={reload} /></Page>;
+  if (error) return <Page title={t("nav.lyrics")} backTo={back} variant="gradient"><ErrorState onRetry={reload} /></Page>;
   if (loading && !data) return <Page title="" backTo={back} variant="gradient"><SkeletonList /></Page>;
-  if (!data) return <Page title="Lyrics" backTo={back} variant="gradient"><EmptyState title="Not found" /></Page>;
+  if (!data) return <Page title={t("nav.lyrics")} backTo={back} variant="gradient"><EmptyState title={t("common.notFound")} /></Page>;
   return <Reader key={data.id} title={data.title} html={data.html} storageKey={`lyrics:${data.id}`} backTo={back} />;
 }
