@@ -4,7 +4,7 @@ import { getNotices, invalidateNotices } from "../../data/notices";
 import { groupNotices, isUnread, relativeTime } from "../../data/noticeRules";
 import { useAsync } from "../../hooks/useAsync";
 import { useNow } from "../../hooks/useNow";
-import { EmptyState, ErrorState, SkeletonList } from "../../components/ui/States";
+import { EmptyState, ErrorState, NoticeSkeleton } from "../../components/ui/States";
 import { RowList, SectionTitle } from "../events/EventRow";
 import PhotoViewer from "../events/PhotoViewer";
 import NoticeLink from "./NoticeLink";
@@ -23,7 +23,7 @@ export default function NoticesPage() {
   return (
     <Page title="Notices" variant="gradient" maxWidth="max-w-2xl">
       {error ? <ErrorState message="Couldn't load announcements. Check your internet and try again." onRetry={retry} />
-        : !data ? <SkeletonList rows={4} />
+        : !data ? <NoticeSkeleton />
         : data.length === 0 ? <EmptyState title="No announcements yet" message="New announcements from the trust will appear here." />
         : groupNotices(data, now).map((group) => (
           <section key={group.key} aria-labelledby={`notices-${group.key}`}>

@@ -9,7 +9,7 @@ import { formatDate, formatTime, istDay } from "../../data/dates";
 import { toSlug } from "../../data/search";
 import { useAsync } from "../../hooks/useAsync";
 import { useNow } from "../../hooks/useNow";
-import { EmptyState, ErrorState, SkeletonList } from "../../components/ui/States";
+import { EmptyState, ErrorState, EventSkeleton } from "../../components/ui/States";
 import { weekdayName } from "./eventFormat";
 import PhotoViewer from "./PhotoViewer";
 
@@ -36,7 +36,7 @@ export default function EventDetailsPage() {
   const [shared, setShared] = useState("");
 
   if (error) return <Shell><ErrorState onRetry={reload} /></Shell>;
-  if (loading) return <Shell><SkeletonList /></Shell>;
+  if (loading) return <Shell><EventSkeleton /></Shell>;
   if (!event) return <Shell><EmptyState title="Event not found" message="This event may have been removed." /><Link to="/events" className="flex min-h-tap items-center justify-center rounded-xl bg-tile px-4 text-[17px] text-navy">All events</Link></Shell>;
 
   const photos = [...new Set([event.imageUrl, ...event.gallery].filter((url) => url && !isVideoUrl(url)))];
